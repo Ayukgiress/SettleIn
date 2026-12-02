@@ -1,36 +1,25 @@
 import { apiFetch } from './client';
 
-export interface LoginRequest {
-  email: string;
-  password: string;
-}
-
-export interface RegisterRequest {
-  email: string;
-  password: string;
-  name: string;
-}
-
 export interface AuthResponse {
   token: string;
   refreshToken: string;
   user: { id: string; email: string; name: string };
 }
 
-export function login(data: LoginRequest) {
+export function login(email: string, password: string) {
   return apiFetch<AuthResponse>('/auth/login', {
     method: 'POST',
-    body: JSON.stringify(data),
+    body: JSON.stringify({ email, password }),
   });
 }
 
-export function register(data: RegisterRequest) {
+export function register(email: string, password: string, name: string) {
   return apiFetch<AuthResponse>('/auth/register', {
     method: 'POST',
-    body: JSON.stringify(data),
+    body: JSON.stringify({ email, password, name }),
   });
 }
 
-export function logout() {
+export function revokeToken() {
   return apiFetch<void>('/auth/logout', { method: 'POST' });
 }

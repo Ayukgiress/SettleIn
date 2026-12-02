@@ -1,12 +1,5 @@
-import { View, Text } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import ItemDetail from '@/features/item-detail/ItemDetail';
 
 export default function ItemDetailScreen() {
-  const { key } = useLocalSearchParams<{ key: string }>();
-
-  return (
-    <View>
-      <Text>Item: {key}</Text>
-    </View>
-  );
+  return <ItemDetail />;
 }
