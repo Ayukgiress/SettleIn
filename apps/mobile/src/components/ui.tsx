@@ -35,11 +35,12 @@ const sh = StyleSheet.create({
     paddingHorizontal: H_PAD,
     paddingTop: spacing.md,
     paddingBottom: spacing.sm,
+    backgroundColor: colors.navBg,
   },
   headerLeft: { flex: 1 },
   headerRight: { marginLeft: spacing.sm },
-  title: { ...typography.h2, color: colors.text },
-  subtitle: { ...typography.bodySmall, color: colors.textSecondary, marginTop: 2 },
+  title: { ...typography.h2, color: '#FFFFFF' },
+  subtitle: { ...typography.bodySmall, color: 'rgba(255,255,255,0.6)', marginTop: 2 },
 });
 
 // ─── Segment tabs ─────────────────────────────────────────────────────────────

@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { NativeModules, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useProfileStore } from '../../store/profile.store';
 import { usePackStore } from '../../store/pack.store';
@@ -9,9 +10,18 @@ import { updateProfile } from '../../api/profile';
 import { trackEvent } from '../../lib/analytics';
 import type { ArrivalStatus, PermitType, UserProfile } from '../../store/profile.store';
 
-type OnboardingStep = 'welcome' | 'region' | 'status' | 'arrival' | 'permit' | 'language';
+function detectPhoneLanguage(): 'en' | 'fr' {
+  const locale: string =
+    (Platform.OS === 'ios'
+      ? NativeModules.SettingsManager?.settings?.AppleLocale ||
+        NativeModules.SettingsManager?.settings?.AppleLanguages?.[0]
+      : NativeModules.I18nManager?.localeIdentifier) ?? 'en';
+  return locale.startsWith('fr') ? 'fr' : 'en';
+}
 
-const QUESTION_STEPS: OnboardingStep[] = ['region', 'status', 'arrival', 'permit', 'language'];
+type OnboardingStep = 'welcome' | 'region' | 'status' | 'arrival' | 'permit';
+
+const QUESTION_STEPS: OnboardingStep[] = ['region', 'status', 'arrival', 'permit'];
 const STEPS: OnboardingStep[] = ['welcome', ...QUESTION_STEPS];
 
 const REGIONS = [
@@ -45,7 +55,7 @@ export function useOnboarding() {
   const [status, setStatus] = useState<ArrivalStatus>('abroad');
   const [arrivalDate, setArrivalDate] = useState('');
   const [permitType, setPermitType] = useState<PermitType>('work_permit');
-  const [language, setLanguage] = useState<'en' | 'fr'>('en');
+  const [language, setLanguage] = useState<'en' | 'fr'>(detectPhoneLanguage);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
@@ -66,8 +76,6 @@ export function useOnboarding() {
         return DATE_REGEX.test(arrivalDate) && !isNaN(new Date(arrivalDate).getTime());
       case 'permit':
         return PERMITS.some((p) => p.id === permitType);
-      case 'language':
-        return language === 'en' || language === 'fr';
     }
   })();
 
@@ -109,7 +117,6 @@ export function useOnboarding() {
 
       useProfileStore.getState().setProfile(profile);
       useSettingsStore.getState().setLanguage(language);
-
       await usePackStore.getState().fetchPack('CA', 'BC');
       await useTimelineStore.getState().fetchTimeline();
 
@@ -139,8 +146,6 @@ export function useOnboarding() {
     setArrivalDate,
     permitType,
     setPermitType,
-    language,
-    setLanguage,
     REGIONS,
     STATUSES,
     PERMITS,

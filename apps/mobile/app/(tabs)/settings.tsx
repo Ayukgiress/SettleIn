@@ -138,22 +138,21 @@ export default function SettingsScreen() {
   const initials = (profile?.email ?? 'S').charAt(0).toUpperCase();
 
   return (
-    <SafeAreaView style={s.screen}>
-      <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
-
-        {/* ── Avatar hero ── */}
-        <View style={s.hero}>
-          <View style={s.avatarRing}>
-            <View style={s.avatar}>
-              <Text style={s.avatarText}>{initials}</Text>
-            </View>
-          </View>
-          <Text style={s.heroName}>{profile?.email ?? '—'}</Text>
-          <Text style={s.heroEmail}>{profile?.email ?? '—'}</Text>
-          <View style={s.heroBadge}>
-            <Text style={s.heroBadgeText}>{statusLabel}</Text>
+    <View style={s.screen}>
+      <SafeAreaView edges={['top']} style={s.hero}>
+        <View style={s.avatarRing}>
+          <View style={s.avatar}>
+            <Text style={s.avatarText}>{initials}</Text>
           </View>
         </View>
+        <Text style={s.heroName}>{profile?.email ?? '—'}</Text>
+        <Text style={s.heroEmail}>{profile?.email ?? '—'}</Text>
+        <View style={s.heroBadge}>
+          <Text style={s.heroBadgeText}>{statusLabel}</Text>
+        </View>
+      </SafeAreaView>
+
+      <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         {/* ── Profile info card ── */}
         <SectionTitle label={t('settings.profile')} />
@@ -263,7 +262,7 @@ export default function SettingsScreen() {
           </View>
         </View>
       </Modal>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -333,29 +332,36 @@ const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   scroll: { paddingBottom: 100 },
 
-  // Hero
-  hero: { alignItems: 'center', paddingTop: spacing.lg, paddingBottom: spacing.md },
+  // Hero — navy band
+  hero: {
+    alignItems: 'center',
+    paddingTop: spacing.lg,
+    paddingBottom: spacing.lg,
+    backgroundColor: '#1E3A8A',
+  },
   avatarRing: {
     width: 80, height: 80, borderRadius: 40,
-    borderWidth: 2, borderColor: colors.primary,
+    borderWidth: 2, borderColor: 'rgba(255,255,255,0.35)',
     padding: 3, marginBottom: spacing.sm,
   },
   avatar: {
     flex: 1, borderRadius: 36,
-    backgroundColor: colors.primaryLight,
+    backgroundColor: 'rgba(255,255,255,0.15)',
     alignItems: 'center', justifyContent: 'center',
   },
-  avatarText: { fontSize: 28, color: colors.primary, fontWeight: '700' },
-  heroName: { ...typography.h2, color: colors.text },
-  heroEmail: { ...typography.bodySmall, color: colors.textSecondary, marginTop: 2 },
+  avatarText: { fontSize: 28, color: '#FFFFFF', fontWeight: '700' },
+  heroName: { ...typography.h2, color: '#FFFFFF' },
+  heroEmail: { ...typography.bodySmall, color: 'rgba(255,255,255,0.55)', marginTop: 2 },
   heroBadge: {
     marginTop: spacing.sm,
-    backgroundColor: colors.primaryLight,
+    backgroundColor: 'rgba(255,255,255,0.15)',
     borderRadius: 20,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.25)',
   },
-  heroBadgeText: { ...typography.label, color: colors.primary, fontSize: 12 },
+  heroBadgeText: { ...typography.label, color: '#FFFFFF', fontSize: 12 },
 
   // Section title
   sectionTitle: {
@@ -422,12 +428,12 @@ const s = StyleSheet.create({
     marginHorizontal: spacing.md,
     marginTop: spacing.md,
     borderWidth: 1,
-    borderColor: colors.primary,
+    borderColor: '#2563EB',
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
   },
-  editBtnText: { ...typography.label, color: colors.primary, fontSize: 15 },
+  editBtnText: { ...typography.label, color: '#2563EB', fontSize: 15 },
 
   // Action row (save/cancel)
   actionRow: {
@@ -447,7 +453,7 @@ const s = StyleSheet.create({
   cancelBtnText: { ...typography.label, color: colors.text, fontSize: 15 },
   saveBtn: {
     flex: 1,
-    backgroundColor: colors.primary,
+    backgroundColor: '#2563EB',
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
@@ -470,9 +476,9 @@ const s = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.surface,
   },
-  langChipActive: { backgroundColor: colors.primaryLight, borderColor: colors.primary },
+  langChipActive: { backgroundColor: '#DBEAFE', borderColor: '#2563EB' },
   langChipText: { ...typography.label, color: colors.textSecondary, fontSize: 14 },
-  langChipTextActive: { color: colors.primary },
+  langChipTextActive: { color: '#2563EB' },
 
   // Account action items
   actionItem: {

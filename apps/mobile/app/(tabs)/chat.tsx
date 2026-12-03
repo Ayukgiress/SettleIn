@@ -143,21 +143,25 @@ export default function ChatScreen() {
 
   if (!online) {
     return (
-      <SafeAreaView style={s.screen}>
+      <View style={s.screen}>
+        <SafeAreaView edges={['top']} style={s.headerWrap}>
+          <Text style={s.headerTitle}>{t('chat.title')}</Text>
+          <Text style={s.headerSub}>{t('chat.verifiedSources')}</Text>
+        </SafeAreaView>
         <View style={s.center}>
           <Text style={s.title}>{t('chat.title')}</Text>
           <Text style={s.subtitle}>{t('chat.offline')}</Text>
         </View>
-      </SafeAreaView>
+      </View>
     );
   }
 
   return (
-    <SafeAreaView style={s.screen} edges={['top']}>
-      <View style={s.headerWrap}>
+    <View style={s.screen}>
+      <SafeAreaView edges={['top']} style={s.headerWrap}>
         <Text style={s.headerTitle}>{t('chat.title')}</Text>
         <Text style={s.headerSub}>{t('chat.verifiedSources')}</Text>
-      </View>
+      </SafeAreaView>
 
       <View style={s.disclaimer} accessibilityRole="none">
         <Text style={s.disclaimerText}>{t('chat.disclaimer')}</Text>
@@ -168,6 +172,7 @@ export default function ChatScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
       >
+
         <ScrollView
           ref={scrollView}
           style={s.flex}
@@ -245,16 +250,21 @@ export default function ChatScreen() {
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
   flex: { flex: 1 },
-  headerWrap: { paddingHorizontal: spacing.md, paddingTop: spacing.md, paddingBottom: spacing.sm },
-  headerTitle: { ...typography.h2, color: colors.text },
-  headerSub: { ...typography.caption, color: colors.textSecondary, marginTop: 2 },
+  headerWrap: {
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
+    backgroundColor: '#1E3A8A',
+  },
+  headerTitle: { ...typography.h2, color: '#FFFFFF' },
+  headerSub: { ...typography.caption, color: 'rgba(255,255,255,0.55)', marginTop: 2 },
   disclaimer: {
     marginHorizontal: spacing.md,
     marginTop: spacing.xs,

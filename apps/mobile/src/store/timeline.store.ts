@@ -61,10 +61,12 @@ export const useTimelineStore = create<TimelineState>()(
         try {
           const { getTimeline } = await import('../api/timeline');
           const response = await getTimeline();
+          const formatTitle = (raw: string) =>
+            raw.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
           set({
             items: response.items.map((item) => ({
               key: item.itemKey,
-              title: item.title,
+              title: item.title?.includes('_') ? formatTitle(item.title) : item.title,
               description: item.summary,
               category: '',
               priority: item.priority >= 3 ? 'high' as const : item.priority === 2 ? 'medium' as const : 'low' as const,

@@ -72,9 +72,9 @@ function IconSettings({ color, size = 24 }: { color: string; size?: number }) {
 // ── Bouncing Robot ────────────────────────────────────────────────────────────
 function RobotIcon({ size = 44, active }: { size?: number; active: boolean }) {
   const hi  = '#FFFFFF';
-  const mid = active ? colors.accent        : colors.primaryLight;
-  const eye = active ? '#00E5FF'            : '#C4B5FD';
-  const glow = active ? 'rgba(0,229,255,0.9)' : 'rgba(196,181,253,0.9)';
+  const mid  = active ? '#60A5FA'              : '#DBEAFE';
+  const eye   = active ? '#93C5FD'              : '#BFDBFE';
+  const glow  = active ? 'rgba(96,165,250,0.9)' : 'rgba(191,219,254,0.9)';
 
   return (
     <Svg width={size} height={size} viewBox="0 0 44 44" fill="none">
@@ -169,8 +169,8 @@ function SideTab({
     <TouchableOpacity style={st.tab} onPress={onPress} activeOpacity={0.7}>
       <Animated.View style={iconStyle}>
         {tabKey === 'index'
-          ? <IconTimeline color={active ? colors.primary : colors.textMuted} size={24} />
-          : <IconSettings color={active ? colors.primary : colors.textMuted} size={24} />}
+          ? <IconTimeline color={active ? '#FFFFFF' : 'rgba(255,255,255,0.4)'} size={24} />
+          : <IconSettings color={active ? '#FFFFFF' : 'rgba(255,255,255,0.4)'} size={24} />}
       </Animated.View>
       <Animated.Text style={[st.label, active && st.labelActive, labelStyle]}>
         {label}
@@ -233,7 +233,7 @@ function CenterFab({ active, onPress }: { active: boolean; onPress: () => void }
 
       <Animated.View style={fabStyle}>
         <LinearGradient
-          colors={active ? [colors.accent, '#0369A1'] : [colors.primary, '#5B21B6']}
+          colors={active ? ['#60A5FA', '#2563EB'] : ['#3B5FD4', colors.navBg]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={st.fab}
@@ -314,8 +314,8 @@ export function AnimatedTabBar({ state, descriptors, emitter, navigateToTab }: A
         </Svg>
         {/* Fill + border */}
         <Svg width={SCREEN_W} height={totalH} style={StyleSheet.absoluteFill}>
-          <Path d={path} fill={colors.surface} />
-          <Path d={path} fill="none" stroke={colors.border} strokeWidth={1} />
+          <Path d={path} fill={colors.navBg} />
+          <Path d={path} fill="none" stroke={colors.navBgMid} strokeWidth={1} />
         </Svg>
       </Animated.View>
 
@@ -378,18 +378,18 @@ const st = StyleSheet.create({
   label: {
     fontSize: 10,
     fontWeight: '500',
-    color: colors.textMuted,
+    color: 'rgba(255,255,255,0.45)',
     letterSpacing: 0.3,
   },
   labelActive: {
-    color: colors.primary,
+    color: '#FFFFFF',
     fontWeight: '700',
   },
   dot: {
     width: 4,
     height: 4,
     borderRadius: 2,
-    backgroundColor: colors.primary,
+    backgroundColor: '#FFFFFF',
   },
 
   // FAB
@@ -433,11 +433,11 @@ const st = StyleSheet.create({
   fabLabel: {
     fontSize: 10,
     fontWeight: '600',
-    color: colors.textMuted,
+    color: 'rgba(255,255,255,0.5)',
     letterSpacing: 0.3,
   },
   fabLabelActive: {
-    color: colors.accent,
+    color: '#FFFFFF',
     fontWeight: '700',
   },
 });

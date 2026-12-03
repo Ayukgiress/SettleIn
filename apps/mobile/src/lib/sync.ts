@@ -38,10 +38,12 @@ export async function flushOutbox(): Promise<boolean> {
   const res: SyncResponse = await syncTimeline(body);
 
   if (res.timeline?.length) {
+    const formatTitle = (raw: string) =>
+      raw.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
     useTimelineStore.getState().setItems(
       res.timeline.map((item) => ({
         key: item.itemKey,
-        title: item.title,
+        title: item.title?.includes('_') ? formatTitle(item.title) : item.title,
         description: item.summary,
         category: '',
         priority: item.priority >= 3 ? 'high' as const : item.priority === 2 ? 'medium' as const : 'low' as const,
