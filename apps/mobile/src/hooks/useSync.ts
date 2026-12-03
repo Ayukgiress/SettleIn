@@ -1,15 +1,25 @@
+import { useEffect, useRef } from 'react';
 import { useOutboxStore } from '../store/outbox.store';
-import { flushOutbox } from '../lib/sync';
+import { useSettingsStore } from '../store/settings.store';
+import { useNetwork } from './useNetwork';
+import { flushOutbox, pullRemote } from '../lib/sync';
 
 export function useSync() {
-  const changes = useOutboxStore((s) => s.changes.length);
-  const clearChanges = useOutboxStore((s) => s.clearChanges);
+  const { online } = useNetwork();
+  const pendingCount = useOutboxStore((s) => s.changes.length);
+  const lastSyncedAt = useSettingsStore((s) => s.lastSyncedAt);
+  const hasPulled = useRef(false);
+
+  // On first mount when online, pull remote changes from other devices.
+  useEffect(() => {
+    if (!online || hasPulled.current) return;
+    hasPulled.current = true;
+    pullRemote().catch(() => { /* non-fatal */ });
+  }, [online]);
 
   async function sync(): Promise<boolean> {
-    const ok = await flushOutbox();
-    if (ok) clearChanges();
-    return ok;
+    return flushOutbox();
   }
 
-  return { pending: changes > 0, sync };
+  return { pending: pendingCount > 0, pendingCount, lastSyncedAt, sync };
 }

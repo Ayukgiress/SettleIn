@@ -7,6 +7,7 @@ export type OutboxChangeType = 'item_status' | 'document_status';
 export interface OutboxChange {
   id: string;
   type: OutboxChangeType;
+  deviceId: string;
   payload: {
     key: string;
     status: string;
@@ -16,7 +17,7 @@ export interface OutboxChange {
 
 interface OutboxState {
   changes: OutboxChange[];
-  addChange: (type: OutboxChangeType, key: string, status: string) => void;
+  addChange: (type: OutboxChangeType, key: string, status: string, deviceId: string) => void;
   removeChange: (id: string) => void;
   clearChanges: () => void;
 }
@@ -25,9 +26,8 @@ export const useOutboxStore = create<OutboxState>()(
   persist(
     (set) => ({
       changes: [],
-      addChange: (type, key, status) =>
+      addChange: (type, key, status, deviceId) =>
         set((state) => {
-          // Replace any existing pending change for the same key+type (last write wins)
           const filtered = state.changes.filter(
             (c) => !(c.type === type && c.payload.key === key),
           );
@@ -37,6 +37,7 @@ export const useOutboxStore = create<OutboxState>()(
               {
                 id: `${type}:${key}:${Date.now()}`,
                 type,
+                deviceId,
                 payload: { key, status, client_updated_at: new Date().toISOString() },
               },
             ],

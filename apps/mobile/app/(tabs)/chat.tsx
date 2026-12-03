@@ -131,6 +131,10 @@ export default function ChatScreen() {
     else router.push(`/item/${source}`);
   };
 
+  const openCommunity = (query: string) => {
+    router.push({ pathname: '/(tabs)/community', params: { search: query } });
+  };
+
   const renderBubble = (msg: (typeof messages)[number]) => {
     const isUser = msg.role === 'user';
     return (
@@ -158,6 +162,16 @@ export default function ChatScreen() {
               </TouchableOpacity>
             ))}
           </View>
+        )}
+        {!isUser && (
+          <TouchableOpacity
+            style={s.communityChip}
+            onPress={() => openCommunity(messages.find((m) => m.id === msg.id.replace('-a', '-u'))?.text ?? msg.text)}
+            accessibilityRole="button"
+            accessibilityLabel="Ask community"
+          >
+            <Text style={s.communityChipText}>💬 Ask community</Text>
+          </TouchableOpacity>
         )}
       </View>
     );
@@ -321,6 +335,17 @@ const s = StyleSheet.create({
     borderColor: colors.primary,
   },
   sourceChipText: { ...typography.caption, color: colors.primary, fontWeight: '600' },
+  communityChip: {
+    alignSelf: 'flex-start',
+    marginTop: spacing.xs,
+    backgroundColor: colors.successLight,
+    borderRadius: 8,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 5,
+    borderWidth: 1,
+    borderColor: colors.success,
+  },
+  communityChipText: { ...typography.caption, color: colors.success, fontWeight: '600' },
   errorText: { ...typography.caption, color: colors.danger, marginTop: spacing.xs },
   retryBtn: { marginTop: spacing.xs },
   retryText: { ...typography.caption, color: colors.primary },

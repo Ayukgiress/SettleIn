@@ -2,6 +2,7 @@ import { syncTimeline } from '../api/timeline';
 import type { SyncResponse } from '../api/timeline';
 import { useOutboxStore } from '../store/outbox.store';
 import { useTimelineStore } from '../store/timeline.store';
+import { useSettingsStore } from '../store/settings.store';
 import { useChatStore } from '../store/chat.store';
 import { sendMessage } from '../api/chat';
 import { flushDocumentUploadOutbox } from './documents';
@@ -11,19 +12,22 @@ export type SyncChange = {
   key: string;
   status: string;
   client_updated_at: string;
+  deviceId: string;
 };
 
 export async function flushOutbox(): Promise<boolean> {
   const changes = useOutboxStore.getState().changes;
-  if (changes.length === 0) return true;
+  const deviceId = useSettingsStore.getState().deviceId;
 
   const body = {
+    deviceId,
     changes: changes
       .filter((c) => c.type === 'item_status')
       .map((c) => ({
         itemKey: c.payload.key,
         status: c.payload.status as 'not_started' | 'in_progress' | 'done',
         clientUpdatedAt: c.payload.client_updated_at,
+        deviceId: c.deviceId,
       })),
     documents: changes
       .filter((c) => c.type === 'document_status')
@@ -34,31 +38,77 @@ export async function flushOutbox(): Promise<boolean> {
           documentKey,
           state: c.payload.status as 'have' | 'need',
           clientUpdatedAt: c.payload.client_updated_at,
+          deviceId: c.deviceId,
         };
       }),
   };
 
   const res: SyncResponse = await syncTimeline(body);
-
-  if (res.timeline?.length) {
-    const formatTitle = (raw: string) =>
-      raw.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-    useTimelineStore.getState().setItems(
-      res.timeline.map((item) => ({
-        key: item.itemKey,
-        title: item.title?.includes('_') ? formatTitle(item.title) : item.title,
-        description: item.summary,
-        category: '',
-        priority: item.priority >= 3 ? 'high' as const : item.priority === 2 ? 'medium' as const : 'low' as const,
-        status: item.status === 'done' ? 'completed' as const : item.status === 'in_progress' ? 'in_progress' as const : 'pending' as const,
-        dueDate: item.dueDate,
-        dayOffset: 0,
-      })),
-    );
-  }
+  applyRemoteTimeline(res);
   useOutboxStore.getState().clearChanges();
+  useSettingsStore.getState().setLastSyncedAt(res.serverTime ?? new Date().toISOString());
   await flushDocumentUploadOutbox();
   return true;
+}
+
+/** Pull latest state from server without pushing any local changes. */
+export async function pullRemote(): Promise<void> {
+  const deviceId = useSettingsStore.getState().deviceId;
+  const res: SyncResponse = await syncTimeline({ deviceId, changes: [], documents: [] });
+  applyRemoteTimeline(res);
+  useSettingsStore.getState().setLastSyncedAt(res.serverTime ?? new Date().toISOString());
+}
+
+/**
+ * Merge server-returned timeline items into local store using last-write-wins
+ * on clientUpdatedAt. A remote item wins only if its timestamp is strictly
+ * newer than the locally stored one (or the item doesn't exist locally yet).
+ */
+function applyRemoteTimeline(res: SyncResponse) {
+  if (!res.timeline?.length) return;
+
+  const formatTitle = (raw: string) =>
+    raw.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+  const localItems = useTimelineStore.getState().items;
+  // Build a map of local items keyed by itemKey for O(1) lookup
+  const localMap = new Map(localItems.map((i) => [i.key, i]));
+
+  // Pending outbox changes represent writes not yet confirmed by the server;
+  // keep their timestamps so we can compare against incoming remote values.
+  const pendingByKey = new Map(
+    useOutboxStore.getState().changes
+      .filter((c) => c.type === 'item_status')
+      .map((c) => [c.payload.key, c.payload.client_updated_at]),
+  );
+
+  const merged = res.timeline.map((remote) => {
+    const local = localMap.get(remote.itemKey);
+    const pendingTs = pendingByKey.get(remote.itemKey);
+
+    // If there's a pending local write that is newer than the remote, keep local status.
+    const remoteWins =
+      !pendingTs || new Date(remote.clientUpdatedAt) >= new Date(pendingTs);
+
+    const status = remoteWins
+      ? remote.status === 'done' ? 'completed' as const
+        : remote.status === 'in_progress' ? 'in_progress' as const
+        : 'pending' as const
+      : local?.status ?? 'pending' as const;
+
+    return {
+      key: remote.itemKey,
+      title: remote.title?.includes('_') ? formatTitle(remote.title) : remote.title,
+      description: remote.summary,
+      category: local?.category ?? '',
+      priority: remote.priority >= 3 ? 'high' as const : remote.priority === 2 ? 'medium' as const : 'low' as const,
+      status,
+      dueDate: remote.dueDate,
+      dayOffset: local?.dayOffset ?? 0,
+    };
+  });
+
+  useTimelineStore.getState().setItems(merged);
 }
 
 export async function flushChatOutbox(): Promise<void> {

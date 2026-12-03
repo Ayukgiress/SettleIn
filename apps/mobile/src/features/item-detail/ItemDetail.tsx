@@ -113,6 +113,7 @@ export default function ItemDetail() {
   const addChange       = useOutboxStore((s) => s.addChange);
   const profile         = useProfileStore((s) => s.profile);
   const language        = useSettingsStore((s) => s.language);
+  const deviceId        = useSettingsStore((s) => s.deviceId);
   const { online }      = useNetwork();
   const { schedule }    = useReminders();
 
@@ -177,7 +178,7 @@ export default function ItemDetail() {
 
   const setItemStatus = (value: 'pending' | 'in_progress' | 'completed') => {
     updateItemStatus(key, value);
-    addChange('item_status', key, value);
+    addChange('item_status', key, value, deviceId);
     void schedule();
   };
 
@@ -191,7 +192,7 @@ export default function ItemDetail() {
     const current = documentStatuses[`${key}:${docKey}`] ?? 'need';
     const next    = current === 'have' ? 'need' : 'have';
     setDocumentStatus(key, docKey, next);
-    addChange('document_status', `${key}:${docKey}`, next);
+    addChange('document_status', `${key}:${docKey}`, next, deviceId);
     void schedule();
   };
 
@@ -203,7 +204,7 @@ export default function ItemDetail() {
       setDocumentAttachment(key, docKey, picked.uri);
       // Mark as "have"
       setDocumentStatus(key, docKey, 'have');
-      addChange('document_status', `${key}:${docKey}`, 'have');
+      addChange('document_status', `${key}:${docKey}`, 'have', deviceId);
       void schedule();
       if (online) {
         try {

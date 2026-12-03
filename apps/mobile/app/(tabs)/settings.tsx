@@ -8,6 +8,7 @@ import {
   TextInput,
   Linking,
   Modal,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -23,6 +24,8 @@ import { useSettingsStore } from '@/store/settings.store';
 import { updateProfile } from '@/api/profile';
 import Constants from 'expo-constants';
 import { DEMO_MODE } from '@/lib/demo';
+import { useSync } from '@/hooks/useSync';
+import { useNetwork } from '@/hooks/useNetwork';
 import type { PermitType, UserProfile } from '@/store/profile.store';
 
 const PRIVACY_URL = 'https://settlein.ca/privacy';
@@ -59,7 +62,11 @@ export default function SettingsScreen() {
   const profile = useProfileStore((s) => s.profile);
   const language = useSettingsStore((s) => s.language);
   const setLanguage = useSettingsStore((s) => s.setLanguage);
+  const deviceId = useSettingsStore((s) => s.deviceId);
   const clearAuth = useAuthStore((s) => s.clearAuth);
+  const { online } = useNetwork();
+  const { pendingCount, lastSyncedAt, sync } = useSync();
+  const [syncing, setSyncing] = useState(false);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
@@ -120,6 +127,12 @@ export default function SettingsScreen() {
   const handleSignOut = async () => {
     await clearAuth();
     router.replace(DEMO_MODE ? '/(onboarding)' : '/(auth)/login');
+  };
+
+  const handleSync = async () => {
+    if (syncing || !online) return;
+    setSyncing(true);
+    try { await sync(); } catch { /* non-fatal */ } finally { setSyncing(false); }
   };
 
   const handleDelete = async () => {
@@ -219,6 +232,47 @@ export default function SettingsScreen() {
             </TouchableOpacity>
           ))}
         </View>
+
+        {/* ── Sync status card ── */}
+        <SectionTitle label="Sync" />
+        <View style={s.card}>
+          <View style={s.infoRow}>
+            <Text style={s.rowIcon}>🔄</Text>
+            <Text style={s.rowLabel}>Last synced</Text>
+            <Text style={s.rowValue} numberOfLines={1}>
+              {lastSyncedAt ? new Date(lastSyncedAt).toLocaleString() : 'Never'}
+            </Text>
+          </View>
+          <RowDivider />
+          <View style={s.infoRow}>
+            <Text style={s.rowIcon}>📤</Text>
+            <Text style={s.rowLabel}>Pending changes</Text>
+            <Text style={[s.rowValue, pendingCount > 0 && { color: colors.warning }]}>
+              {pendingCount}
+            </Text>
+          </View>
+          <RowDivider />
+          <View style={s.infoRow}>
+            <Text style={s.rowIcon}>📱</Text>
+            <Text style={s.rowLabel}>Device ID</Text>
+            <Text style={[s.rowValue, { fontSize: 10, color: colors.textMuted }]} numberOfLines={1}>
+              {deviceId.slice(0, 8)}…
+            </Text>
+          </View>
+        </View>
+        <TouchableOpacity
+          style={[s.editBtn, (!online || syncing) && { borderColor: colors.border }]}
+          onPress={handleSync}
+          disabled={!online || syncing}
+          accessibilityRole="button"
+        >
+          {syncing
+            ? <ActivityIndicator size="small" color={colors.primary} />
+            : <Text style={[s.editBtnText, !online && { color: colors.textMuted }]}>
+                {online ? '↑  Sync now' : '📴  Offline'}
+              </Text>
+          }
+        </TouchableOpacity>
 
         {/* ── Account actions ── */}
         <SectionTitle label="Account" />

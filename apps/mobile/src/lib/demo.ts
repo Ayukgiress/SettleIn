@@ -92,5 +92,71 @@ export async function demoApiFetch<T>(
     return demoChatResponse(message) as T;
   }
 
+  if (path.startsWith('/community/questions') && (!options.method || options.method === 'GET')) {
+    return {
+      questions: [
+        {
+          id: 'q1',
+          title: 'How long does it take to get a SIN number?',
+          body: 'I applied online last week and haven\'t heard back.',
+          tags: ['documents'],
+          authorName: 'Maria S.',
+          createdAt: new Date().toISOString(),
+          answers: [
+            {
+              id: 'a1',
+              body: 'Online applications typically take 5–10 business days. You can also visit a Service Canada Centre in person for same-day service.',
+              authorName: 'Settlement Worker – MOSAIC',
+              isVerified: true,
+              upvotes: 14,
+              downvotes: 0,
+              userVote: null,
+              createdAt: new Date().toISOString(),
+            },
+          ],
+        },
+        {
+          id: 'q2',
+          title: 'Can I open a bank account without a permanent address?',
+          body: '',
+          tags: ['banking'],
+          authorName: 'Ahmed K.',
+          createdAt: new Date().toISOString(),
+          answers: [
+            {
+              id: 'a2',
+              body: 'Yes — most major banks accept a letter from a shelter, hostel, or settlement agency as proof of address. Bring your passport and immigration documents.',
+              authorName: 'Community Member',
+              isVerified: false,
+              upvotes: 7,
+              downvotes: 1,
+              userVote: null,
+              createdAt: new Date().toISOString(),
+            },
+          ],
+        },
+      ],
+      total: 2,
+    } as T;
+  }
+
+  if (path === '/community/questions' && options.method === 'POST') {
+    let body: { title?: string; body?: string; tags?: string[] } = {};
+    try { body = JSON.parse(options.body as string); } catch { /* ignore */ }
+    return {
+      id: `q-${Date.now()}`,
+      title: body.title ?? '',
+      body: body.body ?? '',
+      tags: body.tags ?? [],
+      authorName: 'You',
+      answers: [],
+      createdAt: new Date().toISOString(),
+    } as T;
+  }
+
+  if (path.includes('/vote')) {
+    return { upvotes: 1, downvotes: 0, userVote: 1 } as T;
+  }
+
   throw new Error(`Demo: no mock for ${path}`);
 }

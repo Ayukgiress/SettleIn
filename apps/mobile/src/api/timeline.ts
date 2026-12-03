@@ -26,6 +26,7 @@ export interface SyncTimelineChange {
   itemKey: string;
   status: 'not_started' | 'in_progress' | 'done';
   clientUpdatedAt: string;
+  deviceId: string;
 }
 
 export interface SyncDocumentChange {
@@ -33,9 +34,11 @@ export interface SyncDocumentChange {
   documentKey: string;
   state: 'have' | 'need';
   clientUpdatedAt: string;
+  deviceId: string;
 }
 
 export interface SyncRequest {
+  deviceId: string;
   changes: SyncTimelineChange[];
   documents: SyncDocumentChange[];
 }
