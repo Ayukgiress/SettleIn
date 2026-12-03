@@ -7,6 +7,7 @@ import { useAuthStore } from '../src/store/auth.store';
 import { useProfileStore } from '../src/store/profile.store';
 import { DEMO_MODE, demoProfile } from '../src/lib/demo';
 import { colors } from '../src/theme/colors';
+import { startWidgetBridge } from '../src/lib/widget';
 
 /**
  * Single navigation guard — runs once per render after stores hydrate.
@@ -66,6 +67,8 @@ export default function RootLayout() {
   const setConsent = useSettingsStore((s) => s.setConsent);
   const setAuth = useAuthStore((s) => s.setAuth);
   const setProfile = useProfileStore((s) => s.setProfile);
+
+  useEffect(() => startWidgetBridge(), []);
 
   useEffect(() => {
     if (!DEMO_MODE) return;

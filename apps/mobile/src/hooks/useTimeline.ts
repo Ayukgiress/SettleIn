@@ -60,4 +60,32 @@ export function useTimelineScreen() {
   return { groups, total, done, status, error, refreshing, onRefresh, online, retry };
 }
 
+export function useCalendar() {
+  const items = useTimelineStore((s) => s.items);
+  const today = startOfDay(new Date());
+
+  const byDate = items.reduce<Record<string, typeof items>>((acc, item) => {
+    if (!item.dueDate) return acc;
+    const key = item.dueDate.slice(0, 10);
+    (acc[key] ??= []).push(item);
+    return acc;
+  }, {});
+
+  function itemsForDate(dateKey: string) {
+    return byDate[dateKey] ?? [];
+  }
+
+  function statusForDate(dateKey: string): 'overdue' | 'upcoming' | 'done' | null {
+    const list = byDate[dateKey];
+    if (!list?.length) return null;
+    const date = new Date(dateKey);
+    const allDone = list.every((i) => i.status === 'completed');
+    if (allDone) return 'done';
+    if (date < today) return 'overdue';
+    return 'upcoming';
+  }
+
+  return { byDate, itemsForDate, statusForDate };
+}
+
 export type { TimelineGroup };

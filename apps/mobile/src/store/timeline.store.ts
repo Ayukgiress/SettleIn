@@ -20,6 +20,7 @@ type TimelineStatus = 'idle' | 'loading' | 'success' | 'error';
 
 interface TimelineState {
   items: TimelineEntry[];
+  _hasHydrated: boolean;
   lastSyncedAt: string | null;
   documentStatuses: Record<string, string>;
   status: TimelineStatus;
@@ -29,6 +30,7 @@ interface TimelineState {
   setDocumentStatus: (itemKey: string, docKey: string, status: string) => void;
   setLastSyncedAt: (iso: string | null) => void;
   setStatus: (status: TimelineStatus, error: string | null) => void;
+  setHasHydrated: (hydrated: boolean) => void;
   fetchTimeline: () => Promise<void>;
 }
 
@@ -36,6 +38,7 @@ export const useTimelineStore = create<TimelineState>()(
   persist(
     (set) => ({
       items: [],
+      _hasHydrated: false,
       lastSyncedAt: null,
       documentStatuses: {},
       status: 'idle',
@@ -56,6 +59,7 @@ export const useTimelineStore = create<TimelineState>()(
         })),
       setLastSyncedAt: (iso: string | null) => set({ lastSyncedAt: iso }),
       setStatus: (status, error) => set({ status, error }),
+      setHasHydrated: (hydrated) => set({ _hasHydrated: hydrated }),
       fetchTimeline: async () => {
         set({ status: 'loading', error: null });
         try {
@@ -89,6 +93,14 @@ export const useTimelineStore = create<TimelineState>()(
     {
       name: 'timeline-storage',
       storage: createJSONStorage(() => AsyncStorage),
+      partialize: (state) => ({
+        items: state.items,
+        lastSyncedAt: state.lastSyncedAt,
+        documentStatuses: state.documentStatuses,
+      }),
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     },
   ),
 );

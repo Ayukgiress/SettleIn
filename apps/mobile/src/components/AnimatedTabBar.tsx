@@ -39,7 +39,7 @@ function buildBarPath(w: number, h: number, r: number, depth: number): string {
   ].join(' ');
 }
 
-type Tab = 'index' | 'chat' | 'settings';
+type Tab = 'index' | 'calendar' | 'chat' | 'settings';
 
 const SPRING_SNAPPY = { damping: 16, stiffness: 280, mass: 0.7 };
 const SPRING_BOUNCY = { damping: 11, stiffness: 220, mass: 0.9 };
@@ -53,6 +53,19 @@ function IconTimeline({ color, size = 24 }: { color: string; size?: number }) {
       <Path d="M3 15h10" stroke={color} strokeWidth={2} strokeLinecap="round" />
       <Circle cx="19" cy="17" r="3" stroke={color} strokeWidth={1.8} />
       <Path d="M21.5 19.5l1.5 1.5" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
+    </Svg>
+  );
+}
+
+function IconCalendar({ color, size = 24 }: { color: string; size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <Rect x="3" y="4" width="18" height="17" rx="3" stroke={color} strokeWidth={1.8} />
+      <Path d="M3 9h18" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
+      <Path d="M8 2v4M16 2v4" stroke={color} strokeWidth={1.8} strokeLinecap="round" />
+      <Circle cx="8" cy="14" r="1.2" fill={color} />
+      <Circle cx="12" cy="14" r="1.2" fill={color} />
+      <Circle cx="16" cy="14" r="1.2" fill={color} />
     </Svg>
   );
 }
@@ -136,7 +149,7 @@ function RobotIcon({ size = 44, active }: { size?: number; active: boolean }) {
 function SideTab({
   tabKey, label, active, onPress,
 }: {
-  tabKey: 'index' | 'settings';
+  tabKey: 'index' | 'calendar' | 'settings';
   label: string;
   active: boolean;
   onPress: () => void;
@@ -170,6 +183,8 @@ function SideTab({
       <Animated.View style={iconStyle}>
         {tabKey === 'index'
           ? <IconTimeline color={active ? '#FFFFFF' : 'rgba(255,255,255,0.4)'} size={24} />
+          : tabKey === 'calendar'
+          ? <IconCalendar color={active ? '#FFFFFF' : 'rgba(255,255,255,0.4)'} size={24} />
           : <IconSettings color={active ? '#FFFFFF' : 'rgba(255,255,255,0.4)'} size={24} />}
       </Animated.View>
       <Animated.Text style={[st.label, active && st.labelActive, labelStyle]}>
@@ -326,6 +341,12 @@ export function AnimatedTabBar({ state, descriptors, emitter, navigateToTab }: A
           active={activeKey === 'index'}
           onPress={() => handlePress('index')}
         />
+        <SideTab
+          tabKey="calendar"
+          label="Calendar"
+          active={activeKey === 'calendar'}
+          onPress={() => handlePress('calendar')}
+        />
         {/* Spacer for the bump */}
         <View style={{ width: BUMP_R * 2 + 20 }} />
         <SideTab
@@ -355,8 +376,9 @@ export function StandaloneAnimatedTabBar({
   onNavigate: (tab: Tab) => void;
 }) {
   const routes = [
-    { key: 'index', name: 'index' },
-    { key: 'chat', name: 'chat' },
+    { key: 'index',    name: 'index'    },
+    { key: 'calendar', name: 'calendar' },
+    { key: 'chat',     name: 'chat'     },
     { key: 'settings', name: 'settings' },
   ];
   const state = { routes, index: routes.findIndex((route) => route.name === activeTab) };
