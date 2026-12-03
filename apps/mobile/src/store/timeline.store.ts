@@ -18,16 +18,33 @@ export interface TimelineEntry {
 
 type TimelineStatus = 'idle' | 'loading' | 'success' | 'error';
 
+export interface DocumentUploadOutboxItem {
+  id: string;
+  itemKey: string;
+  docKey: string;
+  localUri: string;
+  mimeType: string;
+  fileName: string;
+  createdAt: string;
+}
+
 interface TimelineState {
   items: TimelineEntry[];
   _hasHydrated: boolean;
   lastSyncedAt: string | null;
   documentStatuses: Record<string, string>;
+  // composite key `itemKey:docKey` -> local URI (before upload) or remote URL (after)
+  documentAttachments: Record<string, string>;
+  documentUploadOutbox: DocumentUploadOutboxItem[];
   status: TimelineStatus;
   error: string | null;
   setItems: (items: TimelineEntry[]) => void;
   updateItemStatus: (key: string, status: ItemStatus) => void;
   setDocumentStatus: (itemKey: string, docKey: string, status: string) => void;
+  setDocumentAttachment: (itemKey: string, docKey: string, uri: string) => void;
+  removeDocumentAttachment: (itemKey: string, docKey: string) => void;
+  enqueueDocumentUpload: (item: DocumentUploadOutboxItem) => void;
+  dequeueDocumentUpload: (id: string) => void;
   setLastSyncedAt: (iso: string | null) => void;
   setStatus: (status: TimelineStatus, error: string | null) => void;
   setHasHydrated: (hydrated: boolean) => void;
@@ -41,6 +58,8 @@ export const useTimelineStore = create<TimelineState>()(
       _hasHydrated: false,
       lastSyncedAt: null,
       documentStatuses: {},
+      documentAttachments: {},
+      documentUploadOutbox: [],
       status: 'idle',
       error: null,
       setItems: (items) => set({ items }),
@@ -57,6 +76,20 @@ export const useTimelineStore = create<TimelineState>()(
             [`${itemKey}:${docKey}`]: status,
           },
         })),
+      setDocumentAttachment: (itemKey, docKey, uri) =>
+        set((state) => ({
+          documentAttachments: { ...state.documentAttachments, [`${itemKey}:${docKey}`]: uri },
+        })),
+      removeDocumentAttachment: (itemKey, docKey) =>
+        set((state) => {
+          const next = { ...state.documentAttachments };
+          delete next[`${itemKey}:${docKey}`];
+          return { documentAttachments: next };
+        }),
+      enqueueDocumentUpload: (item) =>
+        set((state) => ({ documentUploadOutbox: [...state.documentUploadOutbox, item] })),
+      dequeueDocumentUpload: (id) =>
+        set((state) => ({ documentUploadOutbox: state.documentUploadOutbox.filter((i) => i.id !== id) })),
       setLastSyncedAt: (iso: string | null) => set({ lastSyncedAt: iso }),
       setStatus: (status, error) => set({ status, error }),
       setHasHydrated: (hydrated) => set({ _hasHydrated: hydrated }),
@@ -97,6 +130,8 @@ export const useTimelineStore = create<TimelineState>()(
         items: state.items,
         lastSyncedAt: state.lastSyncedAt,
         documentStatuses: state.documentStatuses,
+        documentAttachments: state.documentAttachments,
+        documentUploadOutbox: state.documentUploadOutbox,
       }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);

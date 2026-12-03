@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   TextInput, KeyboardAvoidingView, Platform, Linking,
@@ -11,16 +11,10 @@ import { t } from '@/i18n';
 import { colors } from '@/theme/colors';
 import { spacing } from '@/theme/spacing';
 import { typography } from '@/theme/typography';
-import { askChat } from '@/api/chat';
+import { askChat, getChatHistory } from '@/api/chat';
 import { ApiError } from '@/api/client';
-
-type Message = {
-  id: string;
-  role: 'user' | 'assistant';
-  text: string;
-  sources?: string[];
-  error?: 'rateLimit' | 'providerFailure' | 'general';
-};
+import { useChatStore } from '@/store/chat.store';
+import { flushChatOutbox } from '@/lib/sync';
 
 type ErrorKind = 'rateLimit' | 'providerFailure' | 'general' | null;
 
@@ -30,18 +24,51 @@ export default function ChatScreen() {
   const router = useRouter();
   const { online } = useNetwork();
   const insets = useSafeAreaInsets();
-  // 68 = BAR_H from AnimatedTabBar, plus device bottom inset
   const tabBarH = 68 + Math.max(insets.bottom, 6);
-  const [messages, setMessages] = useState<Message[]>([]);
+
+  const { messages, outbox, historyLoaded, addMessage, updateMessage, setMessages, setHistoryLoaded, enqueue } =
+    useChatStore();
+
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
   const [errorKind, setErrorKind] = useState<ErrorKind>(null);
   const scrollView = useRef<ScrollViewInstance | null>(null);
 
+  // Load history from backend once per session
   useEffect(() => {
-    if (scrollView.current) {
-      scrollView.current.scrollToEnd({ animated: true });
+    if (historyLoaded || !online) return;
+    getChatHistory()
+      .then((res) => {
+        const remote = res.messages.map((m) => ({
+          id: m.id,
+          role: m.role,
+          text: m.content,
+          sources: m.sources,
+          status: 'sent' as const,
+          createdAt: m.createdAt,
+        }));
+        // Merge: keep local messages not yet on server (pending/error), append remote
+        const localPending = useChatStore.getState().messages.filter(
+          (m) => m.status !== 'sent',
+        );
+        setMessages([...remote, ...localPending]);
+        setHistoryLoaded(true);
+      })
+      .catch(() => {
+        // History load failure is non-fatal — use cached messages
+        setHistoryLoaded(true);
+      });
+  }, [online]);
+
+  // Flush chat outbox when coming back online
+  useEffect(() => {
+    if (online && outbox.length > 0) {
+      void flushChatOutbox();
     }
+  }, [online]);
+
+  useEffect(() => {
+    scrollView.current?.scrollToEnd({ animated: true });
   }, [messages]);
 
   const suggestions = [
@@ -51,67 +78,71 @@ export default function ChatScreen() {
   ];
 
   const clearError = useCallback(() => setErrorKind(null), []);
-
   const hasIdWarning = ID_REGEX.test(input);
 
   const send = useCallback(async (text: string) => {
     if (!text.trim()) return;
-    if (!online) {
-      setErrorKind('general');
-      return;
-    }
-    if (ID_REGEX.test(text)) {
-      setErrorKind('general');
-      return;
-    }
+    if (ID_REGEX.test(text)) { setErrorKind('general'); return; }
 
-    const userMsg: Message = {
-      id: `${Date.now()}-u`,
-      role: 'user',
+    const userMsgId = `${Date.now()}-u`;
+    const userMsg = {
+      id: userMsgId,
+      role: 'user' as const,
       text,
+      status: 'sent' as const,
+      createdAt: new Date().toISOString(),
     };
-    setMessages((prev) => [...prev, userMsg]);
+    addMessage(userMsg);
     setInput('');
     setErrorKind(null);
-    setSending(true);
 
+    if (!online) {
+      // Queue for later delivery
+      enqueue({ id: userMsgId, text, createdAt: userMsg.createdAt });
+      updateMessage(userMsgId, { status: 'pending' });
+      return;
+    }
+
+    setSending(true);
     try {
       const res = await askChat({ message: text });
-      const assistant: Message = {
+      addMessage({
         id: `${Date.now()}-a`,
         role: 'assistant',
-        text: res.answer,
+        text: res.fallback ? t('chat.refusal') : res.answer,
         sources: res.sources,
-      };
-      if (res.fallback) {
-        assistant.text = t('chat.refusal');
-      }
-      setMessages((prev) => [...prev, assistant]);
+        status: 'sent',
+        createdAt: new Date().toISOString(),
+      });
     } catch (err) {
       if (err instanceof ApiError && err.status === 429) {
         setErrorKind('rateLimit');
       } else {
         setErrorKind('providerFailure');
       }
+      updateMessage(userMsgId, { status: 'error' });
     } finally {
       setSending(false);
     }
-  }, [online]);
+  }, [online, addMessage, updateMessage, enqueue]);
 
   const openSource = (source: string) => {
-    if (/^https?:\/\//i.test(source)) {
-      Linking.openURL(source);
-    } else {
-      router.push(`/item/${source}`);
-    }
+    if (/^https?:\/\//i.test(source)) Linking.openURL(source);
+    else router.push(`/item/${source}`);
   };
 
-  const renderBubble = (msg: Message) => {
+  const renderBubble = (msg: (typeof messages)[number]) => {
     const isUser = msg.role === 'user';
     return (
       <View key={msg.id} style={[s.bubble, isUser ? s.userBubble : s.aiBubble]} accessibilityRole="text">
         <Text style={[s.bubbleText, isUser ? s.userText : s.aiText]}>{msg.text}</Text>
-        {msg.sources && msg.sources.length > 0 && !isUser ? (
+        {msg.status === 'pending' && isUser && (
+          <Text style={s.pendingText}>Queued — will send when online</Text>
+        )}
+        {msg.status === 'error' && isUser && (
+          <Text style={s.errorText}>Failed to send</Text>
+        )}
+        {msg.sources && msg.sources.length > 0 && !isUser && (
           <View style={s.sourceChips}>
             {msg.sources.map((src, i) => (
               <TouchableOpacity
@@ -127,21 +158,12 @@ export default function ChatScreen() {
               </TouchableOpacity>
             ))}
           </View>
-        ) : null}
-        {msg.error ? (
-          <Text style={s.errorText}>{renderErrorText(msg.error)}</Text>
-        ) : null}
+        )}
       </View>
     );
   };
 
-  const renderErrorText = (kind: ErrorKind) => {
-    if (kind === 'rateLimit') return t('chat.rateLimit');
-    if (kind === 'providerFailure') return t('chat.providerFailure');
-    return t('common.error');
-  };
-
-  if (!online) {
+  if (!online && messages.length === 0) {
     return (
       <View style={s.screen}>
         <SafeAreaView edges={['top']} style={s.headerWrap}>
@@ -172,7 +194,6 @@ export default function ChatScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
       >
-
         <ScrollView
           ref={scrollView}
           style={s.flex}
@@ -182,7 +203,7 @@ export default function ChatScreen() {
         >
           {messages.map(renderBubble)}
 
-          {suggestions.length > 0 && !sending && errorKind === null && (
+          {messages.length === 0 && !sending && errorKind === null && (
             <View style={s.chips}>
               {suggestions.map((sg) => (
                 <TouchableOpacity
@@ -199,27 +220,27 @@ export default function ChatScreen() {
             </View>
           )}
 
-          {errorKind === 'rateLimit' ? (
+          {errorKind === 'rateLimit' && (
             <View style={s.errorBanner}>
               <Text style={s.errorText}>{t('chat.rateLimit')}</Text>
-              <TouchableOpacity style={s.retryBtn} onPress={clearError} accessibilityRole="button" accessibilityLabel={t('common.retry')}>
+              <TouchableOpacity style={s.retryBtn} onPress={clearError}>
                 <Text style={s.retryText}>{t('common.retry')}</Text>
               </TouchableOpacity>
             </View>
-          ) : null}
-          {errorKind === 'providerFailure' ? (
+          )}
+          {errorKind === 'providerFailure' && (
             <View style={s.errorBanner}>
               <Text style={s.errorText}>{t('chat.providerFailure')}</Text>
-              <TouchableOpacity style={s.retryBtn} onPress={clearError} accessibilityRole="button" accessibilityLabel={t('common.retry')}>
+              <TouchableOpacity style={s.retryBtn} onPress={clearError}>
                 <Text style={s.retryText}>{t('common.retry')}</Text>
               </TouchableOpacity>
             </View>
-          ) : null}
-          {hasIdWarning && !sending && errorKind === null ? (
+          )}
+          {hasIdWarning && !sending && errorKind === null && (
             <View style={s.warningBanner}>
               <Text style={s.warningText}>{t('chat.idWarning')}</Text>
             </View>
-          ) : null}
+          )}
         </ScrollView>
 
         <View style={[s.inputBar, { paddingBottom: tabBarH }]}>
@@ -242,11 +263,7 @@ export default function ChatScreen() {
             accessibilityRole="button"
             accessibilityLabel={t('chat.ask')}
           >
-            {sending ? (
-              <Text style={s.sendIcon}>…</Text>
-            ) : (
-              <Text style={s.sendIcon}>↑</Text>
-            )}
+            <Text style={s.sendIcon}>{sending ? '…' : '↑'}</Text>
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>
@@ -293,6 +310,7 @@ const s = StyleSheet.create({
   bubbleText: { ...typography.body, color: colors.text, lineHeight: 22 },
   userText: { color: '#fff' },
   aiText: { ...typography.body, color: colors.text, lineHeight: 22 },
+  pendingText: { ...typography.caption, color: 'rgba(255,255,255,0.6)', marginTop: 4 },
   sourceChips: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
   sourceChip: {
     backgroundColor: colors.primaryLight,

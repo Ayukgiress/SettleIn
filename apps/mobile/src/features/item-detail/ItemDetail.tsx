@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  Clipboard, Linking, ActivityIndicator,
+  Clipboard, Linking, ActivityIndicator, Alert, ActionSheetIOS, Platform,
 } from 'react-native';
+import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path, Circle } from 'react-native-svg';
@@ -20,6 +21,7 @@ import { useProfileStore } from '@/store/profile.store';
 import { useSettingsStore } from '@/store/settings.store';
 import { useNetwork } from '@/hooks/useNetwork';
 import { useReminders } from '@/hooks/useReminders';
+import { pickDocument, takeDocumentPhoto, uploadDocument } from '@/lib/documents';
 
 // ── Status config ─────────────────────────────────────────────────────────────
 const STATUSES: {
@@ -105,6 +107,9 @@ export default function ItemDetail() {
   const documentStatuses = useTimelineStore((s) => s.documentStatuses);
   const updateItemStatus = useTimelineStore((s) => s.updateItemStatus);
   const setDocumentStatus = useTimelineStore((s) => s.setDocumentStatus);
+  const documentAttachments = useTimelineStore((s) => s.documentAttachments);
+  const setDocumentAttachment = useTimelineStore((s) => s.setDocumentAttachment);
+  const enqueueDocumentUpload = useTimelineStore((s) => s.enqueueDocumentUpload);
   const addChange       = useOutboxStore((s) => s.addChange);
   const profile         = useProfileStore((s) => s.profile);
   const language        = useSettingsStore((s) => s.language);
@@ -188,6 +193,59 @@ export default function ItemDetail() {
     setDocumentStatus(key, docKey, next);
     addChange('document_status', `${key}:${docKey}`, next);
     void schedule();
+  };
+
+  const attachDocument = (docKey: string) => {
+    const pick = async (source: 'gallery' | 'camera') => {
+      const picked = source === 'camera' ? await takeDocumentPhoto() : await pickDocument();
+      if (!picked) return;
+      // Store local URI immediately for instant preview
+      setDocumentAttachment(key, docKey, picked.uri);
+      // Mark as "have"
+      setDocumentStatus(key, docKey, 'have');
+      addChange('document_status', `${key}:${docKey}`, 'have');
+      void schedule();
+      if (online) {
+        try {
+          const { fileUrl } = await uploadDocument(key, docKey, picked);
+          setDocumentAttachment(key, docKey, fileUrl);
+        } catch {
+          // keep local URI; will retry via outbox on next sync
+          enqueueDocumentUpload({
+            id: `${key}:${docKey}:${Date.now()}`,
+            itemKey: key,
+            docKey,
+            localUri: picked.uri,
+            mimeType: picked.mimeType,
+            fileName: picked.fileName,
+            createdAt: new Date().toISOString(),
+          });
+        }
+      } else {
+        enqueueDocumentUpload({
+          id: `${key}:${docKey}:${Date.now()}`,
+          itemKey: key,
+          docKey,
+          localUri: picked.uri,
+          mimeType: picked.mimeType,
+          fileName: picked.fileName,
+          createdAt: new Date().toISOString(),
+        });
+      }
+    };
+
+    if (Platform.OS === 'ios') {
+      ActionSheetIOS.showActionSheetWithOptions(
+        { options: ['Cancel', 'Take Photo', 'Choose from Library'], cancelButtonIndex: 0 },
+        (i) => { if (i === 1) void pick('camera'); else if (i === 2) void pick('gallery'); },
+      );
+    } else {
+      Alert.alert('Add Document', undefined, [
+        { text: 'Take Photo', onPress: () => void pick('camera') },
+        { text: 'Choose from Library', onPress: () => void pick('gallery') },
+        { text: 'Cancel', style: 'cancel' },
+      ]);
+    }
   };
 
   return (
@@ -307,20 +365,26 @@ export default function ItemDetail() {
           {docs.map((doc, i) => {
             const composite = `${key}:${doc}`;
             const have      = (documentStatuses[composite] ?? 'need') === 'have';
+            const attachUri = documentAttachments[composite];
             const isLast    = i === docs.length - 1;
             return (
-              <TouchableOpacity
-                key={doc}
-                style={[s.docRow, !isLast && s.docRowBorder]}
-                onPress={() => toggleDocument(doc)}
-                activeOpacity={0.7}
-              >
-                <CheckIcon checked={have} />
+              <View key={doc} style={[s.docRow, !isLast && s.docRowBorder]}>
+                <TouchableOpacity onPress={() => toggleDocument(doc)} activeOpacity={0.7}>
+                  <CheckIcon checked={have} />
+                </TouchableOpacity>
                 <Text style={[s.docLabel, have && s.docLabelDone]}>
                   {t(`docs.${doc}`)}
                 </Text>
-                {have && <Text style={s.haveTag}>Have it</Text>}
-              </TouchableOpacity>
+                {attachUri ? (
+                  <TouchableOpacity onPress={() => attachDocument(doc)} activeOpacity={0.8}>
+                    <Image source={{ uri: attachUri }} style={s.docThumb} contentFit="cover" />
+                  </TouchableOpacity>
+                ) : (
+                  <TouchableOpacity style={s.attachBtn} onPress={() => attachDocument(doc)} activeOpacity={0.75}>
+                    <Text style={s.attachBtnText}>📎</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
             );
           })}
         </View>
@@ -537,6 +601,14 @@ const s = StyleSheet.create({
     backgroundColor: colors.successLight,
     borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3,
   },
+  docThumb: { width: 44, height: 44, borderRadius: 8, borderWidth: 1, borderColor: colors.border },
+  attachBtn: {
+    width: 36, height: 36, borderRadius: 8,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: colors.primary + '40',
+  },
+  attachBtnText: { fontSize: 16 },
 
   // Cost
   costCard: { padding: spacing.lg, alignItems: 'center' },
