@@ -19,7 +19,6 @@ import { useProfileStore } from '@/store/profile.store';
 import { useSettingsStore } from '@/store/settings.store';
 import { useNetwork } from '@/hooks/useNetwork';
 import { useReminders } from '@/hooks/useReminders';
-import type { PackItem } from '@settlein/country-packs';
 
 // ── Status config ─────────────────────────────────────────────────────────────
 const STATUSES: {
@@ -110,14 +109,28 @@ export default function ItemDetail() {
   const { online }      = useNetwork();
   const { schedule }    = useReminders();
 
-  const item  = key ? pack?.items.find((i: PackItem) => i.key === key) : undefined;
+  // pack.content is { items: PackItemContent[] } from the backend
+  type PackItemContent = {
+    key: string;
+    title: Record<string, string>;
+    what_to_say: Record<string, string>;
+    priority: string;
+    steps: Record<string, string>[];
+    documents: string[];
+    cost: { amount: number; currency: string; note?: string };
+    where: { official_url: string };
+    source_url: string;
+    verified_on?: string;
+  };
+  const packItems = (pack?.content as { items?: PackItemContent[] } | undefined)?.items ?? [];
+  const item = key ? packItems.find((i) => i.key === key) : undefined;
   const entry = items.find((i) => i.key === key);
   const currentStatus = entry?.status ?? 'pending';
 
   const [copied, setCopied] = useState(false);
 
-  if (packStatus === 'loading') return <LoadingScreen />;
-  if (packStatus === 'error' || !pack) {
+  if (packStatus === 'loading' || packStatus === 'idle') return <LoadingScreen />;
+  if (packStatus === 'error') {
     return (
       <ErrorScreen
         error={packError}
@@ -125,13 +138,18 @@ export default function ItemDetail() {
       />
     );
   }
-  if (!key || !item) return <EmptyScreen />;
+  if (!pack) {
+    if (profile) void fetchPack(profile.country, profile.region);
+    return <LoadingScreen />;
+  }
+  if (!key || !item) return <EmptyScreen onBack={() => router.back()} />;
 
   const title     = packText(item.title, language);
   const whatToSay = packText(item.what_to_say, language);
-  const statusCfg = STATUSES.find((s) => s.value === currentStatus) ?? STATUSES[0];
 
-  const docsHave = item.documents.filter(
+  const docs = item.documents ?? [];
+  const steps = item.steps ?? [];
+  const docsHave = docs.filter(
     (doc) => (documentStatuses[`${key}:${doc}`] ?? 'need') === 'have',
   ).length;
 
@@ -142,7 +160,7 @@ export default function ItemDetail() {
   };
 
   const copyPhrase = () => {
-    Clipboard.setString(item.what_to_say.en ?? '');
+    Clipboard.setString(item.what_to_say?.en ?? '');
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -170,10 +188,10 @@ export default function ItemDetail() {
 
         <View style={s.heroContent}>
           {/* Priority pill */}
-          <View style={[s.priorityPill, { backgroundColor: PRIORITY_COLOR[item.priority] + '33' }]}>
-            <View style={[s.priorityDot, { backgroundColor: PRIORITY_COLOR[item.priority] }]} />
+          <View style={[s.priorityPill, { backgroundColor: (PRIORITY_COLOR[item.priority] ?? colors.textMuted) + '33' }]}>
+            <View style={[s.priorityDot, { backgroundColor: PRIORITY_COLOR[item.priority] ?? colors.textMuted }]} />
             <Text style={[s.priorityText, { color: '#fff' }]}>
-              {item.priority.charAt(0).toUpperCase() + item.priority.slice(1)} priority
+              {(item.priority ?? 'medium').charAt(0).toUpperCase() + (item.priority ?? 'medium').slice(1)} priority
             </Text>
           </View>
 
@@ -199,12 +217,12 @@ export default function ItemDetail() {
         {/* Stats row */}
         <View style={s.statsRow}>
           <View style={s.statItem}>
-            <Text style={s.statValue}>{item.steps.length}</Text>
+            <Text style={s.statValue}>{steps.length}</Text>
             <Text style={s.statLabel}>Steps</Text>
           </View>
           <View style={s.statDivider} />
           <View style={s.statItem}>
-            <Text style={s.statValue}>{docsHave}/{item.documents.length}</Text>
+            <Text style={s.statValue}>{docsHave}/{docs.length}</Text>
             <Text style={s.statLabel}>Documents</Text>
           </View>
           <View style={s.statDivider} />
@@ -230,16 +248,16 @@ export default function ItemDetail() {
         )}
 
         {/* ── Steps ── */}
-        <SectionHead label="Steps to complete" count={item.steps.length} />
+        <SectionHead label="Steps to complete" count={steps.length} />
         <View style={s.card}>
-          {item.steps.map((step, i) => {
+          {steps.map((step, i) => {
             const stepText = packText(step, language);
-            const isLast   = i === item.steps.length - 1;
+            const isLast   = i === steps.length - 1;
             return (
               <View key={i} style={s.stepRow}>
                 {/* connector line */}
                 <View style={s.stepLeft}>
-                  <View style={[s.stepBubble, i < item.steps.length && s.stepBubbleDone]}>
+                  <View style={[s.stepBubble, i < steps.length && s.stepBubbleDone]}>
                     <Text style={s.stepBubbleText}>{i + 1}</Text>
                   </View>
                   {!isLast && <View style={s.stepLine} />}
@@ -256,12 +274,12 @@ export default function ItemDetail() {
         </View>
 
         {/* ── Documents ── */}
-        <SectionHead label="Documents needed" count={item.documents.length} />
+        <SectionHead label="Documents needed" count={docs.length} />
         <View style={s.card}>
-          {item.documents.map((doc, i) => {
+          {docs.map((doc, i) => {
             const composite = `${key}:${doc}`;
             const have      = (documentStatuses[composite] ?? 'need') === 'have';
-            const isLast    = i === item.documents.length - 1;
+            const isLast    = i === docs.length - 1;
             return (
               <TouchableOpacity
                 key={doc}
@@ -293,18 +311,22 @@ export default function ItemDetail() {
         )}
 
         {/* ── Where to go ── */}
-        <SectionHead label="Where to go" />
-        <TouchableOpacity
-          style={[s.card, s.linkCard]}
-          onPress={() => Linking.openURL(item.where.official_url)}
-          activeOpacity={0.75}
-        >
-          <View style={s.linkCardLeft}>
-            <Text style={s.linkCardTitle}>Official website</Text>
-            <Text style={s.linkCardUrl} numberOfLines={1}>{item.where.official_url}</Text>
-          </View>
-          <LinkIcon color={colors.primary} />
-        </TouchableOpacity>
+        {item.where?.official_url ? (
+          <>
+            <SectionHead label="Where to go" />
+            <TouchableOpacity
+              style={[s.card, s.linkCard]}
+              onPress={() => Linking.openURL(item.where.official_url)}
+              activeOpacity={0.75}
+            >
+              <View style={s.linkCardLeft}>
+                <Text style={s.linkCardTitle}>Official website</Text>
+                <Text style={s.linkCardUrl} numberOfLines={1}>{item.where.official_url}</Text>
+              </View>
+              <LinkIcon color={colors.primary} />
+            </TouchableOpacity>
+          </>
+        ) : null}
 
         {/* ── What to say ── */}
         <SectionHead label="What to say at the counter" />
@@ -358,12 +380,15 @@ function ErrorScreen({ error, onRetry }: { error: string | null; onRetry: () => 
   );
 }
 
-function EmptyScreen() {
+function EmptyScreen({ onBack }: { onBack: () => void }) {
   return (
     <SafeAreaView style={s.screen}>
       <View style={s.center}>
         <Text style={s.errorIcon}>🔍</Text>
         <Text style={s.errorTitle}>Item not found</Text>
+        <TouchableOpacity style={s.retryBtn} onPress={onBack}>
+          <Text style={s.retryText}>Go back</Text>
+        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );

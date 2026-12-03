@@ -1,9 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import type { Pack, PackItem } from '@settlein/country-packs';
+import type { ActivePackResponse } from '../api/packs';
 
-export type { Pack, PackItem };
+export type Pack = ActivePackResponse;
 
 type PackStatus = 'idle' | 'loading' | 'success' | 'error';
 

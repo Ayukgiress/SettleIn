@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { useOnboarding } from '@/features/onboarding/useOnboarding';
 import WelcomeScreen from '@/features/onboarding/WelcomeScreen';
 import { RegionStep } from '@/features/onboarding/steps';
@@ -43,8 +44,10 @@ export default function OnboardingScreen() {
     setLanguage,
   } = useOnboarding();
 
+  const router = useRouter();
+
   if (step === 'welcome') {
-    return <WelcomeScreen onGetStarted={next} />;
+    return <WelcomeScreen onGetStarted={() => router.push('/consent')} />;
   }
 
   const StepComponent = STEP_COMPONENTS[step];

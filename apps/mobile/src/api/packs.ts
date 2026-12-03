@@ -1,8 +1,14 @@
-import { getPack } from '@settlein/country-packs';
-import type { Pack } from '@settlein/country-packs';
+import { apiFetch } from './client';
 
-export type { Pack, PackItem } from '@settlein/country-packs';
+export interface ActivePackResponse {
+  id: string;
+  countryCode: string;
+  region: string;
+  version: number;
+  content: Record<string, unknown>;
+  publishedAt: string;
+}
 
-export function getActivePack(country: string, region: string): Promise<Pack> {
-  return Promise.resolve(getPack(country, region));
+export function getActivePack(country: string, region: string) {
+  return apiFetch<ActivePackResponse>(`/packs/${country}/${region}/active`);
 }

@@ -21,7 +21,7 @@ const STORAGE_KEYS = [
 interface AuthUser {
   id: string;
   email: string;
-  name: string;
+  language: string;
 }
 
 interface AuthState {

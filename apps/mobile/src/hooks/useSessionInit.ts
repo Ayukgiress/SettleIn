@@ -39,7 +39,7 @@ export function useSessionInit() {
 
     try {
       if (online) {
-        await fetchPack(profile.country, profile.region);
+        await fetchPack(profile.country, 'BC');
         await fetchTimeline();
         setLastSyncedAt(new Date().toISOString());
       }

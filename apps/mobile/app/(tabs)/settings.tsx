@@ -83,25 +83,13 @@ export default function SettingsScreen() {
     setSaveMessage(null);
     try {
       const regionChanged = draft.region !== profile.region;
-      const datesChanged  = draft.arrivalDate !== profile.arrivalDate || draft.permitType !== profile.permitType;
 
       await updateProfile({
-        id: profile.id, email: profile.email, name: profile.name,
-        country: 'CA', region: draft.region,
-        arrivalDate: draft.arrivalDate || undefined,
-        status: draft.status as 'abroad' | 'just_arrived' | 'settled',
-        permitType: draft.permitType as PermitType,
-        language: draft.language,
+        destinationRegion: draft.region,
+        status: draft.status === 'just_arrived' ? 'worker' : draft.status === 'settled' ? 'resident' : 'visitor',
+        arrivalDate: draft.arrivalDate,
+        permitType: draft.permitType === 'pr' ? 'pr_card' : draft.permitType === 'open_work_permit' ? 'work_permit' : draft.permitType,
       });
-
-      if (regionChanged) {
-        const { getActivePack } = await import('@/api/packs');
-        const pack = await getActivePack('CA', draft.region);
-        usePackStore.getState().setPack({
-          ...pack,
-          items: pack.items.map((item) => ({ ...item, priority: 'medium' as const })),
-        });
-      }
 
       const updated: UserProfile = {
         ...profile, country: 'CA', region: draft.region,
@@ -114,11 +102,10 @@ export default function SettingsScreen() {
 
       if (draft.language !== language) {
         setLanguage(draft.language);
-        void updateProfile({ id: profile.id, email: profile.email, name: profile.name, language: draft.language });
       }
-      if (regionChanged || datesChanged) {
-        const pack = usePackStore.getState().pack;
-        if (pack) useTimelineStore.getState().replaceTimeline(pack, updated);
+      if (regionChanged) {
+        await usePackStore.getState().fetchPack('CA', draft.region);
+        await useTimelineStore.getState().fetchTimeline();
       }
 
       setSaveMessage(t('settings.saved'));
@@ -148,7 +135,7 @@ export default function SettingsScreen() {
   const regionLabel = REGIONS.find((r) => r.id === profile?.region)?.label ?? profile?.region ?? '—';
   const statusLabel = STATUSES.find((s) => s.id === profile?.status)?.label ?? '—';
   const permitLabel = PERMITS.find((p) => p.id === profile?.permitType)?.label ?? '—';
-  const initials    = (profile?.name ?? 'S').charAt(0).toUpperCase();
+  const initials = (profile?.email ?? 'S').charAt(0).toUpperCase();
 
   return (
     <SafeAreaView style={s.screen}>
@@ -161,7 +148,7 @@ export default function SettingsScreen() {
               <Text style={s.avatarText}>{initials}</Text>
             </View>
           </View>
-          <Text style={s.heroName}>{profile?.name ?? '—'}</Text>
+          <Text style={s.heroName}>{profile?.email ?? '—'}</Text>
           <Text style={s.heroEmail}>{profile?.email ?? '—'}</Text>
           <View style={s.heroBadge}>
             <Text style={s.heroBadgeText}>{statusLabel}</Text>
@@ -224,7 +211,7 @@ export default function SettingsScreen() {
               style={[s.langChip, language === l.id && s.langChipActive]}
               onPress={() => {
                 setLanguage(l.id);
-                void updateProfile({ id: profile?.id ?? '', email: profile?.email ?? '', name: profile?.name ?? '', language: l.id }).catch(() => {});
+                void updateProfile({ destinationRegion: profile?.region ?? '', status: 'visitor', arrivalDate: profile?.arrivalDate ?? '', permitType: profile?.permitType ?? 'work_permit' }).catch(() => {});
               }}
               accessibilityRole="button"
               accessibilityState={{ selected: language === l.id }}

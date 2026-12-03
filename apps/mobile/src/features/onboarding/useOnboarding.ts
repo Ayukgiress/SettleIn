@@ -6,13 +6,8 @@ import { useTimelineStore } from '../../store/timeline.store';
 import { useSettingsStore } from '../../store/settings.store';
 import { useAuthStore } from '../../store/auth.store';
 import { updateProfile } from '../../api/profile';
-import { getActivePack } from '../../api/packs';
-import { generateTimeline } from '@settlein/timeline-engine';
-import type { Profile as SharedProfile, TimelineItem as SharedTimelineItem } from '@settlein/shared-types';
 import { trackEvent } from '../../lib/analytics';
-import { addDays, formatDateISO } from '../../lib/dates';
 import type { ArrivalStatus, PermitType, UserProfile } from '../../store/profile.store';
-import type { TimelineEntry } from '../../store/timeline.store';
 
 type OnboardingStep = 'welcome' | 'region' | 'status' | 'arrival' | 'permit' | 'language';
 
@@ -44,7 +39,8 @@ const PERMITS: { id: PermitType; label: string }[] = [
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 export function useOnboarding() {
-  const [stepIndex, setStepIndex] = useState(0);
+  const consentGiven = useSettingsStore((s) => s.consentGiven);
+  const [stepIndex, setStepIndex] = useState(() => consentGiven ? 1 : 0);
   const [region, setRegion] = useState('');
   const [status, setStatus] = useState<ArrivalStatus>('abroad');
   const [arrivalDate, setArrivalDate] = useState('');
@@ -92,10 +88,17 @@ export function useOnboarding() {
       const user = useAuthStore.getState().user;
       if (!user) throw new Error('Not signed in');
 
+      await updateProfile({
+        destinationRegion: region,
+        status: status === 'just_arrived' ? 'worker' : status === 'settled' ? 'resident' : 'visitor',
+        arrivalDate,
+        permitType: permitType === 'pr' ? 'pr_card' : permitType === 'open_work_permit' ? 'work_permit' : permitType as string,
+      });
+
       const profile: UserProfile = {
         id: user.id,
         email: user.email,
-        name: user.name,
+        name: '',
         country: 'CA',
         region,
         arrivalDate: arrivalDate || null,
@@ -104,55 +107,11 @@ export function useOnboarding() {
         language,
       };
 
-      await updateProfile({
-        id: user.id,
-        email: user.email,
-        name: user.name,
-        country: 'CA',
-        region,
-        arrivalDate,
-        status,
-        permitType,
-        language,
-      });
-
       useProfileStore.getState().setProfile(profile);
       useSettingsStore.getState().setLanguage(language);
 
-      const pack = await getActivePack('CA', region);
-      usePackStore.getState().setPack(pack);
-
-      const sharedItems: SharedTimelineItem[] = pack.items.map((item) => ({
-        key: item.key,
-        title: item.title.en,
-        description: item.steps?.[0]?.en ?? '',
-        category: item.module,
-        dayOffset: item.due_offset_days,
-      }));
-
-      const sharedProfile: SharedProfile = {
-        country: 'CA',
-        region,
-        arrivalDate: profile.arrivalDate ?? new Date().toISOString().slice(0, 10),
-      };
-
-      const generated = generateTimeline(sharedItems, sharedProfile);
-      const base = new Date(sharedProfile.arrivalDate);
-
-      const entries: TimelineEntry[] = generated.map((item) => ({
-        key: item.key,
-        title: item.title,
-        titleFr: undefined,
-        description: item.description,
-        category: item.category,
-        priority: 'medium',
-        status: 'pending',
-        dueDate: formatDateISO(addDays(base, item.dayOffset)),
-        dayOffset: item.dayOffset,
-      }));
-
-      useTimelineStore.getState().setItems(entries);
-      useTimelineStore.getState().setLastSyncedAt(new Date().toISOString());
+      await usePackStore.getState().fetchPack('CA', 'BC');
+      await useTimelineStore.getState().fetchTimeline();
 
       trackEvent('onboarding_completed');
       router.replace('/(tabs)');

@@ -1,11 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
-import { generateTimeline } from '@settlein/timeline-engine';
-import type { Profile as SharedProfile, TimelineItem as SharedTimelineItem } from '@settlein/shared-types';
-import { addDays, formatDateISO } from '../lib/dates';
-import type { Pack } from './pack.store';
-import type { UserProfile } from './profile.store';
 
 export type ItemStatus = 'pending' | 'in_progress' | 'completed';
 
@@ -17,7 +12,7 @@ export interface TimelineEntry {
   category: string;
   priority: 'high' | 'medium' | 'low';
   status: ItemStatus;
-  dueDate: string; // ISO date string
+  dueDate: string;
   dayOffset: number;
 }
 
@@ -35,7 +30,6 @@ interface TimelineState {
   setLastSyncedAt: (iso: string | null) => void;
   setStatus: (status: TimelineStatus, error: string | null) => void;
   fetchTimeline: () => Promise<void>;
-  replaceTimeline: (pack: Pack, profile: UserProfile) => void;
 }
 
 export const useTimelineStore = create<TimelineState>()(
@@ -67,14 +61,18 @@ export const useTimelineStore = create<TimelineState>()(
         try {
           const { getTimeline } = await import('../api/timeline');
           const response = await getTimeline();
-          const base = response.arrivalDate ? new Date(response.arrivalDate) : new Date();
           set({
             items: response.items.map((item) => ({
-              ...item,
-              priority: 'medium' as const,
-              dueDate: formatDateISO(addDays(base, item.dayOffset)),
+              key: item.itemKey,
+              title: item.title,
+              description: item.summary,
+              category: '',
+              priority: item.priority >= 3 ? 'high' as const : item.priority === 2 ? 'medium' as const : 'low' as const,
+              status: item.status === 'done' ? 'completed' as const : item.status === 'in_progress' ? 'in_progress' as const : 'pending' as const,
+              dueDate: item.dueDate,
+              dayOffset: 0,
             })),
-            lastSyncedAt: response.arrivalDate ?? new Date().toISOString(),
+            lastSyncedAt: response.serverTime,
             status: 'success',
             error: null,
           });
@@ -84,40 +82,6 @@ export const useTimelineStore = create<TimelineState>()(
             error: err instanceof Error ? err.message : 'Unable to load timeline',
           });
         }
-      },
-      replaceTimeline: (pack, profile) => {
-        set((state) => {
-          const sharedItems: SharedTimelineItem[] = pack.items.map((item) => ({
-            key: item.key,
-            title: item.title.en,
-            description: item.steps?.[0]?.en ?? '',
-            category: item.module,
-            dayOffset: item.due_offset_days,
-          }));
-          const sharedProfile: SharedProfile = {
-            country: profile.country,
-            region: profile.region,
-            arrivalDate: profile.arrivalDate ?? new Date().toISOString().slice(0, 10),
-          };
-          const generated = generateTimeline(sharedItems, sharedProfile);
-          const base = new Date(sharedProfile.arrivalDate);
-          const byKey = new Map(state.items.map((i) => [i.key, i.status]));
-          const items = generated.map((item) => {
-            const packItem = pack.items.find((p) => p.key === item.key);
-            return {
-              key: item.key,
-              title: item.title,
-              titleFr: packItem?.title.fr,
-              description: item.description,
-              category: item.category,
-              priority: packItem?.priority ?? ('medium' as const),
-              status: byKey.get(item.key) ?? 'pending',
-              dueDate: formatDateISO(addDays(base, item.dayOffset)),
-              dayOffset: item.dayOffset,
-            };
-          });
-          return { items, lastSyncedAt: new Date().toISOString() };
-        });
       },
     }),
     {

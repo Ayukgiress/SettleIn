@@ -1,29 +1,39 @@
 import { apiFetch } from './client';
-import type { ArrivalStatus, PermitType } from '../store/profile.store';
 
 export interface Profile {
   id: string;
   email: string;
-  name: string;
-  country: string;
-  region: string;
+  language: string;
+  destinationRegion: string;
+  status: string;
   arrivalDate: string;
-  status: ArrivalStatus;
-  permitType: PermitType;
-  language: 'en' | 'fr';
+  permitType: string;
+  jobStartDate?: string;
+  originCountry?: string;
+  educationLevel?: string;
+}
+
+export interface UpdateProfilePayload {
+  destinationRegion: string;
+  status: string;
+  arrivalDate: string;
+  permitType: string;
+  jobStartDate?: string;
+  originCountry?: string;
+  educationLevel?: string;
 }
 
 export function getProfile() {
   return apiFetch<Profile>('/me/profile');
 }
 
-export function updateProfile(data: Partial<Profile>) {
+export function updateProfile(data: UpdateProfilePayload) {
   return apiFetch<Profile>('/me/profile', {
-    method: 'PATCH',
+    method: 'PUT',
     body: JSON.stringify(data),
   });
 }
 
 export function deleteAccount() {
-  return apiFetch<void>('/me/account', { method: 'DELETE' });
+  return apiFetch<void>('/me', { method: 'DELETE' });
 }

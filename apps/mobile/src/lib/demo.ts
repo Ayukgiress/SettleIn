@@ -7,7 +7,7 @@ import type { TimelineEntry } from '../store/timeline.store';
  * returns local data and the navigation guard skips auth/onboarding so every
  * screen can be reviewed offline.
  */
-export const DEMO_MODE = true;
+export const DEMO_MODE = false;
 
 export const demoProfile: UserProfile = {
   id: 'demo-user-1',

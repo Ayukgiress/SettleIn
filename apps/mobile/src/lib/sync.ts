@@ -1,5 +1,5 @@
-import type { TimelineEntry } from '../store/timeline.store';
-import { apiFetch } from '../api/client';
+import { syncTimeline } from '../api/timeline';
+import type { SyncResponse } from '../api/timeline';
 import { useOutboxStore } from '../store/outbox.store';
 import { useTimelineStore } from '../store/timeline.store';
 
@@ -15,21 +15,41 @@ export async function flushOutbox(): Promise<boolean> {
   if (changes.length === 0) return true;
 
   const body = {
-    items: changes
+    changes: changes
       .filter((c) => c.type === 'item_status')
-      .map((c) => ({ key: c.payload.key, status: c.payload.status })),
+      .map((c) => ({
+        itemKey: c.payload.key,
+        status: c.payload.status as 'not_started' | 'in_progress' | 'done',
+        clientUpdatedAt: c.payload.client_updated_at,
+      })),
     documents: changes
       .filter((c) => c.type === 'document_status')
-      .map((c) => ({ key: c.payload.key, status: c.payload.status })),
+      .map((c) => {
+        const [itemKey, documentKey] = c.payload.key.split(':');
+        return {
+          itemKey,
+          documentKey,
+          state: c.payload.status as 'have' | 'need',
+          clientUpdatedAt: c.payload.client_updated_at,
+        };
+      }),
   };
 
-  const res = await apiFetch<{ items?: TimelineEntry[] }>('/me/sync', {
-    method: 'POST',
-    body: JSON.stringify(body),
-  });
+  const res: SyncResponse = await syncTimeline(body);
 
-  if (res.items) {
-    useTimelineStore.getState().setItems(res.items);
+  if (res.timeline?.length) {
+    useTimelineStore.getState().setItems(
+      res.timeline.map((item) => ({
+        key: item.itemKey,
+        title: item.title,
+        description: item.summary,
+        category: '',
+        priority: item.priority >= 3 ? 'high' as const : item.priority === 2 ? 'medium' as const : 'low' as const,
+        status: item.status === 'done' ? 'completed' as const : item.status === 'in_progress' ? 'in_progress' as const : 'pending' as const,
+        dueDate: item.dueDate,
+        dayOffset: 0,
+      })),
+    );
   }
   useOutboxStore.getState().clearChanges();
   return true;

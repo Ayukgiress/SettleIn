@@ -90,7 +90,7 @@ export default function TimelineScreen() {
   const now      = new Date();
   const dayName  = DAYS[now.getDay()];
   const dateStr  = `${MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
-  const firstName = profile?.name?.split(' ')[0] ?? 'there';
+  const firstName = profile?.email?.split('@')[0] ?? 'there';
 
   return (
     <SafeAreaView style={s.screen}>
@@ -106,7 +106,7 @@ export default function TimelineScreen() {
           {/* Left: avatar + greeting */}
           <View style={s.topLeft}>
             <Avatar
-              name={profile?.name ?? 'U'}
+              name={profile?.email ?? 'U'}
               onPress={() => router.push('/(tabs)/settings')}
             />
             <View style={s.topGreeting}>
@@ -184,7 +184,7 @@ export default function TimelineScreen() {
                 <TaskRow
                   key={item.key}
                   title={item.title}
-                  meta={formatDateISO(new Date(item.dueDate))}
+                  meta={item.dueDate ? formatDateISO(new Date(item.dueDate)) : '—'}
                   priority={item.priority}
                   status={item.status as BadgeVariant}
                   onPress={() => router.push(`/item/${item.key}`)}

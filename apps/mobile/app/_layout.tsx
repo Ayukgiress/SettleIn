@@ -33,6 +33,7 @@ function useProtectedRoute() {
     const inAuth = segments[0] === '(auth)';
     const inOnboarding = segments[0] === '(onboarding)';
     const inTabs = segments[0] === '(tabs)';
+    const inItem = segments[0] === 'item';
 
     if (DEMO_MODE) {
       if (!inTabs) router.replace('/(tabs)');
@@ -40,7 +41,7 @@ function useProtectedRoute() {
     }
 
     if (!consentGiven) {
-      if (!inConsent) router.replace('/consent');
+      if (!inOnboarding && !inConsent) router.replace('/(onboarding)');
       return;
     }
     if (!token) {
@@ -51,7 +52,7 @@ function useProtectedRoute() {
       if (!inOnboarding) router.replace('/(onboarding)');
       return;
     }
-    if (!inTabs) {
+    if (!inTabs && !inItem) {
       router.replace('/(tabs)');
     }
   }, [isHydrated, consentGiven, token, profile, segments]);

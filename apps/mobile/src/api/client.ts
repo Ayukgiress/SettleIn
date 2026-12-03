@@ -18,10 +18,10 @@ async function doRefresh(): Promise<string> {
 
   if (!res.ok) throw new Error('Refresh failed');
 
-  const data = (await res.json()) as { token: string; refreshToken: string };
-  await secureStorage.setItem(TOKEN_KEY, data.token);
+  const data = (await res.json()) as { accessToken: string; refreshToken: string };
+  await secureStorage.setItem(TOKEN_KEY, data.accessToken);
   await secureStorage.setItem(REFRESH_KEY, data.refreshToken);
-  return data.token;
+  return data.accessToken;
 }
 
 async function getValidToken(): Promise<string | null> {

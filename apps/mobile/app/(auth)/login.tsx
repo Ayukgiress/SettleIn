@@ -35,7 +35,7 @@ export default function LoginScreen() {
     setLoading(true);
     try {
       const res = await login(trimmedEmail, password);
-      await setAuth(res.token, res.refreshToken, res.user);
+      await setAuth(res.accessToken, res.refreshToken, res.user);
       // Guard in _layout.tsx will redirect to onboarding or tabs.
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {

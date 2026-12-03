@@ -1,9 +1,9 @@
 import { apiFetch } from './client';
 
 export interface AuthResponse {
-  token: string;
+  accessToken: string;
   refreshToken: string;
-  user: { id: string; email: string; name: string };
+  user: { id: string; email: string; language: string };
 }
 
 export function login(email: string, password: string) {
@@ -13,10 +13,10 @@ export function login(email: string, password: string) {
   });
 }
 
-export function register(email: string, password: string, name: string) {
+export function register(email: string, password: string, language: string) {
   return apiFetch<AuthResponse>('/auth/register', {
     method: 'POST',
-    body: JSON.stringify({ email, password, name }),
+    body: JSON.stringify({ email, password, language }),
   });
 }
 
