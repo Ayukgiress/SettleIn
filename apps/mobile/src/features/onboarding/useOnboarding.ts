@@ -1,0 +1,153 @@
+import { useState, useCallback } from 'react';
+import { NativeModules, Platform } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useProfileStore } from '../../store/profile.store';
+import { usePackStore } from '../../store/pack.store';
+import { useTimelineStore } from '../../store/timeline.store';
+import { useSettingsStore } from '../../store/settings.store';
+import { useAuthStore } from '../../store/auth.store';
+import { updateProfile } from '../../api/profile';
+import { trackEvent } from '../../lib/analytics';
+import type { ArrivalStatus, PermitType, UserProfile } from '../../store/profile.store';
+
+function detectPhoneLanguage(): 'en' | 'fr' {
+  const locale: string =
+    (Platform.OS === 'ios'
+      ? NativeModules.SettingsManager?.settings?.AppleLocale ||
+        NativeModules.SettingsManager?.settings?.AppleLanguages?.[0]
+      : NativeModules.I18nManager?.localeIdentifier) ?? 'en';
+  return locale.startsWith('fr') ? 'fr' : 'en';
+}
+
+type OnboardingStep = 'welcome' | 'region' | 'status' | 'arrival' | 'permit';
+
+const QUESTION_STEPS: OnboardingStep[] = ['region', 'status', 'arrival', 'permit'];
+const STEPS: OnboardingStep[] = ['welcome', ...QUESTION_STEPS];
+
+const REGIONS = [
+  { id: 'lower-mainland' as const, label: 'Vancouver & Lower Mainland' },
+  { id: 'vancouver-island' as const, label: 'Vancouver Island' },
+  { id: 'interior' as const, label: 'Interior BC' },
+  { id: 'northern' as const, label: 'Northern BC' },
+];
+
+const STATUSES: { id: ArrivalStatus; label: string }[] = [
+  { id: 'abroad', label: "I'm still abroad" },
+  { id: 'just_arrived', label: 'Just arrived' },
+  { id: 'settled', label: 'Settled' },
+];
+
+const PERMITS: { id: PermitType; label: string }[] = [
+  { id: 'work_permit', label: 'Work permit' },
+  { id: 'study_permit', label: 'Study permit' },
+  { id: 'open_work_permit', label: 'Open work permit' },
+  { id: 'pr', label: 'Permanent resident' },
+  { id: 'visitor', label: 'Visitor' },
+  { id: 'other', label: 'Other' },
+];
+
+const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+export function useOnboarding() {
+  const consentGiven = useSettingsStore((s) => s.consentGiven);
+  const [stepIndex, setStepIndex] = useState(() => consentGiven ? 1 : 0);
+  const [region, setRegion] = useState('');
+  const [status, setStatus] = useState<ArrivalStatus>('abroad');
+  const [arrivalDate, setArrivalDate] = useState('');
+  const [permitType, setPermitType] = useState<PermitType>('work_permit');
+  const [language, setLanguage] = useState<'en' | 'fr'>(detectPhoneLanguage);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
+
+  const step = STEPS[stepIndex];
+
+  const questionIndex = step === 'welcome' ? 0 : QUESTION_STEPS.indexOf(step) + 1;
+
+  const canNext = (() => {
+    switch (step) {
+      case 'welcome':
+        return true;
+      case 'region':
+        return REGIONS.some((r) => r.id === region);
+      case 'status':
+        return STATUSES.some((s) => s.id === status);
+      case 'arrival':
+        return DATE_REGEX.test(arrivalDate) && !isNaN(new Date(arrivalDate).getTime());
+      case 'permit':
+        return PERMITS.some((p) => p.id === permitType);
+    }
+  })();
+
+  const back = () => {
+    if (stepIndex > 0) setStepIndex(stepIndex - 1);
+  };
+
+  const next = () => {
+    if (!canNext) return;
+    if (stepIndex < STEPS.length - 1) setStepIndex(stepIndex + 1);
+    else void finish();
+  };
+
+  const finish = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const user = useAuthStore.getState().user;
+      if (!user) throw new Error('Not signed in');
+
+      await updateProfile({
+        destinationRegion: region,
+        status: status === 'just_arrived' ? 'worker' : status === 'settled' ? 'resident' : 'visitor',
+        arrivalDate,
+        permitType: permitType === 'pr' ? 'pr_card' : permitType === 'open_work_permit' ? 'work_permit' : permitType as string,
+      });
+
+      const profile: UserProfile = {
+        id: user.id,
+        email: user.email,
+        name: '',
+        country: 'CA',
+        region,
+        arrivalDate: arrivalDate || null,
+        status,
+        permitType,
+        language,
+      };
+
+      useProfileStore.getState().setProfile(profile);
+      useSettingsStore.getState().setLanguage(language);
+      await usePackStore.getState().fetchPack('CA', 'BC');
+      await useTimelineStore.getState().fetchTimeline();
+
+      trackEvent('onboarding_completed');
+      router.replace('/(tabs)');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to complete onboarding. Try again.');
+      setLoading(false);
+    }
+  }, [region, status, arrivalDate, permitType, language, stepIndex, router]);
+
+  return {
+    step,
+    stepIndex,
+    questionIndex,
+    totalSteps: QUESTION_STEPS.length,
+    loading,
+    error,
+    back,
+    next,
+    canNext,
+    region,
+    setRegion,
+    status,
+    setStatus,
+    arrivalDate,
+    setArrivalDate,
+    permitType,
+    setPermitType,
+    REGIONS,
+    STATUSES,
+    PERMITS,
+  };
+}

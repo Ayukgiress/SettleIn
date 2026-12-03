@@ -1,0 +1,12 @@
+{
+  "name": "@settlein/country-packs",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

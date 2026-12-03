@@ -1,0 +1,37 @@
+export interface PackDocument {
+  key: string;
+  title: string;
+  type: 'have' | 'need';
+  description: string;
+}
+
+export interface PackStep {
+  key: string;
+  title: string;
+  description: string;
+  dayOffset: number;
+}
+
+export interface PackItem {
+  key: string;
+  module: string;
+  title: { en: string; fr?: string };
+  anchor: string;
+  due_offset_days: number;
+  priority: 'high' | 'medium' | 'low';
+  eligibility: { statuses: string[]; permit_types: string[] };
+  steps: { en: string; fr?: string }[];
+  documents: string[];
+  cost: { amount: number; currency: string; note?: string };
+  where: { type: string; official_url: string };
+  what_to_say: { en: string; fr?: string };
+  source_url: string;
+  verified_on: string;
+}
+
+export interface Pack {
+  id: string;
+  country: string;
+  region: string;
+  items: PackItem[];
+}

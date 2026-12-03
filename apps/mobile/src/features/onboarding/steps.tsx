@@ -1,0 +1,143 @@
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, ScrollView } from 'react-native';
+import { t } from '@/i18n';
+import type { ArrivalStatus, PermitType } from '@/store/profile.store';
+
+const NAVY  = '#1E3A8A';
+const BLUE  = '#2563EB';
+const BLUE_LIGHT = '#DBEAFE';
+
+type Option = { id: string; key: string };
+
+function OptionCard({ option, selected, onPress }: {
+  option: Option; selected: boolean; onPress: () => void;
+}) {
+  const label = t(option.key);
+  return (
+    <TouchableOpacity
+      style={[cs.card, selected && cs.cardSelected]}
+      onPress={onPress}
+      activeOpacity={0.7}
+      accessibilityRole="radio"
+      accessibilityState={{ checked: selected }}
+      accessibilityLabel={label}
+    >
+      <View style={cs.cardInner}>
+        <View style={[cs.radio, selected && cs.radioSelected]}>
+          {selected && <View style={cs.radioDot} />}
+        </View>
+        <Text style={[cs.label, selected && cs.labelSelected]}>{label}</Text>
+      </View>
+    </TouchableOpacity>
+  );
+}
+
+const cs = StyleSheet.create({
+  card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: '#E2E8F0',
+    padding: 16,
+    marginBottom: 10,
+    minHeight: 56,
+    justifyContent: 'center',
+  },
+  cardSelected: {
+    borderColor: BLUE,
+    backgroundColor: BLUE_LIGHT,
+  },
+  cardInner:    { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  radio:        { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: '#CBD5E1', alignItems: 'center', justifyContent: 'center' },
+  radioSelected:{ borderColor: BLUE },
+  radioDot:     { width: 10, height: 10, borderRadius: 5, backgroundColor: BLUE },
+  label:        { fontSize: 15, color: '#0F172A', flex: 1, fontWeight: '500' },
+  labelSelected:{ color: NAVY, fontWeight: '600' },
+});
+
+const REGION_OPTIONS: Option[] = [
+  { id: 'lower-mainland',  key: 'onboarding.steps.region.options.lower-mainland' },
+  { id: 'vancouver-island',key: 'onboarding.steps.region.options.vancouver-island' },
+  { id: 'interior',        key: 'onboarding.steps.region.options.interior' },
+  { id: 'northern',        key: 'onboarding.steps.region.options.northern' },
+];
+
+const STATUS_OPTIONS: Option[] = [
+  { id: 'abroad',       key: 'onboarding.steps.status.options.abroad' },
+  { id: 'just_arrived', key: 'onboarding.steps.status.options.just_arrived' },
+  { id: 'settled',      key: 'onboarding.steps.status.options.settled' },
+];
+
+const PERMIT_OPTIONS: Option[] = [
+  { id: 'work_permit',      key: 'onboarding.steps.permit.options.work_permit' },
+  { id: 'study_permit',     key: 'onboarding.steps.permit.options.study_permit' },
+  { id: 'open_work_permit', key: 'onboarding.steps.permit.options.open_work_permit' },
+  { id: 'pr',               key: 'onboarding.steps.permit.options.pr' },
+  { id: 'visitor',          key: 'onboarding.steps.permit.options.visitor' },
+  { id: 'other',            key: 'onboarding.steps.permit.options.other' },
+];
+
+export function RegionStep({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
+  return (
+    <ScrollView contentContainerStyle={ss.list} showsVerticalScrollIndicator={false}>
+      {REGION_OPTIONS.map((o) => (
+        <OptionCard key={o.id} option={o} selected={selected === o.id} onPress={() => onSelect(o.id)} />
+      ))}
+    </ScrollView>
+  );
+}
+
+export function StatusStep({ selected, onSelect }: { selected: ArrivalStatus; onSelect: (id: ArrivalStatus) => void }) {
+  return (
+    <ScrollView contentContainerStyle={ss.list} showsVerticalScrollIndicator={false}>
+      {STATUS_OPTIONS.map((o) => (
+        <OptionCard key={o.id} option={o} selected={selected === o.id} onPress={() => onSelect(o.id as ArrivalStatus)} />
+      ))}
+    </ScrollView>
+  );
+}
+
+export function ArrivalStep({ value, onValue, label, helper }: {
+  value: string; onValue: (v: string) => void; label: string; helper: string;
+}) {
+  return (
+    <ScrollView contentContainerStyle={ss.list} showsVerticalScrollIndicator={false}>
+      <Text style={ss.fieldLabel}>{label}</Text>
+      <TextInput
+        style={ss.input}
+        placeholder="YYYY-MM-DD"
+        placeholderTextColor="#94A3B8"
+        value={value}
+        onChangeText={onValue}
+        keyboardType="numbers-and-punctuation"
+      />
+      <Text style={ss.helper}>{helper}</Text>
+    </ScrollView>
+  );
+}
+
+export function PermitStep({ selected, onSelect }: { selected: PermitType; onSelect: (id: PermitType) => void }) {
+  return (
+    <ScrollView contentContainerStyle={ss.list} showsVerticalScrollIndicator={false}>
+      {PERMIT_OPTIONS.map((o) => (
+        <OptionCard key={o.id} option={o} selected={selected === o.id} onPress={() => onSelect(o.id as PermitType)} />
+      ))}
+    </ScrollView>
+  );
+}
+
+const ss = StyleSheet.create({
+  list:       { padding: 16, paddingTop: 12 },
+  fieldLabel: { fontSize: 13, fontWeight: '600', color: '#475569', marginBottom: 8, marginTop: 4, textTransform: 'uppercase', letterSpacing: 0.6 },
+  input: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: '#E2E8F0',
+    padding: 16,
+    fontSize: 16,
+    color: '#0F172A',
+    minHeight: 56,
+    fontWeight: '500',
+  },
+  helper: { fontSize: 13, color: '#64748B', marginTop: 8, lineHeight: 19 },
+});

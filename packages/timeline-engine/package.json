@@ -1,0 +1,15 @@
+{
+  "name": "@settlein/timeline-engine",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@settlein/shared-types": "*"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "country": "CA",
+  "region": "BC",
+  "version": "1.0.0",
+  "generated_on": "2026-12-02",
+  "items": [
+    {
+      "key": "health_coverage_msp",
+      "module": "first_90_days",
+      "title": {
+        "en": "Enrol in BC Medical Services Plan (MSP)",
+        "fr": "Inscrivez-vous au régime d'assurance-maladie de la C.-B. (MSP)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 3,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit"]
+      },
+      "steps": [
+        {
+          "en": "Submit the BC Application for Health and Drug Coverage online, in person at a Service BC office, or by mail as soon as you arrive in British Columbia.",
+          "fr": "Soumettez la demande d'assurance-maladie et d'assurance-médicaments de la C.-B. en ligne, en personne dans un bureau Service BC ou par la poste dès votre arrivée en Colombie-Britannique."
+        },
+        {
+          "en": "Complete step two by visiting an ICBC driver licensing office with two pieces of accepted ID (at least one primary ID) to verify your identity, declare BC residency, and have your photo taken.",
+          "fr": "Terminez la deuxième étape en vous rendant dans un bureau de permis de conduire de l'ICBC avec deux pièces d'identité acceptées (dont au moins une pièce principale) pour vérifier votre identité, déclarer votre résidence en C.-B. et faire prendre votre photo."
+        },
+        {
+          "en": "Arrange private health insurance to cover the mandatory wait period (the balance of your arrival month plus two full calendar months).",
+          "fr": "Souscrivez une assurance maladie privée pour couvrir la période d'attente obligatoire (le reste du mois d'arrivée plus deux mois civils complets)."
+        }
+      ],
+      "documents": [
+        "passport",
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_and_office",
+        "official_url": "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/eligibility-and-enrolment/how-to-enrol"
+      },
+      "what_to_say": {
+        "en": "I just moved to British Columbia, submitted my MSP application, and am here to complete my ID check and photo.",
+        "fr": "Je viens d'emménager en Colombie-Britannique, j'ai soumis ma demande au MSP et je viens effectuer ma vérification d'identité et ma photo."
+      },
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/eligibility-and-enrolment/how-to-enrol",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "national_tax_id",
+      "module": "first_90_days",
+      "title": {
+        "en": "Apply for your Social Insurance Number (SIN)",
+        "fr": "Demandez votre numéro d'assurance sociale (NAS)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit_with_work_condition"]
+      },
+      "steps": [
+        {
+          "en": "Apply online by uploading clear digital copies (front and back, showing all borders) of one primary identity document and one secondary identity document, or visit a Service Canada Centre in person with originals.",
+          "fr": "Faites une demande en ligne en téléversant des copies numériques claires (recto verso, montrant toutes les bordures) d'un document d'identité principal et d'un document d'identité secondaire, ou présentez-vous dans un Centre Service Canada avec les originaux."
+        },
+        {
+          "en": "If your documents are not in English or French, include the original document plus a certified translation (or a translation with a notarized affidavit).",
+          "fr": "Si vos documents ne sont ni en français ni en anglais, joignez le document original accompagné d'une traduction certifiée (ou d'une traduction avec déclaration sous serment)."
+        },
+        {
+          "en": "Protect your 9-digit SIN—only share it when legally required, such as with your employer after being hired, your bank for tax reporting, or government programs.",
+          "fr": "Protégez votre NAS à 9 chiffres : ne le communiquez que lorsque la loi l'exige, par exemple à votre employeur après l'embauche, à votre banque pour les impôts ou aux programmes gouvernementaux."
+        }
+      ],
+      "documents": [
+        "primary_identity_document_pr_card_copr_or_permit",
+        "secondary_identity_document_valid_passport_or_canadian_gov_id"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.canada.ca/en/employment-social-development/services/sin/apply.html"
+      },
+      "what_to_say": {
+        "en": "Why do you need my Social Insurance Number, and is it legally required for this transaction?",
+        "fr": "Pourquoi avez-vous besoin de mon numéro d'assurance sociale et est-il légalement exigé pour cette démarche ?"
+      },
+      "source_url": "https://www.canada.ca/en/employment-social-development/services/sin/required-documents.html",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "bank_account",
+      "module": "first_90_days",
+      "title": {
+        "en": "Open a Canadian bank account",
+        "fr": "Ouvrez un compte bancaire canadien"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Compare account fees, features, and newcomer banking packages using the FCAC Account Comparison Tool before choosing a bank.",
+          "fr": "Comparez les frais, les caractéristiques et les forfaits pour nouveaux arrivants à l'aide de l'Outil de comparaison de comptes de l'ACFC avant de choisir une banque."
+        },
+        {
+          "en": "Visit a branch in person with original identification: either 2 documents (1 showing name and date of birth, such as a foreign passport, plus 1 showing name and address, such as a government notice or Canadian utility bill) OR 1 document showing name and date of birth plus identity confirmation from a bank customer or person of good standing in the community.",
+          "fr": "Rendez-vous en succursale avec des pièces d'identité originales : soit 2 documents (1 indiquant votre nom et date de naissance, comme un passeport étranger, plus 1 indiquant votre nom et adresse), soit 1 document indiquant votre nom et date de naissance plus une confirmation d'identité par un client de la banque ou une personne reconnue dans la collectivité."
+        },
+        {
+          "en": "Read the account agreement carefully and keep a copy for your records.",
+          "fr": "Lisez attentivement la convention de compte et conservez-en une copie pour vos dossiers."
+        }
+      ],
+      "documents": [
+        "foreign_passport",
+        "proof_of_address_or_identity_confirmation"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.canada.ca/en/financial-consumer-agency/services/banking/opening-bank-account.html"
+      },
+      "what_to_say": {
+        "en": "I am a newcomer to Canada and would like to open a personal bank account using my original identification.",
+        "fr": "Je suis un nouvel arrivant au Canada et je souhaite ouvrir un compte bancaire personnel avec mes pièces d'identité originales."
+      },
+      "source_url": "https://www.canada.ca/en/financial-consumer-agency/services/banking/opening-bank-account.html",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "phone_sim_setup",
+      "module": "first_90_days",
+      "title": {
+        "en": "Set up a Canadian phone number and SIM",
+        "fr": "Obtenez un numéro de téléphone et une carte SIM canadiens"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Choose a prepaid (pay-as-you-go) plan if you do not yet have a Canadian credit history—prepaid plans require no contract or credit check, only money and ID such as your passport.",
+          "fr": "Choisissez un forfait prépayé (à la carte) si vous n'avez pas encore d'historique de crédit au Canada : ces forfaits n'exigent ni contrat ni vérification de crédit, seulement un paiement et une pièce d'identité comme votre passeport."
+        },
+        {
+          "en": "Purchase a SIM card (most cost $10 CAD or less) and load funds for calls, texts, and data, or compare postpaid monthly contracts once you establish credit.",
+          "fr": "Achetez une carte SIM (la plupart coûtent 10 $ CAD ou moins) et ajoutez des fonds pour les appels, textos et données, ou comparez les forfaits postpayés une fois votre crédit établi."
+        }
+      ],
+      "documents": [
+        "passport"
+      ],
+      "cost": {
+        "amount": 10,
+        "currency": "CAD",
+        "note": "Most SIM cards cost $10 CAD or less; prepaid or monthly plan usage rates vary by provider."
+      },
+      "where": {
+        "type": "retail_or_online",
+        "official_url": "https://www.welcomebc.ca/start-your-life-in-b-c/after-arriving-in-bc"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in BC and want a prepaid SIM plan with no contract or credit check.",
+        "fr": "Je suis récemment arrivé en C.-B. et je souhaite un forfait SIM prépayé sans contrat ni vérification de crédit."
+      },
+      "source_url": "https://www.welcomebc.ca/start-your-life-in-b-c/after-arriving-in-bc",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "local_id_bc_services_card",
+      "module": "first_90_days",
+      "title": {
+        "en": "Get your BC Services Card",
+        "fr": "Obtenez votre carte Services C.-B."
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit"]
+      },
+      "steps": [
+        {
+          "en": "Book an appointment (or check walk-in hours) at an ICBC driver licensing office after submitting your MSP application.",
+          "fr": "Prenez rendez-vous (ou vérifiez les heures sans rendez-vous) dans un bureau de permis de conduire de l'ICBC après avoir soumis votre demande au MSP."
+        },
+        {
+          "en": "Bring two pieces of accepted ID (one must be primary ID, such as a PR card, work permit, or study permit) and make sure the name matches across your documents.",
+          "fr": "Apportez deux pièces d'identité acceptées (dont une pièce principale, comme une carte de RP, un permis de travail ou un permis d'études) et assurez-vous que le nom correspond sur tous vos documents."
+        },
+        {
+          "en": "Have your photo taken to receive your Photo BC Services Card (or combine it onto a BC driver's licence if you drive; driver's licence fees apply if combined).",
+          "fr": "Faites prendre votre photo pour recevoir votre carte Services C.-B. avec photo (ou combinez-la à un permis de conduire de la C.-B. si vous conduisez ; des frais de permis de conduire s'appliquent le cas échéant)."
+        }
+      ],
+      "documents": [
+        "primary_id_pr_card_or_permit",
+        "secondary_id_passport"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "No fee for a standalone BC Services Card; regular driver's licence fees apply if combined."
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www2.gov.bc.ca/gov/content/governments/government-id/bc-services-card/your-card/get-a-card"
+      },
+      "what_to_say": {
+        "en": "I have applied for MSP and am here to complete my identity check and photo for my BC Services Card.",
+        "fr": "J'ai fait ma demande au MSP et je viens effectuer ma vérification d'identité et ma photo pour ma carte Services C.-B."
+      },
+      "source_url": "https://www2.gov.bc.ca/gov/content/governments/government-id/bc-services-card/your-card/get-a-card",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "newcomer_settlement_services",
+      "module": "first_90_days",
+      "title": {
+        "en": "Connect with free newcomer settlement services",
+        "fr": "Communiquez avec les services gratuits d'établissement pour nouveaux arrivants"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Find a local settlement agency through WelcomeBC for free help with job searching, English classes, government services, and community orientation.",
+          "fr": "Trouvez un organisme d'établissement local via WelcomeBC pour obtenir une aide gratuite pour la recherche d'emploi, les cours d'anglais, les services gouvernementaux et l'orientation."
+        },
+        {
+          "en": "Permanent residents and protected persons access federally funded IRCC programs, while temporary foreign workers, international students, and new citizens access the BC Newcomer Services Program (BC NSP).",
+          "fr": "Les résidents permanents et personnes protégées ont accès aux programmes fédéraux d'IRCC, tandis que les travailleurs étrangers temporaires, étudiants étrangers et nouveaux citoyens ont accès au BC Newcomer Services Program (BC NSP)."
+        }
+      ],
+      "documents": [
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.welcomebc.ca/start-your-life-in-b-c/find-newcomer-services"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in BC and would like to register for free newcomer settlement support.",
+        "fr": "Je suis récemment arrivé en C.-B. et j'aimerais m'inscrire aux services gratuits d'aide à l'établissement."
+      },
+      "source_url": "https://www.welcomebc.ca/start-your-life-in-b-c/find-newcomer-services",
+      "verified_on": "2026-12-02"
+    }
+  ]
+}
