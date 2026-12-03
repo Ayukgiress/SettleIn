@@ -256,7 +256,6 @@ interface AnimatedTabBarProps {
   descriptors: any;
   emitter: any;
   navigateToTab: (routeKey: string) => void;
-  insets: any;
 }
 
 export function AnimatedTabBar({ state, descriptors, emitter, navigateToTab }: AnimatedTabBarProps) {
@@ -345,6 +344,30 @@ export function AnimatedTabBar({ state, descriptors, emitter, navigateToTab }: A
         />
       </View>
     </View>
+  );
+}
+
+export function StandaloneAnimatedTabBar({
+  activeTab,
+  onNavigate,
+}: {
+  activeTab: Tab;
+  onNavigate: (tab: Tab) => void;
+}) {
+  const routes = [
+    { key: 'index', name: 'index' },
+    { key: 'chat', name: 'chat' },
+    { key: 'settings', name: 'settings' },
+  ];
+  const state = { routes, index: routes.findIndex((route) => route.name === activeTab) };
+
+  return (
+    <AnimatedTabBar
+      state={state}
+      descriptors={{}}
+      emitter={{ emit: () => undefined }}
+      navigateToTab={(routeKey) => onNavigate(routeKey as Tab)}
+    />
   );
 }
 

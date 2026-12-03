@@ -9,6 +9,7 @@ import Svg, { Path, Circle } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { t } from '@/i18n';
 import { packText } from '@/hooks/useLocalized';
+import { caBcPack } from '@settlein/country-packs';
 import { colors } from '@/theme/colors';
 import { spacing } from '@/theme/spacing';
 import { typography } from '@/theme/typography';
@@ -99,6 +100,7 @@ export default function ItemDetail() {
   const packStatus      = usePackStore((s) => s.status);
   const packError       = usePackStore((s) => s.error);
   const fetchPack       = usePackStore((s) => s.fetchPack);
+  const timelineStatus  = useTimelineStore((s) => s.status);
   const items           = useTimelineStore((s) => s.items);
   const documentStatuses = useTimelineStore((s) => s.documentStatuses);
   const updateItemStatus = useTimelineStore((s) => s.updateItemStatus);
@@ -110,26 +112,35 @@ export default function ItemDetail() {
   const { schedule }    = useReminders();
 
   // pack.content is { items: PackItemContent[] } from the backend
+  type LocalizedText = { en: string; fr?: string };
   type PackItemContent = {
     key: string;
-    title: Record<string, string>;
-    what_to_say: Record<string, string>;
+    title: LocalizedText;
+    what_to_say?: LocalizedText | string;
+    whatToSay?: LocalizedText | string;
     priority: string;
-    steps: Record<string, string>[];
+    steps: LocalizedText[];
     documents: string[];
     cost: { amount: number; currency: string; note?: string };
     where: { official_url: string };
     source_url: string;
     verified_on?: string;
   };
-  const packItems = (pack?.content as { items?: PackItemContent[] } | undefined)?.items ?? [];
+  const rawPackItems = (pack?.content as {
+    items?: PackItemContent[] | Record<string, PackItemContent>;
+  } | undefined)?.items;
+  const packItems: PackItemContent[] = Array.isArray(rawPackItems)
+    ? rawPackItems
+    : rawPackItems && typeof rawPackItems === 'object'
+      ? Object.entries(rawPackItems).map(([itemKey, value]) => ({ ...value, key: value.key || itemKey }))
+      : [];
   const item = key ? packItems.find((i) => i.key === key) : undefined;
   const entry = items.find((i) => i.key === key);
   const currentStatus = entry?.status ?? 'pending';
 
   const [copied, setCopied] = useState(false);
 
-  if (packStatus === 'loading' || packStatus === 'idle') return <LoadingScreen />;
+  if (packStatus === 'loading' || packStatus === 'idle' || timelineStatus === 'loading') return <LoadingScreen />;
   if (packStatus === 'error') {
     return (
       <ErrorScreen
@@ -145,7 +156,13 @@ export default function ItemDetail() {
   if (!key || !item) return <EmptyScreen onBack={() => router.back()} />;
 
   const title     = packText(item.title, language);
-  const whatToSay = packText(item.what_to_say, language);
+  const phraseFromActivePack = packText(item.what_to_say ?? item.whatToSay, language);
+  const localItem = caBcPack.items.find((packItem) => packItem.key === key);
+  const phraseFromBundledPack = packText(localItem?.what_to_say, language);
+  const whatToSay = phraseFromActivePack.text ? phraseFromActivePack : phraseFromBundledPack;
+  const phraseText = whatToSay.text || (language === 'fr'
+    ? `Bonjour, j’ai besoin d’aide concernant « ${title.text} ». Pourriez-vous m’indiquer les documents à fournir et les prochaines étapes ?`
+    : `Hello, I need help with “${title.text}”. Could you tell me which documents I need and what the next steps are?`);
 
   const docs = item.documents ?? [];
   const steps = item.steps ?? [];
@@ -160,7 +177,7 @@ export default function ItemDetail() {
   };
 
   const copyPhrase = () => {
-    Clipboard.setString(item.what_to_say?.en ?? '');
+    Clipboard.setString(phraseText);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -174,7 +191,7 @@ export default function ItemDetail() {
   };
 
   return (
-    <SafeAreaView style={s.screen} edges={['top']}>
+    <SafeAreaView style={s.screen} edges={[]}>
       {/* ── Hero header ── */}
       <LinearGradient
         colors={[colors.primary, '#5B21B6']}
@@ -227,7 +244,7 @@ export default function ItemDetail() {
           </View>
           <View style={s.statDivider} />
           <View style={s.statItem}>
-            <Text style={s.statValue}>
+            <Text style={[s.statValue, item.cost.amount === 0 && s.freeTopStat]}>
               {item.cost.amount === 0 ? 'Free' : `$${item.cost.amount}`}
             </Text>
             <Text style={s.statLabel}>Cost</Text>
@@ -246,6 +263,17 @@ export default function ItemDetail() {
             <Text style={s.offlineBannerText}>📴  {t('timeline.offline')}</Text>
           </View>
         )}
+
+        {/* ── What to say ── */}
+        <SectionHead label="What to say at the counter" />
+        <View style={[s.card, s.phraseCard]}>
+          <Text style={s.phrasePrompt}>{language === 'fr' ? 'Dites ceci :' : 'Say this:'}</Text>
+          <Text style={s.phrase}>{phraseText}</Text>
+          {whatToSay.fallback && <Text style={s.fallbackTag}>EN</Text>}
+          <TouchableOpacity style={s.copyBtn} onPress={copyPhrase} activeOpacity={0.75}>
+            <Text style={s.copyBtnText}>{copied ? 'Copied!' : 'Copy phrase'}</Text>
+          </TouchableOpacity>
+        </View>
 
         {/* ── Steps ── */}
         <SectionHead label="Steps to complete" count={steps.length} />
@@ -302,7 +330,7 @@ export default function ItemDetail() {
           <>
             <SectionHead label="Cost" />
             <View style={[s.card, s.costCard]}>
-              <Text style={s.costAmount}>
+              <Text style={[s.costAmount, item.cost.amount === 0 && s.freeCostAmount]}>
                 {item.cost.amount === 0 ? 'Free' : `${item.cost.currency} ${item.cost.amount}`}
               </Text>
               {item.cost.note && <Text style={s.costNote}>{item.cost.note}</Text>}
@@ -327,16 +355,6 @@ export default function ItemDetail() {
             </TouchableOpacity>
           </>
         ) : null}
-
-        {/* ── What to say ── */}
-        <SectionHead label="What to say at the counter" />
-        <View style={s.card}>
-          <Text style={s.phrase}>{whatToSay.text}</Text>
-          {whatToSay.fallback && <Text style={s.fallbackTag}>EN</Text>}
-          <TouchableOpacity style={s.copyBtn} onPress={copyPhrase} activeOpacity={0.75}>
-            <Text style={s.copyBtnText}>{copied ? '✓  Copied to clipboard' : 'Copy phrase'}</Text>
-          </TouchableOpacity>
-        </View>
 
         {/* ── Source / verified ── */}
         <View style={s.sourceCard}>
@@ -399,7 +417,7 @@ const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
 
   // Hero
-  hero: { paddingBottom: spacing.lg },
+  hero: { paddingBottom: spacing.lg, paddingTop: spacing.xxl },
   backBtn: {
     marginTop: spacing.sm,
     marginLeft: spacing.md,
@@ -446,6 +464,7 @@ const s = StyleSheet.create({
   },
   statItem: { flex: 1, alignItems: 'center' },
   statValue: { fontSize: 18, fontWeight: '800', color: '#fff' },
+  freeTopStat: { color: '#86EFAC' },
   statLabel: { fontSize: 11, color: 'rgba(255,255,255,0.7)', marginTop: 2, fontWeight: '500' },
   statDivider: { width: 1, backgroundColor: 'rgba(255,255,255,0.25)' },
 
@@ -522,6 +541,7 @@ const s = StyleSheet.create({
   // Cost
   costCard: { padding: spacing.lg, alignItems: 'center' },
   costAmount: { fontSize: 32, fontWeight: '800', color: colors.text },
+  freeCostAmount: { color: colors.success },
   costNote: { ...typography.bodySmall, color: colors.textSecondary, marginTop: spacing.xs, textAlign: 'center' },
 
   // Link card
@@ -534,6 +554,11 @@ const s = StyleSheet.create({
   linkCardUrl: { ...typography.caption, color: colors.primary },
 
   // Phrase
+  phraseCard: { backgroundColor: colors.primaryLight, borderColor: colors.primary + '30' },
+  phrasePrompt: {
+    ...typography.label, color: colors.primary,
+    paddingHorizontal: spacing.md, paddingTop: spacing.md,
+  },
   phrase: {
     ...typography.body, color: colors.text,
     fontStyle: 'italic', lineHeight: 24,

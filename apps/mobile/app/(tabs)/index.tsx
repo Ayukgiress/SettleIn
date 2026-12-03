@@ -1,6 +1,7 @@
 import {
   View, Text, StyleSheet, FlatList,
   RefreshControl, TouchableOpacity, Pressable,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -336,6 +337,17 @@ export default function TimelineScreen() {
   const pct        = total === 0 ? 0 : Math.round((done / total) * 100);
   const firstName  = profile?.name?.split(' ')[0] || profile?.email?.split('@')[0] || 'there';
   const overdueCnt = groups.overdue.length;
+
+  if (status === 'loading') {
+    return (
+      <View style={s.screen}>
+        <SafeAreaView edges={['top']} style={s.headerBand} />
+        <View style={s.errorWrap}>
+          <ActivityIndicator size="large" color="#2563EB" />
+        </View>
+      </View>
+    );
+  }
 
   if (status === 'error') {
     return (
