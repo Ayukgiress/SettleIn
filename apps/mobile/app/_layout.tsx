@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { Stack, useRouter, useSegments } from 'expo-router';
+import type { Href } from 'expo-router';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useSettingsStore } from '../src/store/settings.store';
 import { useAuthStore } from '../src/store/auth.store';
@@ -8,6 +9,8 @@ import { useProfileStore } from '../src/store/profile.store';
 import { DEMO_MODE, demoProfile } from '../src/lib/demo';
 import { colors } from '../src/theme/colors';
 import { startWidgetBridge } from '../src/lib/widget';
+import { setupNotificationHandler } from '../src/lib/notifications';
+import { useReminders } from '../src/hooks/useReminders';
 
 /**
  * Single navigation guard — runs once per render after stores hydrate.
@@ -56,19 +59,21 @@ function useProtectedRoute() {
     if (!inTabs && !inItem) {
       router.replace('/(tabs)');
     }
-  }, [isHydrated, consentGiven, token, profile, segments]);
+  }, [isHydrated, consentGiven, token, profile, segments, router]);
 
   return isHydrated;
 }
 
 export default function RootLayout() {
+  const router = useRouter();
+  useReminders();
   const isHydrated = useProtectedRoute();
-  const consentGiven = useSettingsStore((s) => s.consentGiven);
   const setConsent = useSettingsStore((s) => s.setConsent);
   const setAuth = useAuthStore((s) => s.setAuth);
   const setProfile = useProfileStore((s) => s.setProfile);
 
   useEffect(() => startWidgetBridge(), []);
+  useEffect(() => setupNotificationHandler({ push: (href) => router.push(href as Href) }), [router]);
 
   useEffect(() => {
     if (!DEMO_MODE) return;
@@ -77,7 +82,7 @@ export default function RootLayout() {
       await setAuth('demo-token', 'demo-refresh', demoProfile);
       setProfile(demoProfile);
     })();
-  }, []);
+  }, [setAuth, setConsent, setProfile]);
 
   if (!isHydrated) {
     return (

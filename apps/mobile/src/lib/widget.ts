@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
 import { getLocales } from 'expo-localization';
 import { useTimelineStore } from '../store/timeline.store';
 import { buildWidgetTimelineProps } from '../components/widgets/widget-data';
@@ -18,7 +19,9 @@ function getWidgetRuntime() {
  * Call once from the app root and invoke the returned function on teardown.
  */
 export function startWidgetBridge(): () => void {
-  if (Platform.OS === 'web') return () => {};
+  // Expo Go does not include expo-widgets' native module. Avoid evaluating the
+  // widget runtime at all there; a development/production build is required.
+  if (Platform.OS === 'web' || Constants.expoGoConfig != null) return () => {};
 
   let stopped = false;
   let revision = 0;

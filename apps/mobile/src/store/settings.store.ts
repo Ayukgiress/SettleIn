@@ -10,15 +10,28 @@ function generateDeviceId(): string {
   });
 }
 
+export interface NotifPrefs {
+  overdue: boolean;
+  dueSoon: boolean;
+  announcements: boolean;
+}
+
 interface SettingsState {
   language: 'en' | 'fr';
   consentGiven: boolean;
   deviceId: string;
   lastSyncedAt: string | null;
+  notifPrefs: NotifPrefs;
+  notifPrefsDirty: boolean;
+  pushToken: string | null;
   _hasHydrated: boolean;
   setLanguage: (language: 'en' | 'fr') => void;
   setConsent: (given: boolean) => void;
   setLastSyncedAt: (iso: string) => void;
+  setNotifPref: (key: keyof NotifPrefs, value: boolean) => void;
+  setNotifPrefs: (prefs: NotifPrefs) => void;
+  markNotifPrefsSynced: () => void;
+  setPushToken: (token: string | null) => void;
   setHasHydrated: (v: boolean) => void;
 }
 
@@ -29,10 +42,18 @@ export const useSettingsStore = create<SettingsState>()(
       consentGiven: false,
       deviceId: generateDeviceId(),
       lastSyncedAt: null,
+      notifPrefs: { overdue: true, dueSoon: true, announcements: true },
+      notifPrefsDirty: false,
+      pushToken: null,
       _hasHydrated: false,
       setLanguage: (language) => set({ language }),
       setConsent: (consentGiven) => set({ consentGiven }),
       setLastSyncedAt: (iso) => set({ lastSyncedAt: iso }),
+      setNotifPref: (key, value) =>
+        set((s) => ({ notifPrefs: { ...s.notifPrefs, [key]: value }, notifPrefsDirty: true })),
+      setNotifPrefs: (notifPrefs) => set({ notifPrefs, notifPrefsDirty: false }),
+      markNotifPrefsSynced: () => set({ notifPrefsDirty: false }),
+      setPushToken: (pushToken) => set({ pushToken }),
       setHasHydrated: (v) => set({ _hasHydrated: v }),
     }),
     {

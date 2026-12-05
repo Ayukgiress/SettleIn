@@ -1,4 +1,6 @@
 import { apiFetch } from './client';
+import type { NotifPrefs } from '../store/settings.store';
+import { Platform } from 'react-native';
 
 export interface Profile {
   id: string;
@@ -36,4 +38,28 @@ export function updateProfile(data: UpdateProfilePayload) {
 
 export function deleteAccount() {
   return apiFetch<void>('/me', { method: 'DELETE' });
+}
+
+export function registerPushToken(token: string, deviceId: string) {
+  return apiFetch<void>('/me/push-token', {
+    method: 'POST',
+    body: JSON.stringify({ token, deviceId, platform: Platform.OS }),
+  });
+}
+
+export function unregisterPushToken(deviceId: string) {
+  return apiFetch<void>(`/me/push-token?deviceId=${encodeURIComponent(deviceId)}`, {
+    method: 'DELETE',
+  });
+}
+
+export function getNotificationPreferences() {
+  return apiFetch<NotifPrefs>('/me/notification-preferences');
+}
+
+export function updateNotificationPreferences(preferences: NotifPrefs) {
+  return apiFetch<NotifPrefs>('/me/notification-preferences', {
+    method: 'PUT',
+    body: JSON.stringify(preferences),
+  });
 }

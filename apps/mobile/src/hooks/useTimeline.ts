@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { useTimelineStore } from '../store/timeline.store';
 import { useSync } from './useSync';
 import { useNetwork } from './useNetwork';
-import { startOfDay, daysBetween } from '../lib/dates';
+import { startOfDay, daysBetween, formatDateISO } from '../lib/dates';
 
 type TimelineGroup = 'overdue' | 'dueSoon' | 'upcoming' | 'done';
 
@@ -78,10 +78,11 @@ export function useCalendar() {
   function statusForDate(dateKey: string): 'overdue' | 'upcoming' | 'done' | null {
     const list = byDate[dateKey];
     if (!list?.length) return null;
-    const date = new Date(dateKey);
     const allDone = list.every((i) => i.status === 'completed');
     if (allDone) return 'done';
-    if (date < today) return 'overdue';
+    // Compare normalized local date keys, not `new Date('YYYY-MM-DD')` (UTC),
+    // which can shift a due date to yesterday in western timezones.
+    if (dateKey < formatDateISO(today)) return 'overdue';
     return 'upcoming';
   }
 

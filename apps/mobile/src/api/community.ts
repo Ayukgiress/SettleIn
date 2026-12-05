@@ -48,3 +48,10 @@ export function voteAnswer(answerId: string, vote: 1 | -1 | 0) {
     { method: 'POST', body: JSON.stringify({ vote }) },
   );
 }
+
+export function submitAnswer(questionId: string, body: string) {
+  return apiFetch<CommunityAnswer>(`/community/questions/${questionId}/answers`, {
+    method: 'POST',
+    body: JSON.stringify({ body }),
+  });
+}

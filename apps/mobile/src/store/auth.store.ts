@@ -3,7 +3,7 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { secureStorage, TOKEN_KEY, REFRESH_KEY } from '../lib/storage';
 import { revokeToken } from '../api/auth';
-import { cancelAllNotifications } from '../lib/notifications';
+
 import { useProfileStore } from '../store/profile.store';
 import { usePackStore } from '../store/pack.store';
 import { useTimelineStore } from '../store/timeline.store';
@@ -21,6 +21,7 @@ const STORAGE_KEYS = [
 interface AuthUser {
   id: string;
   email: string;
+  name: string;
   language: string;
 }
 
@@ -55,6 +56,7 @@ export const useAuthStore = create<AuthState>()(
         for (const key of STORAGE_KEYS) {
           await AsyncStorage.removeItem(key);
         }
+        const { cancelAllNotifications } = await import('../lib/notifications');
         await cancelAllNotifications();
         useProfileStore.getState().setProfile(null);
         usePackStore.getState().setPack(null);

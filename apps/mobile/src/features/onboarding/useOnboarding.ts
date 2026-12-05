@@ -106,7 +106,7 @@ export function useOnboarding() {
       const profile: UserProfile = {
         id: user.id,
         email: user.email,
-        name: '',
+        name: user.name ?? '',
         country: 'CA',
         region,
         arrivalDate: arrivalDate || null,

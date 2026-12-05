@@ -1,14 +1,13 @@
-import { View, Text, TouchableOpacity, StyleSheet, Dimensions } from 'react-native';
-import Animated, { useSharedValue, useAnimatedStyle, withTiming, runOnJS } from 'react-native-reanimated';
+import { useCallback, useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, useWindowDimensions } from 'react-native';
+import { runOnJS } from 'react-native-reanimated';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
-import { useState, useCallback } from 'react';
 import { formatDateISO } from '@/lib/dates';
+import { colors } from '@/theme/colors';
 
-const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const { width: W } = Dimensions.get('window');
-const CELL = Math.floor((W - 32) / 7);
-
-type StatusFn = (dateKey: string) => 'overdue' | 'upcoming' | 'done' | null;
+const DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+type DayStatus = 'overdue' | 'upcoming' | 'done' | null;
+type StatusFn = (dateKey: string) => DayStatus;
 
 interface Props {
   statusForDate: StatusFn;
@@ -18,149 +17,170 @@ interface Props {
 
 function buildCalendar(year: number, month: number) {
   const first = new Date(year, month, 1).getDay();
-  const days  = new Date(year, month + 1, 0).getDate();
+  const days = new Date(year, month + 1, 0).getDate();
   const cells: (number | null)[] = Array(first).fill(null);
-  for (let d = 1; d <= days; d++) cells.push(d);
+  for (let day = 1; day <= days; day += 1) cells.push(day);
   while (cells.length % 7 !== 0) cells.push(null);
   return cells;
 }
 
-const MONTH_NAMES = [
-  'January','February','March','April','May','June',
-  'July','August','September','October','November','December',
-];
-
 export function Calendar({ statusForDate, onSelectDate, selectedDate }: Props) {
+  const { width } = useWindowDimensions();
   const today = new Date();
-  const [year,  setYear]  = useState(today.getFullYear());
-  const [month, setMonth] = useState(today.getMonth());
-
-  const translateX = useSharedValue(0);
-  const opacity    = useSharedValue(1);
-
-  const navigate = useCallback((dir: 1 | -1) => {
-    const toX = dir * -W * 0.3;
-    translateX.value = withTiming(toX, { duration: 180 }, () => {
-      runOnJS(setMonth)((m) => {
-        const nm = m + dir;
-        if (nm < 0) { runOnJS(setYear)((y) => y - 1); return 11; }
-        if (nm > 11) { runOnJS(setYear)((y) => y + 1); return 0; }
-        return nm;
-      });
-      translateX.value = dir * W * 0.3;
-      translateX.value = withTiming(0, { duration: 180 });
-    });
+  const todayKey = formatDateISO(today);
+  const [visibleMonth, setVisibleMonth] = useState(
+    () => new Date(today.getFullYear(), today.getMonth(), 1),
+  );
+  const moveMonth = useCallback((direction: 1 | -1) => {
+    setVisibleMonth((current) => new Date(current.getFullYear(), current.getMonth() + direction, 1));
   }, []);
 
   const swipe = Gesture.Pan()
     .activeOffsetX([-20, 20])
-    .onEnd((e) => {
-      if (e.translationX < -40) runOnJS(navigate)(1);
-      else if (e.translationX > 40) runOnJS(navigate)(-1);
+    .onEnd((event) => {
+      if (event.translationX < -40) runOnJS(moveMonth)(1);
+      else if (event.translationX > 40) runOnJS(moveMonth)(-1);
     });
 
-  const animStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.value }],
-    opacity: opacity.value,
-  }));
-
+  const year = visibleMonth.getFullYear();
+  const month = visibleMonth.getMonth();
+  const isCurrentMonth = year === today.getFullYear() && month === today.getMonth();
   const cells = buildCalendar(year, month);
-  const todayKey = formatDateISO(today);
+  const cellWidth = (width - 64) / 7;
+  const monthLabel = new Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(visibleMonth);
 
   return (
     <GestureHandlerRootView>
       <GestureDetector gesture={swipe}>
         <View style={s.root}>
-          {/* Header */}
           <View style={s.header}>
-            <TouchableOpacity onPress={() => navigate(-1)} style={s.navBtn} hitSlop={12}>
+            <TouchableOpacity
+              onPress={() => moveMonth(-1)}
+              style={s.navButton}
+              accessibilityRole="button"
+              accessibilityLabel="Previous month"
+              hitSlop={8}
+            >
               <Text style={s.navArrow}>‹</Text>
             </TouchableOpacity>
-            <Text style={s.monthLabel}>{MONTH_NAMES[month]} {year}</Text>
-            <TouchableOpacity onPress={() => navigate(1)} style={s.navBtn} hitSlop={12}>
-              <Text style={s.navArrow}>›</Text>
-            </TouchableOpacity>
+            <Text style={s.monthLabel}>{monthLabel}</Text>
+            <View style={s.headerActions}>
+              {(!isCurrentMonth || selectedDate !== todayKey) && (
+                <TouchableOpacity
+                  onPress={() => {
+                    setVisibleMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+                    onSelectDate(todayKey);
+                  }}
+                  style={s.todayButton}
+                  accessibilityRole="button"
+                >
+                  <Text style={s.todayButtonText}>Today</Text>
+                </TouchableOpacity>
+              )}
+              <TouchableOpacity
+                onPress={() => moveMonth(1)}
+                style={s.navButton}
+                accessibilityRole="button"
+                accessibilityLabel="Next month"
+                hitSlop={8}
+              >
+                <Text style={s.navArrow}>›</Text>
+              </TouchableOpacity>
+            </View>
           </View>
 
-          {/* Day-of-week row */}
           <View style={s.weekRow}>
-            {DAYS.map((d) => (
-              <Text key={d} style={s.dayName}>{d}</Text>
+            {DAYS.map((day, index) => (
+              <Text key={`${day}-${index}`} style={[s.dayName, { width: cellWidth }]}>
+                {day}
+              </Text>
             ))}
           </View>
 
-          {/* Grid */}
-          <Animated.View style={[s.grid, animStyle]}>
-            {cells.map((day, i) => {
-              if (!day) return <View key={`e-${i}`} style={s.cell} />;
+          <View style={s.grid}>
+            {cells.map((day, index) => {
+              if (!day) return <View key={`empty-${index}`} style={[s.cell, { width: cellWidth }]} />;
               const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-              const status  = statusForDate(dateKey);
+              const status = statusForDate(dateKey);
               const isToday = dateKey === todayKey;
-              const isSel   = dateKey === selectedDate;
+              const isSelected = dateKey === selectedDate;
 
               return (
                 <TouchableOpacity
                   key={dateKey}
-                  style={[s.cell, isSel && s.cellSelected]}
+                  style={[s.cell, { width: cellWidth }]}
                   onPress={() => onSelectDate(dateKey)}
-                  activeOpacity={0.7}
+                  activeOpacity={0.75}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${new Intl.DateTimeFormat(undefined, { dateStyle: 'full' }).format(new Date(year, month, day))}${status ? `, ${status} tasks` : ', no tasks'}`}
+                  accessibilityState={{ selected: isSelected }}
                 >
                   <View style={[
                     s.dayCircle,
-                    isToday && s.today,
-                    isSel   && s.selectedCircle,
+                    isToday && s.todayCircle,
+                    isSelected && !isToday && s.selectedCircle,
                   ]}>
-                    <Text style={[
-                      s.dayNum,
-                      isToday && s.todayText,
-                      isSel   && s.selectedText,
-                    ]}>
+                    <Text style={[s.dayNumber, isToday && s.todayNumber, isSelected && !isToday && s.selectedNumber]}>
                       {day}
                     </Text>
                   </View>
-                  {status && (
-                    <View style={[s.dot, dotColor(status)]} />
-                  )}
-                  {status === 'done' && (
-                    <Text style={s.check}>✓</Text>
-                  )}
+                  <View style={s.markerSlot}>
+                    {status ? <View style={[s.marker, markerColor(status)]} /> : null}
+                  </View>
                 </TouchableOpacity>
               );
             })}
-          </Animated.View>
+          </View>
+
+          <View style={s.legend}>
+            <LegendDot color={colors.danger} label="Overdue" />
+            <LegendDot color={colors.primary} label="Upcoming" />
+            <LegendDot color={colors.success} label="Done" />
+          </View>
         </View>
       </GestureDetector>
     </GestureHandlerRootView>
   );
 }
 
-function dotColor(status: 'overdue' | 'upcoming' | 'done') {
-  if (status === 'overdue')  return { backgroundColor: '#EF4444' };
-  if (status === 'upcoming') return { backgroundColor: '#2563EB' };
-  return { backgroundColor: '#10B981' };
+function LegendDot({ color, label }: { color: string; label: string }) {
+  return (
+    <View style={s.legendItem}>
+      <View style={[s.legendMark, { backgroundColor: color }]} />
+      <Text style={s.legendText}>{label}</Text>
+    </View>
+  );
+}
+
+function markerColor(status: Exclude<DayStatus, null>) {
+  if (status === 'overdue') return { backgroundColor: colors.danger };
+  if (status === 'upcoming') return { backgroundColor: colors.primary };
+  return { backgroundColor: colors.success };
 }
 
 const s = StyleSheet.create({
-  root:     { paddingHorizontal: 16, paddingBottom: 8 },
-  header:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12 },
-  navBtn:   { padding: 4 },
-  navArrow: { fontSize: 26, color: '#1E3A8A', fontWeight: '300', lineHeight: 30 },
-  monthLabel:{ fontSize: 17, fontWeight: '700', color: '#0F172A' },
-
-  weekRow:  { flexDirection: 'row', marginBottom: 4 },
-  dayName:  { width: CELL, textAlign: 'center', fontSize: 11, fontWeight: '600', color: '#94A3B8', textTransform: 'uppercase' },
-
-  grid:     { flexDirection: 'row', flexWrap: 'wrap' },
-  cell:     { width: CELL, height: CELL + 8, alignItems: 'center', paddingTop: 4 },
-  cellSelected: { backgroundColor: '#EFF6FF', borderRadius: 8 },
-
-  dayCircle:     { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
-  today:         { backgroundColor: '#1E3A8A' },
-  selectedCircle:{ borderWidth: 2, borderColor: '#2563EB' },
-  dayNum:        { fontSize: 13, fontWeight: '500', color: '#0F172A' },
-  todayText:     { color: '#FFFFFF', fontWeight: '700' },
-  selectedText:  { color: '#2563EB', fontWeight: '700' },
-
-  dot:   { width: 5, height: 5, borderRadius: 2.5, marginTop: 2 },
-  check: { fontSize: 9, color: '#10B981', marginTop: 1, fontWeight: '700' },
+  root: { paddingHorizontal: 16, paddingTop: 6, paddingBottom: 14 },
+  header: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  navButton: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 12, backgroundColor: colors.bg },
+  navArrow: { color: colors.navBg, fontSize: 28, lineHeight: 30, fontWeight: '400' },
+  monthLabel: { color: colors.text, fontSize: 17, fontWeight: '700' },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  todayButton: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, backgroundColor: colors.primaryFaint },
+  todayButtonText: { color: colors.primary, fontSize: 12, fontWeight: '700' },
+  weekRow: { flexDirection: 'row', marginTop: 8, marginBottom: 4 },
+  dayName: { textAlign: 'center', color: colors.textMuted, fontSize: 11, fontWeight: '700', paddingVertical: 6 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap' },
+  cell: { height: 46, alignItems: 'center', justifyContent: 'flex-start', paddingTop: 2 },
+  dayCircle: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  todayCircle: { backgroundColor: colors.navBg },
+  selectedCircle: { borderWidth: 1.5, borderColor: colors.primary, backgroundColor: colors.primaryFaint },
+  dayNumber: { color: colors.text, fontSize: 13, fontWeight: '500' },
+  todayNumber: { color: colors.surface, fontWeight: '700' },
+  selectedNumber: { color: colors.primary, fontWeight: '700' },
+  markerSlot: { height: 7, justifyContent: 'center' },
+  marker: { width: 5, height: 5, borderRadius: 3 },
+  legend: { flexDirection: 'row', justifyContent: 'center', gap: 18, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, marginTop: 8 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  legendMark: { width: 7, height: 7, borderRadius: 4 },
+  legendText: { color: colors.textSecondary, fontSize: 11, fontWeight: '500' },
 });

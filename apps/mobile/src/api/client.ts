@@ -76,7 +76,15 @@ export async function apiFetch<T>(
   }
 
   if (!res.ok) {
-    throw new ApiError(res.status, `API error ${res.status}`);
+    let detail = '';
+    try {
+      const payload = (await res.json()) as { message?: string | string[]; code?: string };
+      const message = Array.isArray(payload.message) ? payload.message.join('; ') : payload.message;
+      detail = [payload.code, message].filter(Boolean).join(': ');
+    } catch {
+      // Some API/proxy errors do not include a JSON response body.
+    }
+    throw new ApiError(res.status, detail || `API error ${res.status}`);
   }
 
   // 204 No Content

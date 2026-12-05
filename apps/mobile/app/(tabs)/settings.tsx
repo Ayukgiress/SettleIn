@@ -9,6 +9,7 @@ import {
   Linking,
   Modal,
   ActivityIndicator,
+  FlatList,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -26,6 +27,7 @@ import Constants from 'expo-constants';
 import { DEMO_MODE } from '@/lib/demo';
 import { useSync } from '@/hooks/useSync';
 import { useNetwork } from '@/hooks/useNetwork';
+import { NotificationPreferences } from '@/components/settings/NotificationPreferences';
 import type { PermitType, UserProfile } from '@/store/profile.store';
 
 const PRIVACY_URL = 'https://settlein.ca/privacy';
@@ -68,20 +70,22 @@ export default function SettingsScreen() {
   const { pendingCount, lastSyncedAt, sync } = useSync();
   const [syncing, setSyncing] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [pickerField, setPickerField] = useState<string | null>(null);
+  const [pickerOptions, setPickerOptions] = useState<readonly { id: string; label: string }[]>([]);
   const [saving, setSaving] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState(false);
 
-  const draft = {
+  const [draft, setDraftState] = useState({
     region:      profile?.region      ?? '',
     status:      profile?.status      ?? 'abroad',
     arrivalDate: profile?.arrivalDate ?? '',
     permitType:  profile?.permitType  ?? 'work_permit',
-    language:    profile?.language    ?? language,
-  } as { region: string; status: string; arrivalDate: string; permitType: string; language: 'en' | 'fr' };
+    language:    (profile?.language    ?? language) as 'en' | 'fr',
+  });
 
   const setDraft = (field: string, value: string) => {
-    (draft as Record<string, string>)[field] = value;
+    setDraftState((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSave = async () => {
@@ -125,6 +129,10 @@ export default function SettingsScreen() {
   };
 
   const handleSignOut = async () => {
+    try {
+      const { unregisterPushToken } = await import('@/api/profile');
+      await unregisterPushToken(deviceId);
+    } catch { /* best effort — sign out even when offline */ }
     await clearAuth();
     router.replace(DEMO_MODE ? '/(onboarding)' : '/(auth)/login');
   };
@@ -137,6 +145,10 @@ export default function SettingsScreen() {
 
   const handleDelete = async () => {
     try {
+      const { unregisterPushToken } = await import('@/api/profile');
+      await unregisterPushToken(deviceId);
+    } catch { /* best effort */ }
+    try {
       const { deleteAccount } = await import('@/api/profile');
       await deleteAccount();
     } catch { /* proceed regardless */ }
@@ -148,7 +160,21 @@ export default function SettingsScreen() {
   const regionLabel = REGIONS.find((r) => r.id === profile?.region)?.label ?? profile?.region ?? '—';
   const statusLabel = STATUSES.find((s) => s.id === profile?.status)?.label ?? '—';
   const permitLabel = PERMITS.find((p) => p.id === profile?.permitType)?.label ?? '—';
-  const initials = (profile?.email ?? 'S').charAt(0).toUpperCase();
+  const displayName = profile?.name || profile?.email?.split('@')[0] || '—';
+  const initials = (profile?.name || profile?.email || 'S')
+    .split(' ').map((w) => w[0] ?? '').slice(0, 2).join('').toUpperCase() || 'S';
+
+  const openPicker = (field: string, options: readonly { id: string; label: string }[]) => {
+    setPickerField(field);
+    setPickerOptions(options);
+  };
+
+  const closePicker = () => setPickerField(null);
+
+  const selectPickerOption = (id: string) => {
+    if (pickerField) setDraft(pickerField, id);
+    closePicker();
+  };
 
   return (
     <View style={s.screen}>
@@ -158,7 +184,7 @@ export default function SettingsScreen() {
             <Text style={s.avatarText}>{initials}</Text>
           </View>
         </View>
-        <Text style={s.heroName}>{profile?.email ?? '—'}</Text>
+        <Text style={s.heroName}>{displayName}</Text>
         <Text style={s.heroEmail}>{profile?.email ?? '—'}</Text>
         <View style={s.heroBadge}>
           <Text style={s.heroBadgeText}>{statusLabel}</Text>
@@ -182,7 +208,16 @@ export default function SettingsScreen() {
         </View>
 
         {!editing && (
-          <TouchableOpacity style={s.editBtn} onPress={() => setEditing(true)} accessibilityRole="button">
+          <TouchableOpacity style={s.editBtn} onPress={() => {
+          setDraftState({
+            region:      profile?.region      ?? '',
+            status:      profile?.status      ?? 'abroad',
+            arrivalDate: profile?.arrivalDate ?? '',
+            permitType:  profile?.permitType  ?? 'work_permit',
+            language:    (profile?.language    ?? language) as 'en' | 'fr',
+          });
+          setEditing(true);
+        }} accessibilityRole="button">
             <Text style={s.editBtnText}>✎  {t('settings.editProfile')}</Text>
           </TouchableOpacity>
         )}
@@ -192,15 +227,15 @@ export default function SettingsScreen() {
           <>
             <SectionTitle label={t('settings.editProfile')} />
             <View style={s.card}>
-              <FieldRow label={t('settings.region')}      value={draft.region}      options={REGIONS}   onChange={setDraft.bind(null, 'region')} />
+              <FieldRow label={t('settings.region')}      value={draft.region}      options={REGIONS}   onOpen={() => openPicker('region', REGIONS)} />
               <RowDivider />
-              <FieldRow label={t('settings.status')}      value={draft.status}      options={STATUSES}  onChange={setDraft.bind(null, 'status')} />
+              <FieldRow label={t('settings.status')}      value={draft.status}      options={STATUSES}  onOpen={() => openPicker('status', STATUSES)} />
               <RowDivider />
               <TextInputRow label={t('settings.arrivalDate')} value={draft.arrivalDate} onChange={setDraft.bind(null, 'arrivalDate')} placeholder="YYYY-MM-DD" />
               <RowDivider />
-              <FieldRow label={t('settings.permitType')}  value={draft.permitType}  options={PERMITS}   onChange={setDraft.bind(null, 'permitType')} />
+              <FieldRow label={t('settings.permitType')}  value={draft.permitType}  options={PERMITS}   onOpen={() => openPicker('permitType', PERMITS)} />
               <RowDivider />
-              <FieldRow label={t('settings.language')}    value={draft.language}    options={LANGUAGES} onChange={setDraft.bind(null, 'language')} />
+              <FieldRow label={t('settings.language')}    value={draft.language}    options={LANGUAGES} onOpen={() => openPicker('language', LANGUAGES)} />
             </View>
             <View style={s.actionRow}>
               <TouchableOpacity style={s.cancelBtn} onPress={() => setEditing(false)} accessibilityRole="button">
@@ -232,6 +267,10 @@ export default function SettingsScreen() {
             </TouchableOpacity>
           ))}
         </View>
+
+        {/* ── Notification preferences ── */}
+        <SectionTitle label="Notifications" />
+        <NotificationPreferences />
 
         {/* ── Sync status card ── */}
         <SectionTitle label="Sync" />
@@ -299,6 +338,39 @@ export default function SettingsScreen() {
         <Text style={s.version}>{t('settings.appVersion', { version: appVersion })}</Text>
       </ScrollView>
 
+      {/* ── Field picker modal ── */}
+      <Modal visible={pickerField !== null} transparent animationType="slide" onRequestClose={closePicker}>
+        <TouchableOpacity style={s.modalOverlay} activeOpacity={1} onPress={closePicker}>
+          <View style={s.pickerSheet}>
+            <View style={s.pickerHandle} />
+            <FlatList
+              data={pickerOptions}
+              keyExtractor={(item) => item.id}
+              renderItem={({ item }) => (
+                <TouchableOpacity
+                  style={[
+                    s.pickerOption,
+                    draft[pickerField as keyof typeof draft] === item.id && s.pickerOptionActive,
+                  ]}
+                  onPress={() => selectPickerOption(item.id)}
+                  accessibilityRole="button"
+                >
+                  <Text style={[
+                    s.pickerOptionText,
+                    draft[pickerField as keyof typeof draft] === item.id && s.pickerOptionTextActive,
+                  ]}>
+                    {item.label}
+                  </Text>
+                  {draft[pickerField as keyof typeof draft] === item.id && (
+                    <Text style={s.pickerCheck}>✓</Text>
+                  )}
+                </TouchableOpacity>
+              )}
+            />
+          </View>
+        </TouchableOpacity>
+      </Modal>
+
       {/* ── Delete confirmation modal ── */}
       <Modal visible={deleteConfirm} transparent animationType="fade" onRequestClose={() => setDeleteConfirm(false)}>
         <View style={s.modalOverlay}>
@@ -337,17 +409,17 @@ function InfoRow({ icon, label, value }: { icon: string; label: string; value: s
 }
 
 function FieldRow({
-  label, value, options, onChange,
+  label, value, options, onOpen,
 }: {
   label: string;
   value: string;
   options: readonly { id: string; label: string }[];
-  onChange: (id: string) => void;
+  onOpen: () => void;
 }) {
   return (
     <View style={s.fieldRow}>
       <Text style={s.rowLabel}>{label}</Text>
-      <TouchableOpacity style={s.fieldPicker} onPress={() => onChange(value)} accessibilityRole="button">
+      <TouchableOpacity style={s.fieldPicker} onPress={onOpen} accessibilityRole="button">
         <Text style={s.fieldPickerText} numberOfLines={1}>
           {options.find((o) => o.id === value)?.label ?? value}
         </Text>
@@ -577,6 +649,37 @@ const s = StyleSheet.create({
     width: '88%',
     maxWidth: 340,
   },
+
+  // Picker sheet
+  pickerSheet: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingBottom: 32,
+    maxHeight: '60%',
+  },
+  pickerHandle: {
+    width: 36, height: 4, borderRadius: 2,
+    backgroundColor: colors.border,
+    alignSelf: 'center',
+    marginTop: 10, marginBottom: 8,
+  },
+  pickerOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: spacing.lg,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  pickerOptionActive: { backgroundColor: '#EFF6FF' },
+  pickerOptionText: { ...typography.body, color: colors.text, flex: 1 },
+  pickerOptionTextActive: { color: '#2563EB', fontWeight: '600' },
+  pickerCheck: { color: '#2563EB', fontSize: 16, fontWeight: '700' },
   modalTitle: { ...typography.h2, color: colors.text, textAlign: 'center', marginBottom: spacing.sm },
   modalBody: { ...typography.body, color: colors.textSecondary, textAlign: 'center', lineHeight: 22, marginBottom: spacing.lg },
   modalActions: { flexDirection: 'row', gap: spacing.sm },

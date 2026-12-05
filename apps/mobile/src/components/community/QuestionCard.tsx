@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator } from 'react-native';
 import Svg, { Path, Polyline } from 'react-native-svg';
 import { colors } from '@/theme/colors';
 import { spacing } from '@/theme/spacing';
 import { typography } from '@/theme/typography';
 import type { CommunityQuestion, CommunityAnswer } from '@/api/community';
-import { voteAnswer } from '@/api/community';
+import { voteAnswer, submitAnswer } from '@/api/community';
 import { useCommunityStore } from '@/store/community.store';
 
 function VerifiedBadge() {
@@ -107,6 +107,24 @@ interface Props {
 }
 
 export function QuestionCard({ question, expanded = false, onPress }: Props) {
+  const addAnswer = useCommunityStore((s) => s.addAnswer);
+  const [replyText, setReplyText] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleReply = async () => {
+    const body = replyText.trim();
+    if (!body || submitting) return;
+    setSubmitting(true);
+    try {
+      const answer = await submitAnswer(question.id, body);
+      addAnswer(question.id, answer);
+      setReplyText('');
+    } catch {
+      // non-fatal
+    } finally {
+      setSubmitting(false);
+    }
+  };
   return (
     <TouchableOpacity
       style={s.card}
@@ -142,6 +160,29 @@ export function QuestionCard({ question, expanded = false, onPress }: Props) {
           {question.answers.map((a) => (
             <AnswerRow key={a.id} answer={a} />
           ))}
+        </View>
+      )}
+
+      {expanded && (
+        <View style={s.replyRow}>
+          <TextInput
+            style={s.replyInput}
+            placeholder="Write a reply…"
+            placeholderTextColor={colors.textMuted}
+            value={replyText}
+            onChangeText={setReplyText}
+            multiline
+          />
+          <TouchableOpacity
+            style={[s.replyBtn, (!replyText.trim() || submitting) && s.replyBtnDisabled]}
+            onPress={handleReply}
+            disabled={!replyText.trim() || submitting}
+            activeOpacity={0.8}
+          >
+            {submitting
+              ? <ActivityIndicator size="small" color="#fff" />
+              : <Text style={s.replyBtnText}>Reply</Text>}
+          </TouchableOpacity>
         </View>
       )}
     </TouchableOpacity>
@@ -215,4 +256,37 @@ const s = StyleSheet.create({
   votes: { flexDirection: 'row', gap: spacing.sm },
   voteBtn: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   voteCount: { ...typography.caption, fontWeight: '700' },
+
+  // Reply
+  replyRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: spacing.sm,
+    marginTop: spacing.md,
+    paddingTop: spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+  },
+  replyInput: {
+    flex: 1,
+    ...typography.bodySmall,
+    color: colors.text,
+    backgroundColor: colors.bg,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: colors.border,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 8,
+    maxHeight: 80,
+  },
+  replyBtn: {
+    backgroundColor: colors.primary,
+    borderRadius: 10,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 10,
+    minWidth: 60,
+    alignItems: 'center',
+  },
+  replyBtnDisabled: { backgroundColor: colors.border },
+  replyBtnText: { ...typography.caption, color: '#fff', fontWeight: '700' },
 });

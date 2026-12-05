@@ -15,6 +15,21 @@ export type SyncChange = {
   deviceId: string;
 };
 
+function toApiTimelineStatus(status: string): 'not_started' | 'in_progress' | 'done' {
+  switch (status) {
+    case 'pending':
+    case 'not_started':
+      return 'not_started';
+    case 'in_progress':
+      return 'in_progress';
+    case 'completed':
+    case 'done':
+      return 'done';
+    default:
+      throw new Error(`Unsupported local timeline status: ${status}`);
+  }
+}
+
 export async function flushOutbox(): Promise<boolean> {
   const changes = useOutboxStore.getState().changes;
   const deviceId = useSettingsStore.getState().deviceId;
@@ -25,7 +40,7 @@ export async function flushOutbox(): Promise<boolean> {
       .filter((c) => c.type === 'item_status')
       .map((c) => ({
         itemKey: c.payload.key,
-        status: c.payload.status as 'not_started' | 'in_progress' | 'done',
+        status: toApiTimelineStatus(c.payload.status),
         clientUpdatedAt: c.payload.client_updated_at,
         deviceId: c.deviceId,
       })),

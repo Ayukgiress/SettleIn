@@ -14,6 +14,7 @@ import { spacing } from '@/theme/spacing';
 import { typography } from '@/theme/typography';
 
 export default function RegisterScreen() {
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -23,6 +24,7 @@ export default function RegisterScreen() {
 
   async function handleRegister() {
     const trimmedEmail = email.trim();
+    const trimmedName = name.trim();
     if (!trimmedEmail || !password) {
       setError(t('auth.errorFillAll'));
       return;
@@ -38,8 +40,8 @@ export default function RegisterScreen() {
     setError(null);
     setLoading(true);
     try {
-      const res = await register(trimmedEmail, password, 'en');
-      await setAuth(res.accessToken, res.refreshToken, res.user);
+      const res = await register(trimmedEmail, password, 'en', trimmedName || undefined);
+      await setAuth(res.accessToken, res.refreshToken, { ...res.user, name: res.user.name ?? trimmedName });
       // Guard in _layout.tsx will redirect to /(onboarding).
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
@@ -61,6 +63,18 @@ export default function RegisterScreen() {
           </View>
           <Text style={s.title}>{t('auth.registerTitle')}</Text>
           <Text style={s.subtitle}>{t('auth.registerSubtitle')}</Text>
+
+          <Text style={s.label}>Name (optional)</Text>
+          <TextInput
+            style={s.input}
+            placeholder="Your name"
+            placeholderTextColor={colors.textMuted}
+            value={name}
+            onChangeText={setName}
+            autoCapitalize="words"
+            autoComplete="name"
+            accessibilityLabel="Name"
+          />
 
           <Text style={s.label}>{t('auth.emailLabel')}</Text>
           <TextInput

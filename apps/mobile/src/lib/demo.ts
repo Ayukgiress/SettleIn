@@ -80,6 +80,8 @@ export async function demoApiFetch<T>(
   if (path === '/me/timeline') {
     return { items: demoTimeline, arrivalDate: demoProfile.arrivalDate } as T;
   }
+  if (path === '/me/push-token') return undefined as T;
+
   if (path === '/me/sync') return undefined as T;
   if (path === '/analytics/events') return { ok: true } as T;
   if (path === '/chat/ask') {
