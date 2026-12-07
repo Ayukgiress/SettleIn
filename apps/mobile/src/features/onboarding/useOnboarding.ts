@@ -19,17 +19,27 @@ function detectPhoneLanguage(): 'en' | 'fr' {
   return locale.startsWith('fr') ? 'fr' : 'en';
 }
 
-type OnboardingStep = 'welcome' | 'region' | 'status' | 'arrival' | 'permit';
+type OnboardingStep = 'welcome' | 'country' | 'region' | 'status' | 'arrival' | 'permit';
 
-const QUESTION_STEPS: OnboardingStep[] = ['region', 'status', 'arrival', 'permit'];
+const QUESTION_STEPS: OnboardingStep[] = ['country', 'region', 'status', 'arrival', 'permit'];
 const STEPS: OnboardingStep[] = ['welcome', ...QUESTION_STEPS];
 
-const REGIONS = [
-  { id: 'lower-mainland' as const, label: 'Vancouver & Lower Mainland' },
-  { id: 'vancouver-island' as const, label: 'Vancouver Island' },
-  { id: 'interior' as const, label: 'Interior BC' },
-  { id: 'northern' as const, label: 'Northern BC' },
-];
+const COUNTRIES = [
+  { id: 'CA', label: 'Canada' },
+] as const;
+
+type CountryId = typeof COUNTRIES[number]['id'];
+
+const REGIONS_BY_COUNTRY: Record<CountryId, { id: string; label: string }[]> = {
+  CA: [
+    { id: 'BC', label: 'British Columbia' },
+    { id: 'ON', label: 'Ontario' },
+    { id: 'AB', label: 'Alberta' },
+  ],
+};
+
+// Keep REGIONS for backward compat with existing BC sub-region display
+const REGIONS = REGIONS_BY_COUNTRY.CA;
 
 const STATUSES: { id: ArrivalStatus; label: string }[] = [
   { id: 'abroad', label: "I'm still abroad" },
@@ -51,6 +61,7 @@ const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 export function useOnboarding() {
   const consentGiven = useSettingsStore((s) => s.consentGiven);
   const [stepIndex, setStepIndex] = useState(() => consentGiven ? 1 : 0);
+  const [country, setCountry] = useState<CountryId>('CA');
   const [region, setRegion] = useState('');
   const [status, setStatus] = useState<ArrivalStatus>('abroad');
   const [arrivalDate, setArrivalDate] = useState('');
@@ -64,12 +75,16 @@ export function useOnboarding() {
 
   const questionIndex = step === 'welcome' ? 0 : QUESTION_STEPS.indexOf(step) + 1;
 
+  const currentRegions = REGIONS_BY_COUNTRY[country] ?? REGIONS;
+
   const canNext = (() => {
     switch (step) {
       case 'welcome':
         return true;
+      case 'country':
+        return COUNTRIES.some((c) => c.id === country);
       case 'region':
-        return REGIONS.some((r) => r.id === region);
+        return currentRegions.some((r) => r.id === region);
       case 'status':
         return STATUSES.some((s) => s.id === status);
       case 'arrival':
@@ -85,6 +100,11 @@ export function useOnboarding() {
 
   const next = () => {
     if (!canNext) return;
+    // Auto-select region when country has only one option
+    if (step === 'country') {
+      const regions = REGIONS_BY_COUNTRY[country];
+      if (regions.length === 1) setRegion(regions[0].id);
+    }
     if (stepIndex < STEPS.length - 1) setStepIndex(stepIndex + 1);
     else void finish();
   };
@@ -107,7 +127,7 @@ export function useOnboarding() {
         id: user.id,
         email: user.email,
         name: user.name ?? '',
-        country: 'CA',
+        country,
         region,
         arrivalDate: arrivalDate || null,
         status,
@@ -117,7 +137,7 @@ export function useOnboarding() {
 
       useProfileStore.getState().setProfile(profile);
       useSettingsStore.getState().setLanguage(language);
-      await usePackStore.getState().fetchPack('CA', 'BC');
+      await usePackStore.getState().fetchPack(country, region);
       await useTimelineStore.getState().fetchTimeline();
 
       trackEvent('onboarding_completed');
@@ -138,6 +158,9 @@ export function useOnboarding() {
     back,
     next,
     canNext,
+    country,
+    setCountry,
+    currentRegions,
     region,
     setRegion,
     status,
@@ -146,6 +169,7 @@ export function useOnboarding() {
     setArrivalDate,
     permitType,
     setPermitType,
+    COUNTRIES,
     REGIONS,
     STATUSES,
     PERMITS,

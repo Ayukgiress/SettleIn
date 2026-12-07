@@ -5,7 +5,7 @@ import { colors } from '@/theme/colors';
 import { spacing } from '@/theme/spacing';
 import { typography } from '@/theme/typography';
 import type { CommunityQuestion, CommunityAnswer } from '@/api/community';
-import { voteAnswer, submitAnswer } from '@/api/community';
+import { voteAnswer, submitAnswer, voteQuestion } from '@/api/community';
 import { useCommunityStore } from '@/store/community.store';
 
 function VerifiedBadge() {
@@ -108,8 +108,27 @@ interface Props {
 
 export function QuestionCard({ question, expanded = false, onPress }: Props) {
   const addAnswer = useCommunityStore((s) => s.addAnswer);
+  const applyQuestionVote = useCommunityStore((s) => s.applyQuestionVote);
   const [replyText, setReplyText] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [voting, setVoting] = useState(false);
+
+  const handleQuestionVote = async () => {
+    if (voting) return;
+    // Optimistic
+    const optimisticVoted = !question.userVoted;
+    const optimisticUpvotes = question.upvotes + (optimisticVoted ? 1 : -1);
+    applyQuestionVote(question.id, optimisticUpvotes, optimisticVoted);
+    setVoting(true);
+    try {
+      const res = await voteQuestion(question.id);
+      applyQuestionVote(question.id, res.upvotes, res.userVoted);
+    } catch {
+      applyQuestionVote(question.id, question.upvotes, question.userVoted);
+    } finally {
+      setVoting(false);
+    }
+  };
 
   const handleReply = async () => {
     const body = replyText.trim();
@@ -150,9 +169,30 @@ export function QuestionCard({ question, expanded = false, onPress }: Props) {
 
       <View style={s.footer}>
         <Text style={s.meta}>{question.authorName}</Text>
-        <Text style={s.answerCountText}>
-          {question.answers.length} {question.answers.length === 1 ? 'answer' : 'answers'}
-        </Text>
+        <View style={s.footerRight}>
+          {/* Question upvote */}
+          <TouchableOpacity
+            style={[s.qVoteBtn, question.userVoted && s.qVoteBtnActive]}
+            onPress={handleQuestionVote}
+            activeOpacity={0.7}
+          >
+            <Svg width={13} height={13} viewBox="0 0 24 24" fill="none">
+              <Polyline
+                points="18 15 12 9 6 15"
+                stroke={question.userVoted ? colors.primary : colors.textMuted}
+                strokeWidth={2.5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </Svg>
+            <Text style={[s.qVoteCount, question.userVoted && s.qVoteCountActive]}>
+              {question.upvotes}
+            </Text>
+          </TouchableOpacity>
+          <Text style={s.answerCountText}>
+            {question.answers.length} {question.answers.length === 1 ? 'answer' : 'answers'}
+          </Text>
+        </View>
       </View>
 
       {expanded && question.answers.length > 0 && (
@@ -215,7 +255,17 @@ const s = StyleSheet.create({
     marginTop: spacing.sm,
   },
   meta: { ...typography.caption, color: colors.textMuted },
+  footerRight: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   answerCountText: { ...typography.caption, color: colors.textSecondary, fontWeight: '600' },
+  qVoteBtn: {
+    flexDirection: 'row', alignItems: 'center', gap: 3,
+    backgroundColor: colors.bg,
+    borderRadius: 8, paddingHorizontal: 7, paddingVertical: 4,
+    borderWidth: 1, borderColor: colors.border,
+  },
+  qVoteBtnActive: { backgroundColor: colors.primaryLight, borderColor: colors.primary },
+  qVoteCount: { ...typography.caption, fontWeight: '700', color: colors.textMuted },
+  qVoteCountActive: { color: colors.primary },
 
   // Answers
   answers: { marginTop: spacing.md, gap: spacing.sm },

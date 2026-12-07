@@ -3,6 +3,7 @@ import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   Clipboard, Linking, ActivityIndicator, Alert, ActionSheetIOS, Platform,
 } from 'react-native';
+import * as Calendar from 'expo-calendar';
 import { Image } from 'expo-image';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -145,6 +146,30 @@ export default function ItemDetail() {
   const currentStatus = entry?.status ?? 'pending';
 
   const [copied, setCopied] = useState(false);
+  const [calAdded, setCalAdded] = useState(false);
+
+  const addToCalendar = async () => {
+    const { status } = await Calendar.requestCalendarPermissionsAsync();
+    if (status !== 'granted') {
+      Alert.alert('Permission needed', 'Calendar access is required to add reminders.');
+      return;
+    }
+    const calendars = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
+    const defaultCal = calendars.find((c) => c.allowsModifications) ?? calendars[0];
+    if (!defaultCal) return;
+    const start = entry?.dueDate ? new Date(entry.dueDate) : new Date();
+    start.setHours(9, 0, 0, 0);
+    const end = new Date(start.getTime() + 60 * 60 * 1000);
+    await Calendar.createEventAsync(defaultCal.id, {
+      title,
+      startDate: start,
+      endDate: end,
+      notes: `SettleIn checklist item: ${title.text}`,
+      alarms: [{ relativeOffset: -60 }],
+    });
+    setCalAdded(true);
+    setTimeout(() => setCalAdded(false), 3000);
+  };
 
   if (packStatus === 'loading' || packStatus === 'idle' || timelineStatus === 'loading') return <LoadingScreen />;
   if (packStatus === 'error') {
@@ -421,6 +446,17 @@ export default function ItemDetail() {
           </>
         ) : null}
 
+        {/* ── Add to calendar ── */}
+        <TouchableOpacity
+          style={[s.calBtn, calAdded && s.calBtnDone]}
+          onPress={addToCalendar}
+          activeOpacity={0.8}
+        >
+          <Text style={s.calBtnText}>
+            {calAdded ? '✓ Added to Calendar' : '📅 Add Appointment to Calendar'}
+          </Text>
+        </TouchableOpacity>
+
         {/* ── Source / verified ── */}
         <View style={s.sourceCard}>
           {item.verified_on && (
@@ -644,6 +680,17 @@ const s = StyleSheet.create({
     alignItems: 'center',
   },
   copyBtnText: { ...typography.label, color: colors.primary, fontSize: 13 },
+
+  // Calendar button
+  calBtn: {
+    marginTop: spacing.md,
+    backgroundColor: colors.primaryLight,
+    borderRadius: 12, paddingVertical: 14,
+    alignItems: 'center',
+    borderWidth: 1, borderColor: colors.primary + '40',
+  },
+  calBtnDone: { backgroundColor: colors.successLight, borderColor: colors.success + '40' },
+  calBtnText: { ...typography.label, color: colors.primary, fontSize: 14 },
 
   // Source
   sourceCard: {

@@ -17,6 +17,8 @@ export interface CommunityQuestion {
   body: string;
   tags: string[];
   authorName: string;
+  upvotes: number;
+  userVoted: boolean;
   answers: CommunityAnswer[];
   createdAt: string;
 }
@@ -40,6 +42,13 @@ export function submitQuestion(data: { title: string; body: string; tags: string
     method: 'POST',
     body: JSON.stringify(data),
   });
+}
+
+export function voteQuestion(questionId: string) {
+  return apiFetch<{ upvotes: number; userVoted: boolean }>(
+    `/community/questions/${questionId}/vote`,
+    { method: 'POST' },
+  );
 }
 
 export function voteAnswer(answerId: string, vote: 1 | -1 | 0) {

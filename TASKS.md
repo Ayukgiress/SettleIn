@@ -115,7 +115,7 @@
   - Surface the single most urgent incomplete task on the home screen header
   - Already have overdue/dueSoon groups — just pin the top item more prominently
 
-- [ ] 🟡 **Nearby offices map**
+- [x] 🟡 **Nearby offices map**
   - Show Service BC / Service Canada / ICBC office locations on a map
   - Use `expo-location` + a static offices dataset per region
 

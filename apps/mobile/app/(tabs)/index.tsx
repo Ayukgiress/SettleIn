@@ -14,33 +14,65 @@ import { useEffect, useState, useMemo } from 'react';
 import { useTimelineScreen } from '@/hooks/useTimeline';
 import { useProfileStore } from '@/store/profile.store';
 import { t } from '@/i18n';
+import { colors } from '@/theme/colors';
 import { typography } from '@/theme/typography';
 import { formatDateISO } from '@/lib/dates';
 import type { TimelineEntry } from '@/store/timeline.store';
 
+// Stable aliases — maps local P.* names to canonical theme tokens
 const P = {
-  navy:        '#1E3A8A',
-  blue:        '#2563EB',
-  blueLight:   '#DBEAFE',
-  blueFaint:   '#EFF6FF',
-  white:       '#FFFFFF',
-  bg:          '#F1F5F9',
-  surface:     '#FFFFFF',
-  slate:       '#0F172A',
-  slateLight:  '#475569',
-  muted:       '#94A3B8',
-  border:      '#E2E8F0',
-  danger:      '#EF4444',
-  dangerBg:    '#FEF2F2',
-  dangerBorder:'#FECACA',
-  warning:     '#F59E0B',
-  warningBg:   '#FFFBEB',
-  success:     '#10B981',
-  successBg:   '#ECFDF5',
+  navy:         colors.navBg,
+  blue:         colors.primary,
+  blueLight:    colors.primaryLight,
+  blueFaint:    colors.primaryFaint,
+  white:        '#FFFFFF',
+  bg:           colors.bg,
+  surface:      colors.surface,
+  slate:        colors.text,
+  slateLight:   colors.textSecondary,
+  muted:        colors.textMuted,
+  border:       colors.border,
+  danger:       colors.danger,
+  dangerBg:     colors.dangerLight,
+  dangerBorder: '#FECACA',
+  warning:      colors.warning,
+  warningBg:    colors.warningLight,
+  success:      colors.success,
+  successBg:    colors.successLight,
   successBorder:'#6EE7B7',
-};
+} as const;
 
 type Filter = 'all' | 'pending' | 'done';
+
+// ─── What's next banner ───────────────────────────────────────────────────────
+function WhatsNextBanner({ item, onPress }: { item: TimelineEntry; onPress: () => void }) {
+  return (
+    <TouchableOpacity style={wn.banner} onPress={onPress} activeOpacity={0.85}>
+      <View style={wn.left}>
+        <Text style={wn.label}>WHAT'S NEXT</Text>
+        <Text style={wn.title} numberOfLines={1}>{item.title}</Text>
+        {item.dueDate && (
+          <Text style={wn.due}>Due {formatDateISO(new Date(item.dueDate))}</Text>
+        )}
+      </View>
+      <Text style={wn.arrow}>›</Text>
+    </TouchableOpacity>
+  );
+}
+const wn = StyleSheet.create({
+  banner: {
+    flexDirection: 'row', alignItems: 'center',
+    marginHorizontal: 16, marginBottom: 10,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    borderRadius: 12, padding: 12,
+    borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)',
+  },
+  left: { flex: 1 },
+  label: { fontSize: 9, fontWeight: '800', color: 'rgba(255,255,255,0.5)', letterSpacing: 1.2, marginBottom: 2 },
+  title: { fontSize: 13, fontWeight: '700', color: P.white },
+  due:   { fontSize: 11, color: 'rgba(255,255,255,0.55)', marginTop: 2 },
+  arrow: { fontSize: 22, color: 'rgba(255,255,255,0.5)', paddingLeft: 8 },
+});
 
 // ─── Bell ─────────────────────────────────────────────────────────────────────
 function BellIcon({ alert }: { alert: boolean }) {
@@ -338,6 +370,9 @@ export default function TimelineScreen() {
   const firstName  = profile?.name?.split(' ')[0] || profile?.email?.split('@')[0] || 'there';
   const overdueCnt = groups.overdue.length;
 
+  // What's next: first overdue, then dueSoon, then upcoming
+  const nextItem = groups.overdue[0] ?? groups.dueSoon[0] ?? groups.upcoming[0] ?? null;
+
   if (status === 'loading') {
     return (
       <View style={s.screen}>
@@ -404,15 +439,23 @@ export default function TimelineScreen() {
             </View>
           </View>
 
+          {/* What's next banner */}
+          {nextItem && (
+            <WhatsNextBanner
+              item={nextItem}
+              onPress={() => router.push(`/item/${nextItem.key}`)}
+            />
+          )}
+
           {/* Arrival / offline chips */}
-          {(profile?.arrivalDate || !online) && (
+          {(!online || profile?.arrivalDate) && (
             <View style={s.chipsRow}>
               {profile?.arrivalDate && (() => {
                 const diff = Math.floor((Date.now() - new Date(profile.arrivalDate!).getTime()) / 86_400_000);
                 return (
                   <View style={s.chip}>
                     <Text style={s.chipText}>
-                      {diff < 0 ? `✈️ Arriving in ${Math.abs(diff)}d` : `✈️ Day ${diff} in Canada`}
+                      {diff < 0 ? `✈️ Arriving in ${Math.abs(diff)}d` : `✈️ Day ${diff}`}
                     </Text>
                   </View>
                 );
@@ -491,6 +534,7 @@ const s = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.12)',
     borderRadius: 16, paddingHorizontal: 12, paddingVertical: 5,
     borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)',
+    flexDirection: 'row', alignItems: 'center',
   },
   chipText: { fontSize: 12, color: 'rgba(255,255,255,0.85)', fontWeight: '500' },
 

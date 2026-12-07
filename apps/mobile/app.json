@@ -29,6 +29,18 @@
       "expo-router",
       "expo-notifications",
       [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "SettleIn uses your location to show nearby government offices."
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "SettleIn adds appointment reminders to your calendar."
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",

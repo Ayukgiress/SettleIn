@@ -38,8 +38,14 @@
     "next": "Suivant",
     "stepOf": "Étape {{current}} sur {{total}}",
     "steps": {
+      "country": {
+        "title": "Où déménagez-vous?",
+        "options": {
+          "CA": "Canada"
+        }
+      },
       "region": {
-        "title": "Dans quelle région de la C.-B. vivrez-vous?",
+        "title": "Quelle province ou région?",
         "options": {
           "lower-mainland": "Vancouver et le Lower Mainland",
           "vancouver-island": "Île de Vancouver",
@@ -85,8 +91,6 @@
   "home": {
     "greeting": "Bonjour, {{name}}",
     "location": "{{city}}, {{province}}",
-    "followers": "{{count}} Abonnés",
-    "scanQr": "Scanner QR",
     "thisWeek": "Cette semaine",
     "highPriority": "Haute priorité",
     "mediumPriority": "Priorité moyenne",

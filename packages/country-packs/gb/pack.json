@@ -1,0 +1,253 @@
+{
+  "country": "GB",
+  "region": "GB",
+  "version": "1.0.0",
+  "generated_on": "2026-12-02",
+  "items": [
+    {
+      "key": "biometric_residence_permit",
+      "module": "first_90_days",
+      "title": {
+        "en": "Collect your Biometric Residence Permit (BRP)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 10,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["work_permit", "study_permit", "permanent_resident"]
+      },
+      "steps": [
+        {
+          "en": "Your BRP collection location and deadline are printed on your visa vignette sticker. You must collect it within 10 days of arriving in the UK (or by the date on your vignette, whichever is sooner)."
+        },
+        {
+          "en": "Collect your BRP from the Post Office branch specified in your visa decision letter. Bring your passport and the collection reference number from your visa vignette."
+        },
+        {
+          "en": "Check the details on your BRP immediately — name, date of birth, and visa conditions. Report any errors to the Home Office within 28 days using the online BRP error reporting service."
+        }
+      ],
+      "documents": [
+        "passport_with_visa_vignette",
+        "brp_collection_reference_number"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "GBP"
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.gov.uk/biometric-residence-permits/collect"
+      },
+      "what_to_say": {
+        "en": "I am here to collect my Biometric Residence Permit. Here is my passport and collection reference number."
+      },
+      "source_url": "https://www.gov.uk/biometric-residence-permits",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "national_insurance_number",
+      "module": "first_90_days",
+      "title": {
+        "en": "Apply for your National Insurance (NI) number"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["work_permit", "open_work_permit", "permanent_resident"]
+      },
+      "steps": [
+        {
+          "en": "Apply online at gov.uk — you will need your BRP (or passport if you have a digital immigration status), your address in the UK, and details of your right to work."
+        },
+        {
+          "en": "You may be asked to attend an in-person appointment at a Jobcentre Plus to verify your identity. Bring your BRP and passport."
+        },
+        {
+          "en": "Your NI number will arrive by letter within 15 working days. You can start work before receiving it — give your employer your NI number as soon as it arrives so they can update payroll."
+        }
+      ],
+      "documents": [
+        "biometric_residence_permit_or_passport",
+        "proof_of_uk_address"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "GBP"
+      },
+      "where": {
+        "type": "online_then_office",
+        "official_url": "https://www.gov.uk/apply-national-insurance-number"
+      },
+      "what_to_say": {
+        "en": "I have recently arrived in the UK and would like to apply for a National Insurance number. I have my BRP and proof of address."
+      },
+      "source_url": "https://www.gov.uk/apply-national-insurance-number",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "nhs_registration",
+      "module": "first_90_days",
+      "title": {
+        "en": "Register with an NHS GP (doctor)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Find a GP surgery accepting new patients near your home using the NHS 'Find a GP' tool at nhs.uk. You do not need a BRP or NI number to register — you are entitled to NHS care from the day you arrive if you have paid the Immigration Health Surcharge (IHS) or are exempt."
+        },
+        {
+          "en": "Complete the GP registration form (GMS1) at the surgery. You may be asked for proof of address (e.g. a utility bill or tenancy agreement) and your BRP or passport."
+        },
+        {
+          "en": "For urgent care before you are registered, visit an NHS walk-in centre or urgent treatment centre — these are free and do not require registration."
+        }
+      ],
+      "documents": [
+        "biometric_residence_permit_or_passport",
+        "proof_of_uk_address"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "GBP",
+        "note": "NHS care is free at the point of use if you have paid the Immigration Health Surcharge (IHS) as part of your visa application."
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/"
+      },
+      "what_to_say": {
+        "en": "I have recently moved to this area and would like to register as a new patient. I have my BRP and proof of address."
+      },
+      "source_url": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "bank_account_uk",
+      "module": "first_90_days",
+      "title": {
+        "en": "Open a UK bank account"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Consider a digital bank (Monzo, Starling, Revolut) first — they typically require only your BRP or passport and a selfie, with no proof of address needed, and can open your account within minutes."
+        },
+        {
+          "en": "For a traditional high-street bank account, visit a branch with your BRP (or passport), proof of UK address (e.g. a tenancy agreement or utility bill), and your NI number if you have it."
+        },
+        {
+          "en": "A basic bank account is available to everyone regardless of credit history — ask specifically for a 'basic bank account' if you are refused a standard account."
+        }
+      ],
+      "documents": [
+        "biometric_residence_permit_or_passport",
+        "proof_of_uk_address"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "GBP"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.moneyhelper.org.uk/en/everyday-money/banking/how-to-open-a-bank-account"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in the UK and would like to open a bank account. I have my BRP and proof of address."
+      },
+      "source_url": "https://www.moneyhelper.org.uk/en/everyday-money/banking/how-to-open-a-bank-account",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "phone_sim_setup_uk",
+      "module": "first_90_days",
+      "title": {
+        "en": "Set up a UK phone number and SIM"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Buy a pay-as-you-go (PAYG) SIM from any supermarket, convenience store, or carrier shop — no ID or credit check required. Major carriers include EE, O2, Vodafone, Three, and budget options like giffgaff and Smarty."
+        },
+        {
+          "en": "Once you have a UK bank account and address, switch to a monthly SIM-only plan for better value. Most plans include unlimited calls and texts with a data allowance."
+        }
+      ],
+      "documents": [],
+      "cost": {
+        "amount": 0,
+        "currency": "GBP",
+        "note": "PAYG SIMs are often free or £1; top-up credit and monthly plans vary by provider."
+      },
+      "where": {
+        "type": "retail_or_online",
+        "official_url": "https://www.ofcom.org.uk/phones-and-broadband/advice-for-consumers/mobile"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in the UK and would like a pay-as-you-go SIM with no contract."
+      },
+      "source_url": "https://www.ofcom.org.uk/phones-and-broadband/advice-for-consumers/mobile",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "newcomer_settlement_services_gb",
+      "module": "first_90_days",
+      "title": {
+        "en": "Connect with free newcomer and integration support in the UK"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Contact your local Citizens Advice bureau (citizensadvice.org.uk) for free, confidential guidance on housing, employment rights, benefits, and immigration."
+        },
+        {
+          "en": "Search for ESOL (English for Speakers of Other Languages) classes through your local council or the gov.uk adult education finder — many are free or heavily subsidised."
+        },
+        {
+          "en": "If you are a refugee or asylum seeker, contact the Refugee Council (refugeecouncil.org.uk) for specialist support with housing, legal advice, and integration."
+        }
+      ],
+      "documents": [],
+      "cost": {
+        "amount": 0,
+        "currency": "GBP"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.citizensadvice.org.uk"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in the UK and would like advice on settling in, finding work, and accessing local services."
+      },
+      "source_url": "https://www.citizensadvice.org.uk",
+      "verified_on": "2026-12-02"
+    }
+  ]
+}

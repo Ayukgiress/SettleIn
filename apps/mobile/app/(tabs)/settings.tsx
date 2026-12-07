@@ -5,12 +5,13 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  TextInput,
+  Platform,
   Linking,
   Modal,
   ActivityIndicator,
   FlatList,
 } from 'react-native';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { t } from '@/i18n';
@@ -29,14 +30,14 @@ import { useSync } from '@/hooks/useSync';
 import { useNetwork } from '@/hooks/useNetwork';
 import { NotificationPreferences } from '@/components/settings/NotificationPreferences';
 import type { PermitType, UserProfile } from '@/store/profile.store';
+import { useTheme } from '@/hooks/useTheme';
 
 const PRIVACY_URL = 'https://settlein.ca/privacy';
 
 const REGIONS = [
-  { id: 'lower-mainland',   label: 'Vancouver & Lower Mainland' },
-  { id: 'vancouver-island', label: 'Vancouver Island' },
-  { id: 'interior',         label: 'Interior BC' },
-  { id: 'northern',         label: 'Northern BC' },
+  { id: 'BC', label: 'British Columbia' },
+  { id: 'ON', label: 'Ontario'          },
+  { id: 'AB', label: 'Alberta'          },
 ] as const;
 
 const STATUSES = [
@@ -64,8 +65,11 @@ export default function SettingsScreen() {
   const profile = useProfileStore((s) => s.profile);
   const language = useSettingsStore((s) => s.language);
   const setLanguage = useSettingsStore((s) => s.setLanguage);
+  const themeMode = useSettingsStore((s) => s.themeMode);
+  const setThemeMode = useSettingsStore((s) => s.setThemeMode);
   const deviceId = useSettingsStore((s) => s.deviceId);
   const clearAuth = useAuthStore((s) => s.clearAuth);
+  const { colors: tc } = useTheme();
   const { online } = useNetwork();
   const { pendingCount, lastSyncedAt, sync } = useSync();
   const [syncing, setSyncing] = useState(false);
@@ -177,7 +181,7 @@ export default function SettingsScreen() {
   };
 
   return (
-    <View style={s.screen}>
+    <View style={[s.screen, { backgroundColor: tc.bg }]}>
       <SafeAreaView edges={['top']} style={s.hero}>
         <View style={s.avatarRing}>
           <View style={s.avatar}>
@@ -231,12 +235,11 @@ export default function SettingsScreen() {
               <RowDivider />
               <FieldRow label={t('settings.status')}      value={draft.status}      options={STATUSES}  onOpen={() => openPicker('status', STATUSES)} />
               <RowDivider />
-              <TextInputRow label={t('settings.arrivalDate')} value={draft.arrivalDate} onChange={setDraft.bind(null, 'arrivalDate')} placeholder="YYYY-MM-DD" />
+              <DateRow label={t('settings.arrivalDate')} value={draft.arrivalDate} onChange={(v) => setDraft('arrivalDate', v)} />
               <RowDivider />
               <FieldRow label={t('settings.permitType')}  value={draft.permitType}  options={PERMITS}   onOpen={() => openPicker('permitType', PERMITS)} />
               <RowDivider />
-              <FieldRow label={t('settings.language')}    value={draft.language}    options={LANGUAGES} onOpen={() => openPicker('language', LANGUAGES)} />
-            </View>
+              <FieldRow label={t('settings.language')}    value={draft.language}    options={LANGUAGES} onOpen={() => openPicker('language', LANGUAGES)} />            </View>
             <View style={s.actionRow}>
               <TouchableOpacity style={s.cancelBtn} onPress={() => setEditing(false)} accessibilityRole="button">
                 <Text style={s.cancelBtnText}>{t('common.cancel')}</Text>
@@ -248,6 +251,24 @@ export default function SettingsScreen() {
             {saveMessage && <Text style={s.saveMsg}>{saveMessage}</Text>}
           </>
         )}
+
+        {/* ── Appearance ── */}
+        <SectionTitle label="Appearance" />
+        <View style={s.langRow}>
+          {(['system', 'light', 'dark'] as const).map((mode) => (
+            <TouchableOpacity
+              key={mode}
+              style={[s.langChip, themeMode === mode && s.langChipActive]}
+              onPress={() => setThemeMode(mode)}
+              accessibilityRole="button"
+              accessibilityState={{ selected: themeMode === mode }}
+            >
+              <Text style={[s.langChipText, themeMode === mode && s.langChipTextActive]}>
+                {mode === 'system' ? '⚙️ System' : mode === 'light' ? '☀️ Light' : '🌙 Dark'}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
 
         {/* ── Language quick-switch ── */}
         <SectionTitle label={t('settings.language')} />
@@ -266,6 +287,22 @@ export default function SettingsScreen() {
               <Text style={[s.langChipText, language === l.id && s.langChipTextActive]}>{l.label}</Text>
             </TouchableOpacity>
           ))}
+        </View>
+
+        {/* ── Quick links ── */}
+        <SectionTitle label="Explore" />
+        <View style={s.card}>
+          <TouchableOpacity style={s.actionItem} onPress={() => router.push('/(tabs)/documents')} accessibilityRole="link">
+            <Text style={s.actionItemIcon}>📂</Text>
+            <Text style={s.actionItemText}>My Documents</Text>
+            <Text style={s.chevron}>›</Text>
+          </TouchableOpacity>
+          <RowDivider />
+          <TouchableOpacity style={s.actionItem} onPress={() => router.push('/(tabs)/offices')} accessibilityRole="link">
+            <Text style={s.actionItemIcon}>📍</Text>
+            <Text style={s.actionItemText}>Nearby Offices</Text>
+            <Text style={s.chevron}>›</Text>
+          </TouchableOpacity>
         </View>
 
         {/* ── Notification preferences ── */}
@@ -429,24 +466,39 @@ function FieldRow({
   );
 }
 
-function TextInputRow({
-  label, value, onChange, placeholder,
-}: {
-  label: string; value: string; onChange: (v: string) => void; placeholder?: string;
-}) {
+function DateRow({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  const [show, setShow] = useState(false);
+  const date = value && !isNaN(new Date(value).getTime()) ? new Date(value) : new Date();
   return (
     <View style={s.fieldRow}>
       <Text style={s.rowLabel}>{label}</Text>
-      <TextInput
-        style={s.textInput}
-        value={value}
-        onChangeText={onChange}
-        placeholder={placeholder}
-        placeholderTextColor={colors.textMuted}
-      />
+      <TouchableOpacity
+        style={s.datePickerBtn}
+        onPress={() => setShow(true)}
+        accessibilityRole="button"
+      >
+        <Text style={[s.fieldPickerText, !value && { color: colors.textMuted }]}>
+          {value || 'Select date'}
+        </Text>
+        <Text style={s.chevron}>📅</Text>
+      </TouchableOpacity>
+      {(show || Platform.OS === 'ios') && (
+        <DateTimePicker
+          value={date}
+          mode="date"
+          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+          onChange={(_, selected) => {
+            if (Platform.OS === 'android') setShow(false);
+            if (selected) onChange(selected.toISOString().slice(0, 10));
+          }}
+          maximumDate={new Date(Date.now() + 365 * 86400000)}
+        />
+      )}
     </View>
   );
 }
+
+function TextInputRow(_props: never) { return null; }
 
 function RowDivider() {
   return <View style={s.divider} />;
@@ -541,12 +593,12 @@ const s = StyleSheet.create({
     gap: 4,
   },
   fieldPickerText: { ...typography.body, color: colors.text, maxWidth: '80%', textAlign: 'right' },
-  textInput: {
+  datePickerBtn: {
     flex: 1,
-    ...typography.body,
-    color: colors.text,
-    textAlign: 'right',
-    paddingVertical: 4,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: 6,
   },
 
   // Edit button

@@ -5,16 +5,36 @@ import { RegionStep } from '@/features/onboarding/steps';
 
 // ---- Mocks ----
 jest.mock('@/store/auth.store', () => ({
-  useAuthStore: () => ({ user: { id: 'u1', email: 'a@b.c', name: 'Amira' }, setAuth: jest.fn() }),
+  useAuthStore: Object.assign(
+    jest.fn((sel: any) => sel({ user: { id: 'u1', email: 'a@b.c', name: 'Amira' } })),
+    { getState: () => ({ user: { id: 'u1', email: 'a@b.c', name: 'Amira' } }) },
+  ),
 }));
 jest.mock('@/api/profile', () => ({ updateProfile: jest.fn().mockResolvedValue({}) }));
-jest.mock('@/api/packs', () => ({
-  getActivePack: jest.fn().mockResolvedValue({ id: 'p1', country: 'CA', region: 'lower-mainland', items: [] }),
+jest.mock('@/store/profile.store', () => ({
+  useProfileStore: Object.assign(
+    jest.fn((sel: any) => sel({ setProfile: jest.fn() })),
+    { getState: () => ({ setProfile: jest.fn() }) },
+  ),
 }));
-jest.mock('@/store/profile.store', () => ({ useProfileStore: () => ({ setProfile: jest.fn() }) }));
-jest.mock('@/store/settings.store', () => ({ useSettingsStore: () => ({ setLanguage: jest.fn() }) }));
-jest.mock('@/store/pack.store', () => ({ usePackStore: () => ({ setPack: jest.fn() }) }));
-jest.mock('@/store/timeline.store', () => ({ useTimelineStore: () => ({ setItems: jest.fn(), setLastSyncedAt: jest.fn() }) }));
+jest.mock('@/store/settings.store', () => ({
+  useSettingsStore: Object.assign(
+    jest.fn((sel: any) => sel({ consentGiven: false, setLanguage: jest.fn() })),
+    { getState: () => ({ consentGiven: false, setLanguage: jest.fn() }) },
+  ),
+}));
+jest.mock('@/store/pack.store', () => ({
+  usePackStore: Object.assign(
+    jest.fn((sel: any) => sel({ fetchPack: jest.fn().mockResolvedValue(undefined) })),
+    { getState: () => ({ fetchPack: jest.fn().mockResolvedValue(undefined) }) },
+  ),
+}));
+jest.mock('@/store/timeline.store', () => ({
+  useTimelineStore: Object.assign(
+    jest.fn((sel: any) => sel({ fetchTimeline: jest.fn().mockResolvedValue(undefined) })),
+    { getState: () => ({ fetchTimeline: jest.fn().mockResolvedValue(undefined) }) },
+  ),
+}));
 jest.mock('@/lib/analytics', () => ({ trackEvent: jest.fn() }));
 jest.mock('@/i18n', () => ({ default: jest.fn((k: string) => k), t: jest.fn((k: string) => k) }));
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn(), replace: jest.fn() }) }));
@@ -26,11 +46,17 @@ function Harness() {
       <Text testID="step">{o.step}</Text>
       <Text testID="canNext">{String(o.canNext)}</Text>
       {o.step === 'welcome' && (
-        <TouchableOpacity onPress={o.next} testID="getStarted" />
+        <TouchableOpacity onPress={o.next} testID="next" />
+      )}
+      {o.step === 'country' && (
+        <>
+          <TouchableOpacity onPress={() => o.setCountry('CA')} testID="setCountry" />
+          <TouchableOpacity onPress={o.next} disabled={!o.canNext} testID="next" />
+        </>
       )}
       {o.step === 'region' && (
         <>
-          <TouchableOpacity onPress={() => o.setRegion('lower-mainland')} testID="setRegion" />
+          <TouchableOpacity onPress={() => o.setRegion('BC')} testID="setRegion" />
           <TouchableOpacity onPress={o.next} disabled={!o.canNext} testID="next" />
         </>
       )}
@@ -53,49 +79,70 @@ function Harness() {
           <TouchableOpacity onPress={o.next} disabled={!o.canNext} testID="next" />
         </>
       )}
-      {o.step === 'language' && (
-        <>
-          <TouchableOpacity onPress={() => o.setLanguage('en')} testID="setLanguage" />
-          <TouchableOpacity onPress={o.next} disabled={!o.canNext} testID="next" />
-        </>
-      )}
     </View>
   );
 }
 
-describe('onboarding hook via harness', () => {
-  it('requires region before next and advances through 5 steps', () => {
-    const { getByTestId, getByText } = render(<Harness />);
+describe('useOnboarding', () => {
+  it('starts at welcome and canNext is true', () => {
+    const { getByTestId } = render(<Harness />);
     expect(getByTestId('step').props.children).toBe('welcome');
     expect(getByTestId('canNext').props.children).toBe('true');
+  });
 
-    fireEvent.press(getByTestId('getStarted'));
+  it('advances welcome → country → region, blocks next without region', () => {
+    const { getByTestId } = render(<Harness />);
+
+    fireEvent.press(getByTestId('next')); // welcome → country
+    expect(getByTestId('step').props.children).toBe('country');
+
+    fireEvent.press(getByTestId('setCountry'));
+    fireEvent.press(getByTestId('next')); // country → region (CA has multiple regions)
     expect(getByTestId('step').props.children).toBe('region');
     expect(getByTestId('canNext').props.children).toBe('false');
 
     fireEvent.press(getByTestId('setRegion'));
     expect(getByTestId('canNext').props.children).toBe('true');
-    fireEvent.press(getByTestId('next'));
-    expect(getByText('status')).toBeTruthy();
+  });
 
+  it('validates arrival date — rejects bad format, accepts ISO date', () => {
+    const { getByTestId } = render(<Harness />);
+
+    // advance to arrival step
+    fireEvent.press(getByTestId('next'));           // → country
+    fireEvent.press(getByTestId('setCountry'));
+    fireEvent.press(getByTestId('next'));           // → region
+    fireEvent.press(getByTestId('setRegion'));
+    fireEvent.press(getByTestId('next'));           // → status
     fireEvent.press(getByTestId('setStatus'));
-    fireEvent.press(getByTestId('next'));
-    expect(getByText('arrival')).toBeTruthy();
+    fireEvent.press(getByTestId('next'));           // → arrival
+
+    expect(getByTestId('step').props.children).toBe('arrival');
 
     fireEvent.press(getByTestId('setArrivalBad'));
     expect(getByTestId('canNext').props.children).toBe('false');
+
     fireEvent.press(getByTestId('setArrivalGood'));
     expect(getByTestId('canNext').props.children).toBe('true');
-    fireEvent.press(getByTestId('next'));
-    expect(getByText('permit')).toBeTruthy();
+  });
+
+  it('completes all steps through permit', () => {
+    const { getByTestId } = render(<Harness />);
+
+    fireEvent.press(getByTestId('next'));           // → country
+    fireEvent.press(getByTestId('setCountry'));
+    fireEvent.press(getByTestId('next'));           // → region
+    fireEvent.press(getByTestId('setRegion'));
+    fireEvent.press(getByTestId('next'));           // → status
+    fireEvent.press(getByTestId('setStatus'));
+    fireEvent.press(getByTestId('next'));           // → arrival
+    fireEvent.press(getByTestId('setArrivalGood'));
+    fireEvent.press(getByTestId('next'));           // → permit
+
+    expect(getByTestId('step').props.children).toBe('permit');
 
     fireEvent.press(getByTestId('setPermit'));
-    fireEvent.press(getByTestId('next'));
-    expect(getByText('language')).toBeTruthy();
-
-    fireEvent.press(getByTestId('setLanguage'));
-    fireEvent.press(getByTestId('next'));
-    expect(getByText('language')).toBeTruthy();
+    expect(getByTestId('canNext').props.children).toBe('true');
   });
 });
 

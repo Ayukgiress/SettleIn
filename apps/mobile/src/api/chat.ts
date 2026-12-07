@@ -37,9 +37,3 @@ export function getChatHistory() {
   return apiFetch<ChatHistoryResponse>('/chat/history');
 }
 
-export function sendMessage(data: ChatRequest) {
-  return apiFetch<ChatResponse>('/chat/ask', {
-    method: 'POST',
-    body: JSON.stringify(data),
-  });
-}

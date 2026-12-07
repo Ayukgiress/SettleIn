@@ -4,7 +4,7 @@ import { useOutboxStore } from '../store/outbox.store';
 import { useTimelineStore } from '../store/timeline.store';
 import { useSettingsStore } from '../store/settings.store';
 import { useChatStore } from '../store/chat.store';
-import { sendMessage } from '../api/chat';
+import { askChat } from '../api/chat';
 import { flushDocumentUploadOutbox } from './documents';
 
 export type SyncChange = {
@@ -132,7 +132,7 @@ export async function flushChatOutbox(): Promise<void> {
 
   for (const item of [...outbox]) {
     try {
-      const res = await sendMessage({ message: item.text });
+      const res = await askChat({ message: item.text });
       const assistantId = `${item.id}-a`;
       addMessage({
         id: assistantId,

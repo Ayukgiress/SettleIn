@@ -18,6 +18,7 @@ export interface NotifPrefs {
 
 interface SettingsState {
   language: 'en' | 'fr';
+  themeMode: 'system' | 'light' | 'dark';
   consentGiven: boolean;
   deviceId: string;
   lastSyncedAt: string | null;
@@ -26,6 +27,7 @@ interface SettingsState {
   pushToken: string | null;
   _hasHydrated: boolean;
   setLanguage: (language: 'en' | 'fr') => void;
+  setThemeMode: (mode: 'system' | 'light' | 'dark') => void;
   setConsent: (given: boolean) => void;
   setLastSyncedAt: (iso: string) => void;
   setNotifPref: (key: keyof NotifPrefs, value: boolean) => void;
@@ -39,6 +41,7 @@ export const useSettingsStore = create<SettingsState>()(
   persist(
     (set) => ({
       language: 'en',
+      themeMode: 'system' as const,
       consentGiven: false,
       deviceId: generateDeviceId(),
       lastSyncedAt: null,
@@ -47,6 +50,7 @@ export const useSettingsStore = create<SettingsState>()(
       pushToken: null,
       _hasHydrated: false,
       setLanguage: (language) => set({ language }),
+      setThemeMode: (themeMode) => set({ themeMode }),
       setConsent: (consentGiven) => set({ consentGiven }),
       setLastSyncedAt: (iso) => set({ lastSyncedAt: iso }),
       setNotifPref: (key, value) =>

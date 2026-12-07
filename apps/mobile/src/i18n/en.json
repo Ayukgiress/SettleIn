@@ -38,8 +38,14 @@
     "next": "Next",
     "stepOf": "Step {{current}} of {{total}}",
     "steps": {
+      "country": {
+        "title": "Where are you moving to?",
+        "options": {
+          "CA": "Canada"
+        }
+      },
       "region": {
-        "title": "Where will you live in BC?",
+        "title": "Which province or region?",
         "options": {
           "lower-mainland": "Vancouver & Lower Mainland",
           "vancouver-island": "Vancouver Island",
@@ -85,8 +91,6 @@
   "home": {
     "greeting": "Hi, {{name}}",
     "location": "{{city}}, {{province}}",
-    "followers": "{{count}} Followers",
-    "scanQr": "Scan QR",
     "thisWeek": "This week",
     "highPriority": "High priority",
     "mediumPriority": "Medium priority",

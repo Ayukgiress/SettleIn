@@ -10,6 +10,7 @@ interface CommunityState {
 
   setQuestions: (questions: CommunityQuestion[]) => void;
   upsertQuestion: (question: CommunityQuestion) => void;
+  applyQuestionVote: (questionId: string, upvotes: number, userVoted: boolean) => void;
   applyVote: (answerId: string, upvotes: number, downvotes: number, userVote: 1 | -1 | null) => void;
   addAnswer: (questionId: string, answer: CommunityAnswer) => void;
   setStatus: (status: CommunityState['status'], error?: string | null) => void;
@@ -34,6 +35,12 @@ export const useCommunityStore = create<CommunityState>()(
           };
         }),
 
+      applyQuestionVote: (questionId, upvotes, userVoted) =>
+        set((s) => ({
+          questions: s.questions.map((q) =>
+            q.id === questionId ? { ...q, upvotes, userVoted } : q,
+          ),
+        })),
       applyVote: (answerId, upvotes, downvotes, userVote) =>
         set((s) => ({
           questions: s.questions.map((q) => ({

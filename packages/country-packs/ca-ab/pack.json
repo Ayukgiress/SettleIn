@@ -1,0 +1,267 @@
+{
+  "country": "CA",
+  "region": "AB",
+  "version": "1.0.0",
+  "generated_on": "2026-12-02",
+  "items": [
+    {
+      "key": "health_coverage_ahcip",
+      "module": "first_90_days",
+      "title": {
+        "en": "Enrol in Alberta Health Care Insurance Plan (AHCIP)",
+        "fr": "Inscrivez-vous au Régime d'assurance-soins de santé de l'Alberta (RASSA)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 3,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit"]
+      },
+      "steps": [
+        {
+          "en": "Complete the Alberta Health Care Insurance Plan registration form (AB-00778) and submit it in person at an Alberta Registries agent office or by mail to Alberta Health.",
+          "fr": "Remplissez le formulaire d'inscription au Régime d'assurance-soins de santé de l'Alberta (AB-00778) et soumettez-le en personne dans un bureau d'agent des Registres de l'Alberta ou par la poste à Alberta Health."
+        },
+        {
+          "en": "AHCIP has a mandatory three-month waiting period. Arrange private health insurance to cover this gap — Alberta Blue Cross offers newcomer plans.",
+          "fr": "Le RASSA impose une période d'attente obligatoire de trois mois. Souscrivez une assurance maladie privée pour couvrir cette période — Alberta Blue Cross propose des forfaits pour nouveaux arrivants."
+        },
+        {
+          "en": "After the waiting period, your Alberta Health Care card will arrive by mail. Register with Alberta Health Services (AHS) to find a family doctor or walk-in clinic.",
+          "fr": "Après la période d'attente, votre carte d'assurance-soins de santé de l'Alberta vous sera envoyée par la poste. Inscrivez-vous auprès d'Alberta Health Services (AHS) pour trouver un médecin de famille ou une clinique sans rendez-vous."
+        }
+      ],
+      "documents": [
+        "passport",
+        "immigration_document_or_permit",
+        "proof_of_alberta_residency"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "office_or_mail",
+        "official_url": "https://www.alberta.ca/ahcip-register"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Alberta and would like to register for the Alberta Health Care Insurance Plan.",
+        "fr": "Je suis récemment arrivé en Alberta et je souhaite m'inscrire au Régime d'assurance-soins de santé de l'Alberta."
+      },
+      "source_url": "https://www.alberta.ca/ahcip-register",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "national_tax_id",
+      "module": "first_90_days",
+      "title": {
+        "en": "Apply for your Social Insurance Number (SIN)",
+        "fr": "Demandez votre numéro d'assurance sociale (NAS)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit_with_work_condition"]
+      },
+      "steps": [
+        {
+          "en": "Apply online at canada.ca by uploading clear digital copies of one primary identity document and one secondary identity document, or visit a Service Canada Centre in person with originals.",
+          "fr": "Faites une demande en ligne sur canada.ca en téléversant des copies numériques claires d'un document d'identité principal et d'un document secondaire, ou présentez-vous dans un Centre Service Canada avec les originaux."
+        },
+        {
+          "en": "Protect your 9-digit SIN — only share it when legally required, such as with your employer after being hired or your bank for tax reporting.",
+          "fr": "Protégez votre NAS à 9 chiffres : ne le communiquez que lorsque la loi l'exige, par exemple à votre employeur après l'embauche ou à votre banque pour les impôts."
+        }
+      ],
+      "documents": [
+        "primary_identity_document_pr_card_copr_or_permit",
+        "secondary_identity_document_valid_passport_or_canadian_gov_id"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.canada.ca/en/employment-social-development/services/sin/apply.html"
+      },
+      "what_to_say": {
+        "en": "Why do you need my Social Insurance Number, and is it legally required for this transaction?",
+        "fr": "Pourquoi avez-vous besoin de mon numéro d'assurance sociale et est-il légalement exigé pour cette démarche ?"
+      },
+      "source_url": "https://www.canada.ca/en/employment-social-development/services/sin/required-documents.html",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "bank_account",
+      "module": "first_90_days",
+      "title": {
+        "en": "Open a Canadian bank account",
+        "fr": "Ouvrez un compte bancaire canadien"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Compare account fees and newcomer banking packages using the FCAC Account Comparison Tool before choosing a bank.",
+          "fr": "Comparez les frais et les forfaits pour nouveaux arrivants à l'aide de l'Outil de comparaison de comptes de l'ACFC avant de choisir une banque."
+        },
+        {
+          "en": "Visit a branch in person with original identification: either 2 documents (1 showing name and date of birth plus 1 showing name and address) OR 1 document showing name and date of birth plus identity confirmation from a bank customer.",
+          "fr": "Rendez-vous en succursale avec des pièces d'identité originales : soit 2 documents (1 indiquant votre nom et date de naissance plus 1 indiquant votre nom et adresse), soit 1 document indiquant votre nom et date de naissance plus une confirmation d'identité par un client de la banque."
+        }
+      ],
+      "documents": [
+        "foreign_passport",
+        "proof_of_address_or_identity_confirmation"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.canada.ca/en/financial-consumer-agency/services/banking/opening-bank-account.html"
+      },
+      "what_to_say": {
+        "en": "I am a newcomer to Canada and would like to open a personal bank account using my original identification.",
+        "fr": "Je suis un nouvel arrivant au Canada et je souhaite ouvrir un compte bancaire personnel avec mes pièces d'identité originales."
+      },
+      "source_url": "https://www.canada.ca/en/financial-consumer-agency/services/banking/opening-bank-account.html",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "local_id_alberta_id_card",
+      "module": "first_90_days",
+      "title": {
+        "en": "Get your Alberta Identification Card or driver's licence",
+        "fr": "Obtenez votre carte d'identité de l'Alberta ou votre permis de conduire"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit"]
+      },
+      "steps": [
+        {
+          "en": "Visit a registry agent office (not a government office — Alberta uses private registry agents) with your immigration document and proof of Alberta residency.",
+          "fr": "Rendez-vous dans un bureau d'agent de registre (pas un bureau gouvernemental — l'Alberta utilise des agents de registre privés) avec votre document d'immigration et une preuve de résidence en Alberta."
+        },
+        {
+          "en": "If you do not drive, apply for an Alberta Identification Card (a government-issued photo ID). If you drive, apply to convert your foreign licence — drivers from reciprocal jurisdictions (e.g. USA, UK, Germany, Australia) may exchange directly.",
+          "fr": "Si vous ne conduisez pas, demandez une carte d'identité de l'Alberta (une pièce d'identité avec photo délivrée par le gouvernement). Si vous conduisez, demandez la conversion de votre permis étranger — les conducteurs de juridictions ayant des accords de réciprocité (p. ex. États-Unis, Royaume-Uni, Allemagne, Australie) peuvent l'échanger directement."
+        }
+      ],
+      "documents": [
+        "immigration_document_or_permit",
+        "proof_of_alberta_residency"
+      ],
+      "cost": {
+        "amount": 20,
+        "currency": "CAD",
+        "note": "Alberta ID card fee is approximately $20 CAD; driver's licence fees vary."
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.alberta.ca/get-id-card"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Alberta and would like to apply for an Alberta Identification Card (or convert my foreign driver's licence).",
+        "fr": "Je suis récemment arrivé en Alberta et je souhaite demander une carte d'identité de l'Alberta (ou convertir mon permis de conduire étranger)."
+      },
+      "source_url": "https://www.alberta.ca/get-id-card",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "phone_sim_setup",
+      "module": "first_90_days",
+      "title": {
+        "en": "Set up a Canadian phone number and SIM",
+        "fr": "Obtenez un numéro de téléphone et une carte SIM canadiens"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Choose a prepaid plan if you do not yet have a Canadian credit history — prepaid plans require no contract or credit check, only money and ID such as your passport.",
+          "fr": "Choisissez un forfait prépayé si vous n'avez pas encore d'historique de crédit au Canada — ces forfaits n'exigent ni contrat ni vérification de crédit, seulement un paiement et une pièce d'identité comme votre passeport."
+        },
+        {
+          "en": "Major carriers in Alberta include Rogers, Bell, Telus, and their flanker brands (Fido, Virgin, Koodo). Compare plans at the CRTC's comparator tool.",
+          "fr": "Les principaux opérateurs en Alberta sont Rogers, Bell, Telus et leurs marques secondaires (Fido, Virgin, Koodo). Comparez les forfaits avec l'outil de comparaison du CRTC."
+        }
+      ],
+      "documents": ["passport"],
+      "cost": {
+        "amount": 10,
+        "currency": "CAD",
+        "note": "Most SIM cards cost $10 CAD or less; plan rates vary by provider."
+      },
+      "where": {
+        "type": "retail_or_online",
+        "official_url": "https://crtc.gc.ca/eng/phone/mobile/"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Alberta and want a prepaid SIM plan with no contract or credit check.",
+        "fr": "Je suis récemment arrivé en Alberta et je souhaite un forfait SIM prépayé sans contrat ni vérification de crédit."
+      },
+      "source_url": "https://crtc.gc.ca/eng/phone/mobile/",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "newcomer_settlement_services_ab",
+      "module": "first_90_days",
+      "title": {
+        "en": "Connect with free newcomer settlement services in Alberta",
+        "fr": "Communiquez avec les services gratuits d'établissement pour nouveaux arrivants en Alberta"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Find a local settlement agency through IRCC's settlement services finder or the Alberta government's newcomer services directory for free employment, language, and orientation support.",
+          "fr": "Trouvez un organisme d'établissement local via le répertoire des services d'établissement d'IRCC ou le répertoire des services aux nouveaux arrivants du gouvernement de l'Alberta pour obtenir un soutien gratuit en matière d'emploi, de langue et d'orientation."
+        },
+        {
+          "en": "211 Alberta (call or text 211) connects you to local social services, housing support, and newcomer programs in your area.",
+          "fr": "211 Alberta (appelez ou envoyez un texto au 211) vous met en contact avec les services sociaux locaux, le soutien au logement et les programmes pour nouveaux arrivants dans votre région."
+        }
+      ],
+      "documents": ["immigration_document_or_permit"],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.alberta.ca/newcomers"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Alberta and would like to register for free newcomer settlement support.",
+        "fr": "Je suis récemment arrivé en Alberta et j'aimerais m'inscrire aux services gratuits d'aide à l'établissement."
+      },
+      "source_url": "https://www.alberta.ca/newcomers",
+      "verified_on": "2026-12-02"
+    }
+  ]
+}

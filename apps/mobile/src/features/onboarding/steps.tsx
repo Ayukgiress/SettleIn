@@ -1,4 +1,6 @@
-import { View, Text, StyleSheet, TouchableOpacity, TextInput, ScrollView } from 'react-native';
+import { useState } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, Platform, ScrollView } from 'react-native';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { t } from '@/i18n';
 import type { ArrivalStatus, PermitType } from '@/store/profile.store';
 
@@ -61,6 +63,10 @@ const REGION_OPTIONS: Option[] = [
   { id: 'northern',        key: 'onboarding.steps.region.options.northern' },
 ];
 
+const COUNTRY_OPTIONS: { id: string; label: string; flag: string }[] = [
+  { id: 'CA', label: 'Canada', flag: '🇨🇦' },
+];
+
 const STATUS_OPTIONS: Option[] = [
   { id: 'abroad',       key: 'onboarding.steps.status.options.abroad' },
   { id: 'just_arrived', key: 'onboarding.steps.status.options.just_arrived' },
@@ -76,12 +82,67 @@ const PERMIT_OPTIONS: Option[] = [
   { id: 'other',            key: 'onboarding.steps.permit.options.other' },
 ];
 
-export function RegionStep({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
+export function CountryStep({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
   return (
     <ScrollView contentContainerStyle={ss.list} showsVerticalScrollIndicator={false}>
-      {REGION_OPTIONS.map((o) => (
-        <OptionCard key={o.id} option={o} selected={selected === o.id} onPress={() => onSelect(o.id)} />
+      {COUNTRY_OPTIONS.map((o) => (
+        <TouchableOpacity
+          key={o.id}
+          style={[cs.card, selected === o.id && cs.cardSelected]}
+          onPress={() => onSelect(o.id)}
+          activeOpacity={0.7}
+          accessibilityRole="radio"
+          accessibilityState={{ checked: selected === o.id }}
+          accessibilityLabel={o.label}
+        >
+          <View style={cs.cardInner}>
+            <View style={[cs.radio, selected === o.id && cs.radioSelected]}>
+              {selected === o.id && <View style={cs.radioDot} />}
+            </View>
+            <Text style={ss.countryFlag}>{o.flag}</Text>
+            <Text style={[cs.label, selected === o.id && cs.labelSelected]}>{o.label}</Text>
+          </View>
+        </TouchableOpacity>
       ))}
+    </ScrollView>
+  );
+}
+
+export function RegionStep({
+  selected, onSelect, options,
+}: {
+  selected: string;
+  onSelect: (id: string) => void;
+  options?: { id: string; label: string }[];
+}) {
+  const items: Option[] = options
+    ? options.map((o) => ({ id: o.id, key: `onboarding.steps.region.options.${o.id}` }))
+    : REGION_OPTIONS;
+  return (
+    <ScrollView contentContainerStyle={ss.list} showsVerticalScrollIndicator={false}>
+      {items.map((o) => {
+        const label = options
+          ? (options.find((opt) => opt.id === o.id)?.label ?? o.id)
+          : t(o.key);
+        return (
+          <TouchableOpacity
+            key={o.id}
+            style={[cs.card, selected === o.id && cs.cardSelected]}
+            onPress={() => onSelect(o.id)}
+            activeOpacity={0.7}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: selected === o.id }}
+            accessibilityLabel={label}
+          >
+            <View style={cs.cardInner}>
+              <View style={[cs.radio, selected === o.id && cs.radioSelected]}>
+                {selected === o.id && <View style={cs.radioDot} />}
+              </View>
+              <Text style={[cs.label, selected === o.id && cs.labelSelected]}>{label}</Text>
+            </View>
+          </TouchableOpacity>
+        );
+      })}
     </ScrollView>
   );
 }
@@ -99,17 +160,35 @@ export function StatusStep({ selected, onSelect }: { selected: ArrivalStatus; on
 export function ArrivalStep({ value, onValue, label, helper }: {
   value: string; onValue: (v: string) => void; label: string; helper: string;
 }) {
+  const [showPicker, setShowPicker] = useState(false);
+  const date = value && !isNaN(new Date(value).getTime()) ? new Date(value) : new Date();
+
+  const handleChange = (_: unknown, selected?: Date) => {
+    if (Platform.OS === 'android') setShowPicker(false);
+    if (selected) {
+      const iso = selected.toISOString().slice(0, 10);
+      onValue(iso);
+    }
+  };
+
   return (
     <ScrollView contentContainerStyle={ss.list} showsVerticalScrollIndicator={false}>
       <Text style={ss.fieldLabel}>{label}</Text>
-      <TextInput
-        style={ss.input}
-        placeholder="YYYY-MM-DD"
-        placeholderTextColor="#94A3B8"
-        value={value}
-        onChangeText={onValue}
-        keyboardType="numbers-and-punctuation"
-      />
+      <TouchableOpacity style={ss.dateBtn} onPress={() => setShowPicker(true)} activeOpacity={0.75}>
+        <Text style={[ss.dateBtnText, !value && ss.dateBtnPlaceholder]}>
+          {value || 'Select date'}
+        </Text>
+        <Text style={ss.dateIcon}>📅</Text>
+      </TouchableOpacity>
+      {(showPicker || Platform.OS === 'ios') && (
+        <DateTimePicker
+          value={date}
+          mode="date"
+          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+          onChange={handleChange}
+          maximumDate={new Date(Date.now() + 365 * 86400000)}
+        />
+      )}
       <Text style={ss.helper}>{helper}</Text>
     </ScrollView>
   );
@@ -126,18 +205,25 @@ export function PermitStep({ selected, onSelect }: { selected: PermitType; onSel
 }
 
 const ss = StyleSheet.create({
-  list:       { padding: 16, paddingTop: 12 },
+  list:        { padding: 16, paddingTop: 12 },
+  countryFlag: { fontSize: 22, marginRight: 4 },
   fieldLabel: { fontSize: 13, fontWeight: '600', color: '#475569', marginBottom: 8, marginTop: 4, textTransform: 'uppercase', letterSpacing: 0.6 },
-  input: {
+  helper: { fontSize: 13, color: '#64748B', marginTop: 8, lineHeight: 19 },
+
+  // Date picker button
+  dateBtn: {
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
     borderWidth: 1.5,
     borderColor: '#E2E8F0',
-    padding: 16,
-    fontSize: 16,
-    color: '#0F172A',
+    paddingHorizontal: 16,
+    paddingVertical: 16,
     minHeight: 56,
-    fontWeight: '500',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
-  helper: { fontSize: 13, color: '#64748B', marginTop: 8, lineHeight: 19 },
+  dateBtnText:        { fontSize: 16, color: '#0F172A', fontWeight: '500' },
+  dateBtnPlaceholder: { color: '#94A3B8' },
+  dateIcon:           { fontSize: 18 },
 });
