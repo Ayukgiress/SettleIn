@@ -1,15 +1,15 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-export type ArrivalStatus = 'abroad' | 'just_arrived' | 'settled';
+export type ArrivalStatus = "abroad" | "just_arrived" | "settled";
 export type PermitType =
-  | 'work_permit'
-  | 'study_permit'
-  | 'open_work_permit'
-  | 'pr'
-  | 'visitor'
-  | 'other';
+  | "work_permit"
+  | "study_permit"
+  | "open_work_permit"
+  | "pr"
+  | "visitor"
+  | "other";
 
 export interface UserProfile {
   id: string;
@@ -20,7 +20,10 @@ export interface UserProfile {
   arrivalDate: string | null;
   status: ArrivalStatus;
   permitType: PermitType;
-  language: 'en' | 'fr';
+  language: "en" | "fr";
+  jobStartDate?: string;
+  originCountry?: string;
+  educationLevel?: string;
 }
 
 interface ProfileState {
@@ -40,7 +43,7 @@ export const useProfileStore = create<ProfileState>()(
         ),
     }),
     {
-      name: 'profile-storage',
+      name: "profile-storage",
       storage: createJSONStorage(() => AsyncStorage),
     },
   ),

@@ -1,14 +1,18 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-export type MessageStatus = 'sent' | 'pending' | 'error';
+export type MessageStatus = "sent" | "pending" | "error";
+export type ChatAnswerKind = "verified" | "suggestion" | "unknown";
 
 export interface ChatMessage {
   id: string;
-  role: 'user' | 'assistant';
+  role: "user" | "assistant";
   text: string;
   sources?: string[];
+  sourceUrls?: string[];
+  answerKind?: ChatAnswerKind;
+  packVerifiedOn?: string;
   status: MessageStatus;
   createdAt: string;
 }
@@ -41,20 +45,20 @@ export const useChatStore = create<ChatState>()(
       outbox: [],
       historyLoaded: false,
 
-      addMessage: (msg) =>
-        set((s) => ({ messages: [...s.messages, msg] })),
+      addMessage: (msg) => set((s) => ({ messages: [...s.messages, msg] })),
 
       updateMessage: (id, patch) =>
         set((s) => ({
-          messages: s.messages.map((m) => (m.id === id ? { ...m, ...patch } : m)),
+          messages: s.messages.map((m) =>
+            m.id === id ? { ...m, ...patch } : m,
+          ),
         })),
 
       setMessages: (msgs) => set({ messages: msgs }),
 
       setHistoryLoaded: (loaded) => set({ historyLoaded: loaded }),
 
-      enqueue: (item) =>
-        set((s) => ({ outbox: [...s.outbox, item] })),
+      enqueue: (item) => set((s) => ({ outbox: [...s.outbox, item] })),
 
       dequeue: (id) =>
         set((s) => ({ outbox: s.outbox.filter((i) => i.id !== id) })),
@@ -62,7 +66,7 @@ export const useChatStore = create<ChatState>()(
       clearOutbox: () => set({ outbox: [] }),
     }),
     {
-      name: 'chat-storage',
+      name: "chat-storage",
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (s) => ({
         messages: s.messages,
