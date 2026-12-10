@@ -1,0 +1,253 @@
+{
+  "country": "AU",
+  "region": "AU",
+  "version": "1.0.0",
+  "generated_on": "2026-12-02",
+  "items": [
+    {
+      "key": "health_coverage_medicare",
+      "module": "first_90_days",
+      "title": {
+        "en": "Enrol in Medicare"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit"]
+      },
+      "steps": [
+        {
+          "en": "Enrol online via myGov (my.gov.au) or visit a Services Australia service centre in person. You are eligible if you are an Australian or New Zealand citizen, a permanent resident, or hold a visa with Medicare eligibility (check the Services Australia website for your visa subclass)."
+        },
+        {
+          "en": "Bring your passport, visa grant letter or ImmiCard, and proof of Australian address. Your Medicare card will arrive by mail within 2–4 weeks; you can use a temporary Medicare number immediately after enrolment."
+        },
+        {
+          "en": "Register with a GP (general practitioner) as soon as possible. Use the healthdirect.gov.au GP finder to locate a bulk-billing practice near you — bulk-billing means the GP bills Medicare directly and you pay nothing."
+        }
+      ],
+      "documents": [
+        "passport",
+        "visa_grant_letter_or_immicard",
+        "proof_of_australian_address"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "AUD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.servicesaustralia.gov.au/how-to-enrol-in-medicare"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Australia and would like to enrol in Medicare. I have my passport and visa grant letter."
+      },
+      "source_url": "https://www.servicesaustralia.gov.au/how-to-enrol-in-medicare",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "tax_file_number",
+      "module": "first_90_days",
+      "title": {
+        "en": "Apply for your Tax File Number (TFN)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit"]
+      },
+      "steps": [
+        {
+          "en": "Apply online at ato.gov.au using your myID (formerly myGovID) digital identity. You will need your passport and visa details. Your TFN will be sent to your Australian address within 28 days."
+        },
+        {
+          "en": "Provide your TFN to your employer before your first pay day — without it, your employer must withhold tax at the highest marginal rate (47%). Also provide it to your bank to avoid withholding tax on interest."
+        },
+        {
+          "en": "Keep your TFN private — only share it with your employer, bank, super fund, and the ATO. Never share it by email or over the phone unless you initiated the contact."
+        }
+      ],
+      "documents": [
+        "passport",
+        "visa_grant_letter_or_immicard"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "AUD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn"
+      },
+      "what_to_say": {
+        "en": "Why do you need my Tax File Number, and is it legally required for this transaction?"
+      },
+      "source_url": "https://www.ato.gov.au/individuals-and-families/tax-file-number/apply-for-a-tfn",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "mygov_account",
+      "module": "first_90_days",
+      "title": {
+        "en": "Create your myGov account and link services"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Create a myGov account at my.gov.au using your email address. Set up two-factor authentication for security."
+        },
+        {
+          "en": "Link Medicare, the ATO, and Centrelink to your myGov account. You will need your Medicare card number (or enrolment reference), TFN, and Centrelink Customer Reference Number (CRN) if applicable."
+        },
+        {
+          "en": "Use myGov to manage your Medicare claims, lodge tax returns, and access Centrelink payments — all in one place."
+        }
+      ],
+      "documents": [
+        "medicare_card_or_enrolment_reference",
+        "tax_file_number"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "AUD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://my.gov.au"
+      },
+      "what_to_say": {
+        "en": "I would like to create a myGov account and link my Medicare and ATO records."
+      },
+      "source_url": "https://my.gov.au",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "bank_account_au",
+      "module": "first_90_days",
+      "title": {
+        "en": "Open an Australian bank account"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "You can open most Australian bank accounts online before you arrive in Australia — the major banks (Commonwealth, ANZ, NAB, Westpac) all offer pre-arrival account opening for newcomers."
+        },
+        {
+          "en": "If opening in person, bring your passport and visa grant letter. You have 6 weeks from first opening the account to provide 100 points of ID; after that, the account may be restricted."
+        },
+        {
+          "en": "Provide your TFN to your bank as soon as you receive it to avoid withholding tax on interest earned."
+        }
+      ],
+      "documents": [
+        "passport",
+        "visa_grant_letter_or_immicard"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "AUD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://moneysmart.gov.au/banking/bank-accounts"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Australia and would like to open a bank account. I have my passport and visa grant letter."
+      },
+      "source_url": "https://moneysmart.gov.au/banking/bank-accounts",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "phone_sim_setup_au",
+      "module": "first_90_days",
+      "title": {
+        "en": "Set up an Australian phone number and SIM"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Buy a prepaid SIM from a supermarket (Woolworths, Coles), convenience store, or carrier shop. Major carriers include Telstra, Optus, and Vodafone; budget options include Aldi Mobile, Boost, and Amaysim."
+        },
+        {
+          "en": "You must register your SIM with a valid ID (passport or driver's licence) — Australian law requires all prepaid SIMs to be registered. This can be done online or in-store."
+        }
+      ],
+      "documents": ["passport"],
+      "cost": {
+        "amount": 10,
+        "currency": "AUD",
+        "note": "Prepaid SIMs typically cost $10–$30 AUD including initial credit."
+      },
+      "where": {
+        "type": "retail_or_online",
+        "official_url": "https://www.acma.gov.au/prepaid-mobile-services"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Australia and would like to register a prepaid SIM. Here is my passport for ID verification."
+      },
+      "source_url": "https://www.acma.gov.au/prepaid-mobile-services",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "newcomer_settlement_services_au",
+      "module": "first_90_days",
+      "title": {
+        "en": "Connect with free newcomer settlement services in Australia"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Contact the Settlement Council of Australia (settlingaustralia.com.au) or use the IMMI services finder to locate a free settlement service provider near you."
+        },
+        {
+          "en": "The Adult Migrant English Program (AMEP) provides free English language tuition for eligible migrants and humanitarian entrants — register through your settlement service provider or at amep.com.au."
+        },
+        {
+          "en": "The Settlement Engagement and Transition Support (SETS) program offers free employment and community participation support for eligible migrants and humanitarian entrants."
+        }
+      ],
+      "documents": ["passport", "visa_grant_letter_or_immicard"],
+      "cost": {
+        "amount": 0,
+        "currency": "AUD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.homeaffairs.gov.au/about-us/our-portfolios/settlement-services"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Australia and would like to access free settlement and English language support."
+      },
+      "source_url": "https://www.homeaffairs.gov.au/about-us/our-portfolios/settlement-services",
+      "verified_on": "2026-12-02"
+    }
+  ]
+}

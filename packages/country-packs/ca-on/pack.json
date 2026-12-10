@@ -1,0 +1,272 @@
+{
+  "country": "CA",
+  "region": "ON",
+  "version": "1.0.0",
+  "generated_on": "2026-12-02",
+  "items": [
+    {
+      "key": "health_coverage_ohip",
+      "module": "first_90_days",
+      "title": {
+        "en": "Enrol in Ontario Health Insurance Plan (OHIP)",
+        "fr": "Inscrivez-vous au Régime d'assurance-santé de l'Ontario (RASO)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 3,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit"]
+      },
+      "steps": [
+        {
+          "en": "Visit a ServiceOntario location in person — OHIP applications cannot be submitted online. Bring your immigration document, proof of Ontario residency (e.g. a signed lease or utility bill), and a second piece of identity.",
+          "fr": "Rendez-vous en personne dans un bureau ServiceOntario — les demandes RASO ne peuvent pas être soumises en ligne. Apportez votre document d'immigration, une preuve de résidence en Ontario (p. ex. un bail signé ou une facture de services publics) et une deuxième pièce d'identité."
+        },
+        {
+          "en": "OHIP has a mandatory three-month waiting period starting from the date you establish Ontario residency. Arrange private health insurance to cover this gap.",
+          "fr": "Le RASO impose une période d'attente obligatoire de trois mois à compter de la date à laquelle vous établissez votre résidence en Ontario. Souscrivez une assurance maladie privée pour couvrir cette période."
+        },
+        {
+          "en": "After the waiting period, your green OHIP card will arrive by mail. Keep it safe — you will need it for every medical appointment.",
+          "fr": "Après la période d'attente, votre carte RASO verte vous sera envoyée par la poste. Conservez-la précieusement — vous en aurez besoin à chaque rendez-vous médical."
+        }
+      ],
+      "documents": [
+        "passport",
+        "immigration_document_or_permit",
+        "proof_of_ontario_residency"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.ontario.ca/page/apply-ohip-and-get-health-card"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Ontario and would like to apply for OHIP. I have my immigration documents and proof of Ontario residency.",
+        "fr": "Je suis récemment arrivé en Ontario et je souhaite faire une demande de RASO. J'ai mes documents d'immigration et une preuve de résidence en Ontario."
+      },
+      "source_url": "https://www.ontario.ca/page/apply-ohip-and-get-health-card",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "national_tax_id",
+      "module": "first_90_days",
+      "title": {
+        "en": "Apply for your Social Insurance Number (SIN)",
+        "fr": "Demandez votre numéro d'assurance sociale (NAS)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit_with_work_condition"]
+      },
+      "steps": [
+        {
+          "en": "Apply online at canada.ca by uploading clear digital copies of one primary identity document and one secondary identity document, or visit a Service Canada Centre in person with originals.",
+          "fr": "Faites une demande en ligne sur canada.ca en téléversant des copies numériques claires d'un document d'identité principal et d'un document secondaire, ou présentez-vous dans un Centre Service Canada avec les originaux."
+        },
+        {
+          "en": "Protect your 9-digit SIN — only share it when legally required, such as with your employer after being hired or your bank for tax reporting.",
+          "fr": "Protégez votre NAS à 9 chiffres : ne le communiquez que lorsque la loi l'exige, par exemple à votre employeur après l'embauche ou à votre banque pour les impôts."
+        }
+      ],
+      "documents": [
+        "primary_identity_document_pr_card_copr_or_permit",
+        "secondary_identity_document_valid_passport_or_canadian_gov_id"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.canada.ca/en/employment-social-development/services/sin/apply.html"
+      },
+      "what_to_say": {
+        "en": "Why do you need my Social Insurance Number, and is it legally required for this transaction?",
+        "fr": "Pourquoi avez-vous besoin de mon numéro d'assurance sociale et est-il légalement exigé pour cette démarche ?"
+      },
+      "source_url": "https://www.canada.ca/en/employment-social-development/services/sin/required-documents.html",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "bank_account",
+      "module": "first_90_days",
+      "title": {
+        "en": "Open a Canadian bank account",
+        "fr": "Ouvrez un compte bancaire canadien"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "priority": "high",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Compare account fees and newcomer banking packages using the FCAC Account Comparison Tool before choosing a bank.",
+          "fr": "Comparez les frais et les forfaits pour nouveaux arrivants à l'aide de l'Outil de comparaison de comptes de l'ACFC avant de choisir une banque."
+        },
+        {
+          "en": "Visit a branch in person with original identification: either 2 documents (1 showing name and date of birth plus 1 showing name and address) OR 1 document showing name and date of birth plus identity confirmation from a bank customer.",
+          "fr": "Rendez-vous en succursale avec des pièces d'identité originales : soit 2 documents (1 indiquant votre nom et date de naissance plus 1 indiquant votre nom et adresse), soit 1 document indiquant votre nom et date de naissance plus une confirmation d'identité par un client de la banque."
+        }
+      ],
+      "documents": [
+        "foreign_passport",
+        "proof_of_address_or_identity_confirmation"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.canada.ca/en/financial-consumer-agency/services/banking/opening-bank-account.html"
+      },
+      "what_to_say": {
+        "en": "I am a newcomer to Canada and would like to open a personal bank account using my original identification.",
+        "fr": "Je suis un nouvel arrivant au Canada et je souhaite ouvrir un compte bancaire personnel avec mes pièces d'identité originales."
+      },
+      "source_url": "https://www.canada.ca/en/financial-consumer-agency/services/banking/opening-bank-account.html",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "local_id_ontario_photo_card",
+      "module": "first_90_days",
+      "title": {
+        "en": "Get your Ontario Photo Card or driver's licence",
+        "fr": "Obtenez votre carte-photo de l'Ontario ou votre permis de conduire"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["permanent_resident", "work_permit", "study_permit"]
+      },
+      "steps": [
+        {
+          "en": "Visit a ServiceOntario location with your immigration document, proof of Ontario residency, and your current foreign driver's licence if you plan to convert it.",
+          "fr": "Rendez-vous dans un bureau ServiceOntario avec votre document d'immigration, une preuve de résidence en Ontario et votre permis de conduire étranger actuel si vous souhaitez le convertir."
+        },
+        {
+          "en": "If you do not drive, apply for an Ontario Photo Card (a free government-issued photo ID) instead of a driver's licence.",
+          "fr": "Si vous ne conduisez pas, demandez une carte-photo de l'Ontario (une pièce d'identité avec photo délivrée gratuitement par le gouvernement) plutôt qu'un permis de conduire."
+        },
+        {
+          "en": "Drivers from most countries must pass a knowledge test and road test; drivers from certain reciprocal countries (e.g. USA, UK, Germany) may exchange their licence directly.",
+          "fr": "Les conducteurs de la plupart des pays doivent réussir un examen théorique et un examen de conduite ; les conducteurs de certains pays ayant des accords de réciprocité (p. ex. États-Unis, Royaume-Uni, Allemagne) peuvent échanger leur permis directement."
+        }
+      ],
+      "documents": [
+        "immigration_document_or_permit",
+        "proof_of_ontario_residency",
+        "foreign_drivers_licence_if_applicable"
+      ],
+      "cost": {
+        "amount": 35,
+        "currency": "CAD",
+        "note": "Ontario Photo Card is free; driver's licence fees vary by class and tests required."
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.ontario.ca/page/ontario-photo-card"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Ontario and would like to apply for an Ontario Photo Card (or convert my foreign driver's licence).",
+        "fr": "Je suis récemment arrivé en Ontario et je souhaite demander une carte-photo de l'Ontario (ou convertir mon permis de conduire étranger)."
+      },
+      "source_url": "https://www.ontario.ca/page/ontario-photo-card",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "phone_sim_setup",
+      "module": "first_90_days",
+      "title": {
+        "en": "Set up a Canadian phone number and SIM",
+        "fr": "Obtenez un numéro de téléphone et une carte SIM canadiens"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Choose a prepaid plan if you do not yet have a Canadian credit history — prepaid plans require no contract or credit check, only money and ID such as your passport.",
+          "fr": "Choisissez un forfait prépayé si vous n'avez pas encore d'historique de crédit au Canada — ces forfaits n'exigent ni contrat ni vérification de crédit, seulement un paiement et une pièce d'identité comme votre passeport."
+        },
+        {
+          "en": "Major carriers in Ontario include Rogers, Bell, Telus, and their flanker brands (Fido, Virgin, Koodo). Compare plans at the CRTC's comparator tool.",
+          "fr": "Les principaux opérateurs en Ontario sont Rogers, Bell, Telus et leurs marques secondaires (Fido, Virgin, Koodo). Comparez les forfaits avec l'outil de comparaison du CRTC."
+        }
+      ],
+      "documents": ["passport"],
+      "cost": {
+        "amount": 10,
+        "currency": "CAD",
+        "note": "Most SIM cards cost $10 CAD or less; plan rates vary by provider."
+      },
+      "where": {
+        "type": "retail_or_online",
+        "official_url": "https://www.canada.ca/en/radio-television-telecommunications/news/2023/09/wireless-plan-comparison.html"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Ontario and want a prepaid SIM plan with no contract or credit check.",
+        "fr": "Je suis récemment arrivé en Ontario et je souhaite un forfait SIM prépayé sans contrat ni vérification de crédit."
+      },
+      "source_url": "https://crtc.gc.ca/eng/phone/mobile/",
+      "verified_on": "2026-12-02"
+    },
+    {
+      "key": "newcomer_settlement_services_on",
+      "module": "first_90_days",
+      "title": {
+        "en": "Connect with free newcomer settlement services in Ontario",
+        "fr": "Communiquez avec les services gratuits d'établissement pour nouveaux arrivants en Ontario"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "priority": "medium",
+      "eligibility": {
+        "statuses": ["just_arrived", "settled"],
+        "permit_types": ["*"]
+      },
+      "steps": [
+        {
+          "en": "Find a local settlement agency through IRCC's settlement services finder for free help with employment, language classes, and community orientation.",
+          "fr": "Trouvez un organisme d'établissement local via le répertoire des services d'établissement d'IRCC pour obtenir une aide gratuite pour l'emploi, les cours de langue et l'orientation communautaire."
+        },
+        {
+          "en": "211 Ontario (call or text 211) connects you to local social services, housing support, and newcomer programs in your area.",
+          "fr": "211 Ontario (appelez ou envoyez un texto au 211) vous met en contact avec les services sociaux locaux, le soutien au logement et les programmes pour nouveaux arrivants dans votre région."
+        }
+      ],
+      "documents": ["immigration_document_or_permit"],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/new-life-canada/settlement-services.html"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in Ontario and would like to register for free newcomer settlement support.",
+        "fr": "Je suis récemment arrivé en Ontario et j'aimerais m'inscrire aux services gratuits d'aide à l'établissement."
+      },
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/new-life-canada/settlement-services.html",
+      "verified_on": "2026-12-02"
+    }
+  ]
+}

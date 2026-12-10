@@ -1,0 +1,2188 @@
+{
+  "country": "CA",
+  "region": "BC",
+  "version": "2.0.0",
+  "generated_on": "2025-01-15",
+  "items": [
+    {
+      "key": "private_health_insurance",
+      "module": "before_msp",
+      "title": {
+        "en": "Get private health insurance for the MSP wait period",
+        "fr": "Souscrivez une assurance maladie privée pour la période d'attente du MSP"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 1,
+      "deadline_type": "hard",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "study_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Purchase a private health insurance plan before or on your first day in BC. The mandatory MSP wait is the rest of your arrival month plus two full calendar months — you will have no provincial coverage during this time.",
+          "fr": "Souscrivez une assurance maladie privée avant ou dès votre premier jour en C.-B. La période d'attente obligatoire du MSP correspond au reste du mois d'arrivée plus deux mois civils complets."
+        },
+        {
+          "en": "Look for plans that cover emergency hospitalization, physician visits, and prescription drugs. Newcomer-focused plans from providers such as Manulife CoverMe, Sun Life, or Guard.me (for students) are widely used.",
+          "fr": "Recherchez des régimes couvrant l'hospitalisation d'urgence, les visites chez le médecin et les médicaments sur ordonnance."
+        },
+        {
+          "en": "Keep your insurance certificate with you at all times during the wait period and carry it to any medical appointment.",
+          "fr": "Gardez votre certificat d'assurance sur vous en tout temps pendant la période d'attente."
+        }
+      ],
+      "documents": [
+        "passport",
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 100,
+        "currency": "CAD",
+        "note": "Typical monthly cost $80–$200 CAD depending on age and coverage level."
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/eligibility-and-enrolment/how-to-enrol"
+      },
+      "what_to_say": {
+        "en": "I just arrived in BC and need temporary health coverage while I wait for my MSP to activate.",
+        "fr": "Je viens d'arriver en C.-B. et j'ai besoin d'une couverture santé temporaire en attendant l'activation de mon MSP."
+      },
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/eligibility-and-enrolment/how-to-enrol",
+      "verified_on": "2025-01-15",
+      "prerequisites": [],
+      "why_relevant": {
+        "en": "MSP has a mandatory 3-month wait. Without private insurance you pay 100% of any medical bill during that period.",
+        "fr": "Le MSP a une période d'attente obligatoire de 3 mois. Sans assurance privée, vous payez 100 % de toute facture médicale."
+      }
+    },
+    {
+      "key": "health_coverage_msp",
+      "module": "first_30_days",
+      "title": {
+        "en": "Enrol in BC Medical Services Plan (MSP)",
+        "fr": "Inscrivez-vous au régime d'assurance-maladie de la C.-B. (MSP)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 3,
+      "deadline_type": "recommended",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "study_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Apply online at the Health Insurance BC (HIBC) website, or in person at a Service BC office, or by mail. Apply as soon as you arrive — the wait period starts from your application date.",
+          "fr": "Faites votre demande en ligne sur le site de l'Assurance-maladie de la C.-B. (HIBC), en personne dans un bureau Service BC, ou par la poste. Faites-le dès votre arrivée."
+        },
+        {
+          "en": "Complete the identity verification step (Step 2) at an ICBC driver licensing office with two pieces of accepted ID — at least one must be a primary ID such as your PR card, work permit, or study permit.",
+          "fr": "Effectuez la vérification d'identité (étape 2) dans un bureau de permis de conduire de l'ICBC avec deux pièces d'identité acceptées."
+        },
+        {
+          "en": "Your MSP coverage begins on the first day of the third calendar month after you establish BC residency. Keep your private insurance active until then.",
+          "fr": "Votre couverture MSP commence le premier jour du troisième mois civil suivant votre établissement en C.-B."
+        }
+      ],
+      "documents": [
+        "passport",
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_and_office",
+        "official_url": "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/eligibility-and-enrolment/how-to-enrol"
+      },
+      "what_to_say": {
+        "en": "I just moved to British Columbia and am here to complete my MSP identity verification (Step 2).",
+        "fr": "Je viens d'emménager en Colombie-Britannique et je viens effectuer la vérification d'identité MSP (étape 2)."
+      },
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/msp/bc-residents/eligibility-and-enrolment/how-to-enrol",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "private_health_insurance"
+      ],
+      "why_relevant": {
+        "en": "MSP is BC's provincial health plan. Enrolling early starts your wait period clock so coverage activates as soon as possible.",
+        "fr": "Le MSP est le régime de santé provincial de la C.-B. S'inscrire tôt démarre le compteur de la période d'attente."
+      }
+    },
+    {
+      "key": "phone_sim_setup",
+      "module": "first_30_days",
+      "title": {
+        "en": "Get a Canadian phone number and SIM card",
+        "fr": "Obtenez un numéro de téléphone et une carte SIM canadiens"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 3,
+      "deadline_type": "whenever",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "*"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Buy a prepaid SIM at any carrier store (Telus, Rogers, Bell, Fido, Koodo, Freedom) or a convenience store. Prepaid requires no credit check — bring your passport and cash or a card.",
+          "fr": "Achetez une carte SIM prépayée dans n'importe quelle boutique d'opérateur ou dépanneur. Le prépayé ne nécessite pas de vérification de crédit."
+        },
+        {
+          "en": "A Canadian phone number is needed for two-factor authentication on government portals (CRA My Account, IRCC), your bank, and most job applications.",
+          "fr": "Un numéro canadien est nécessaire pour l'authentification à deux facteurs sur les portails gouvernementaux, votre banque et la plupart des demandes d'emploi."
+        }
+      ],
+      "documents": [
+        "passport"
+      ],
+      "cost": {
+        "amount": 15,
+        "currency": "CAD",
+        "note": "Prepaid SIM $10–$15; monthly plans from ~$35 CAD."
+      },
+      "where": {
+        "type": "retail",
+        "official_url": "https://www.welcomebc.ca/start-your-life-in-b-c/after-arriving-in-bc"
+      },
+      "what_to_say": {
+        "en": "I just arrived in Canada and need a prepaid SIM with no credit check.",
+        "fr": "Je viens d'arriver au Canada et j'ai besoin d'une carte SIM prépayée sans vérification de crédit."
+      },
+      "source_url": "https://www.welcomebc.ca/start-your-life-in-b-c/after-arriving-in-bc",
+      "verified_on": "2025-01-15",
+      "prerequisites": [],
+      "why_relevant": {
+        "en": "A Canadian number is required for two-factor authentication on government portals, banking, and most job applications.",
+        "fr": "Un numéro canadien est requis pour l'authentification à deux facteurs sur les portails gouvernementaux et bancaires."
+      }
+    },
+    {
+      "key": "ircc_portal_account",
+      "module": "first_30_days",
+      "title": {
+        "en": "Create your IRCC secure account (secure.canada.ca)",
+        "fr": "Créez votre compte sécurisé IRCC (secure.canada.ca)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 5,
+      "deadline_type": "recommended",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "study_permit",
+          "open_work_permit",
+          "visitor"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Go to secure.canada.ca and sign in with a GCKey or a Sign-In Partner (major Canadian bank). Create a GCKey if you do not have one — you will need your Canadian phone number for two-factor authentication.",
+          "fr": "Rendez-vous sur secure.canada.ca et connectez-vous avec une CléGC ou un partenaire de connexion (grande banque canadienne)."
+        },
+        {
+          "en": "Link your existing application or permit to your account using your application number (found on your permit or COPR). This lets you track renewals, update your address, and receive IRCC correspondence online.",
+          "fr": "Liez votre demande ou permis existant à votre compte en utilisant votre numéro de demande."
+        },
+        {
+          "en": "Update your Canadian address in the portal as soon as you have a permanent address — IRCC will mail your PR card or permit renewal to this address.",
+          "fr": "Mettez à jour votre adresse canadienne dans le portail dès que vous avez une adresse permanente."
+        }
+      ],
+      "documents": [
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/account.html"
+      },
+      "what_to_say": {
+        "en": "I need to link my permit to my IRCC online account.",
+        "fr": "Je dois lier mon permis à mon compte en ligne IRCC."
+      },
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/account.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "phone_sim_setup"
+      ],
+      "why_relevant": {
+        "en": "Your IRCC account lets you track permit renewals, update your address, and receive official correspondence online.",
+        "fr": "Votre compte IRCC vous permet de suivre les renouvellements de permis et de recevoir la correspondance officielle en ligne."
+      }
+    },
+    {
+      "key": "bank_account",
+      "module": "first_30_days",
+      "title": {
+        "en": "Open a Canadian bank account",
+        "fr": "Ouvrez un compte bancaire canadien"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "deadline_type": "whenever",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "*"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Compare newcomer banking packages using the FCAC Account Comparison Tool at itools-ioutils.fcac-acfc.gc.ca before choosing a bank. Most big banks (RBC, TD, Scotiabank, BMO, CIBC) offer free newcomer accounts for the first year.",
+          "fr": "Comparez les forfaits pour nouveaux arrivants à l'aide de l'outil de comparaison de l'ACFC avant de choisir une banque."
+        },
+        {
+          "en": "Visit a branch in person with two pieces of ID: one showing your name and date of birth (e.g. foreign passport) and one showing your name and address (e.g. a government letter or utility bill), OR one ID plus identity confirmation from a bank customer.",
+          "fr": "Rendez-vous en succursale avec deux pièces d'identité : une indiquant votre nom et date de naissance, et une indiquant votre nom et adresse."
+        },
+        {
+          "en": "Ask about a secured credit card at the same visit — it lets you start building a Canadian credit history immediately without a credit check.",
+          "fr": "Renseignez-vous sur une carte de crédit garantie lors de la même visite pour commencer à bâtir votre historique de crédit canadien."
+        }
+      ],
+      "documents": [
+        "foreign_passport",
+        "proof_of_address_or_identity_confirmation"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "Most newcomer accounts are free for 12 months."
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.canada.ca/en/financial-consumer-agency/services/banking/opening-bank-account.html"
+      },
+      "what_to_say": {
+        "en": "I am a newcomer to Canada and would like to open a personal chequing account and ask about a secured credit card.",
+        "fr": "Je suis un nouvel arrivant au Canada et je souhaite ouvrir un compte chèques et me renseigner sur une carte de crédit garantie."
+      },
+      "source_url": "https://www.canada.ca/en/financial-consumer-agency/services/banking/opening-bank-account.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [],
+      "why_relevant": {
+        "en": "A Canadian bank account is needed to receive your pay, pay rent, and access government benefits by direct deposit.",
+        "fr": "Un compte bancaire canadien est nécessaire pour recevoir votre salaire, payer le loyer et accéder aux prestations gouvernementales."
+      }
+    },
+    {
+      "key": "address_notify_ircc",
+      "module": "first_30_days",
+      "title": {
+        "en": "Notify IRCC of your Canadian address",
+        "fr": "Informez IRCC de votre adresse canadienne"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "deadline_type": "hard",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "study_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Log in to your IRCC secure account at secure.canada.ca and update your address under 'Profile'. IRCC will mail your PR card or permit to this address — an outdated address means lost documents.",
+          "fr": "Connectez-vous à votre compte sécurisé IRCC et mettez à jour votre adresse sous 'Profil'."
+        },
+        {
+          "en": "If you do not yet have a permanent address, use a trusted temporary address (e.g. a settlement agency or a friend's address) and update it again once you have a permanent one.",
+          "fr": "Si vous n'avez pas encore d'adresse permanente, utilisez une adresse temporaire fiable et mettez-la à jour dès que vous en avez une permanente."
+        }
+      ],
+      "documents": [
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/permanent-residents/change-address.html"
+      },
+      "what_to_say": {
+        "en": "I need to update my address with IRCC so my PR card or permit renewal is mailed to the correct address.",
+        "fr": "Je dois mettre à jour mon adresse auprès d'IRCC pour que ma carte de RP ou le renouvellement de mon permis soit envoyé à la bonne adresse."
+      },
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/permanent-residents/change-address.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "ircc_portal_account"
+      ],
+      "why_relevant": {
+        "en": "IRCC mails your PR card or permit renewal to the address on file. An outdated address means lost documents.",
+        "fr": "IRCC envoie votre carte de RP ou renouvellement de permis à l'adresse enregistrée. Une adresse périmée signifie des documents perdus."
+      }
+    },
+    {
+      "key": "local_id_bc_services_card",
+      "module": "first_30_days",
+      "title": {
+        "en": "Get your BC Services Card",
+        "fr": "Obtenez votre carte Services C.-B."
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "deadline_type": "recommended",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "study_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Book an appointment at an ICBC driver licensing office (or check walk-in hours). You must have already submitted your MSP application — the BC Services Card is issued as part of the MSP identity verification (Step 2).",
+          "fr": "Prenez rendez-vous dans un bureau de permis de conduire de l'ICBC. Vous devez avoir soumis votre demande MSP au préalable."
+        },
+        {
+          "en": "Bring two pieces of accepted ID: one primary ID (PR card, work permit, study permit, or COPR) and one secondary ID (foreign passport or other government-issued photo ID). Names must match exactly.",
+          "fr": "Apportez deux pièces d'identité acceptées : une pièce principale et une pièce secondaire. Les noms doivent correspondre exactement."
+        },
+        {
+          "en": "The BC Services Card is your key to provincial services: MSP, BC Hydro rebates, BC Pharmacare, and online government services. You can combine it with a BC driver's licence for a fee.",
+          "fr": "La carte Services C.-B. est votre clé pour les services provinciaux : MSP, rabais BC Hydro, BC Pharmacare et services gouvernementaux en ligne."
+        }
+      ],
+      "documents": [
+        "primary_id_pr_card_or_permit",
+        "secondary_id_passport"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "Free as a standalone card; driver's licence fees apply if combined."
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www2.gov.bc.ca/gov/content/governments/government-id/bc-services-card/your-card/get-a-card"
+      },
+      "what_to_say": {
+        "en": "I have submitted my MSP application and am here to complete Step 2 — identity verification and photo for my BC Services Card.",
+        "fr": "J'ai soumis ma demande MSP et je viens effectuer l'étape 2 — vérification d'identité et photo pour ma carte Services C.-B."
+      },
+      "source_url": "https://www2.gov.bc.ca/gov/content/governments/government-id/bc-services-card/your-card/get-a-card",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "health_coverage_msp"
+      ],
+      "why_relevant": {
+        "en": "The BC Services Card is your key to provincial services including MSP, PharmaCare, and online government portals.",
+        "fr": "La carte Services C.-B. est votre clé pour les services provinciaux incluant le MSP, PharmaCare et les portails gouvernementaux."
+      }
+    },
+    {
+      "key": "national_tax_id",
+      "module": "first_30_days",
+      "title": {
+        "en": "Apply for your Social Insurance Number (SIN)",
+        "fr": "Demandez votre numéro d'assurance sociale (NAS)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "deadline_type": "hard",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "study_permit_with_work_condition",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Apply online at canada.ca/sin by uploading clear digital copies (front and back, showing all four borders) of one primary ID and one secondary ID, OR visit a Service Canada Centre in person with originals.",
+          "fr": "Faites votre demande en ligne sur canada.ca/nas en téléversant des copies numériques claires de vos pièces d'identité, ou rendez-vous dans un Centre Service Canada avec les originaux."
+        },
+        {
+          "en": "Primary ID options: PR card, Confirmation of Permanent Residence (COPR), work permit, or study permit. Secondary ID: foreign passport, Canadian driver's licence, or other government-issued photo ID.",
+          "fr": "Pièces d'identité principales : carte de RP, COPR, permis de travail ou d'études. Pièces secondaires : passeport étranger, permis de conduire canadien ou autre pièce d'identité gouvernementale."
+        },
+        {
+          "en": "You need your SIN before your first paycheque. Your employer is legally required to ask for it. Never share your SIN unless legally required — not for apartment rentals, gym memberships, or job applications.",
+          "fr": "Vous avez besoin de votre NAS avant votre premier chèque de paie. Ne le communiquez que lorsque la loi l'exige."
+        }
+      ],
+      "documents": [
+        "primary_identity_document_pr_card_copr_or_permit",
+        "secondary_identity_document_valid_passport_or_canadian_gov_id"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.canada.ca/en/employment-social-development/services/sin/apply.html"
+      },
+      "what_to_say": {
+        "en": "I am applying for a Social Insurance Number. Here are my primary and secondary identity documents.",
+        "fr": "Je fais une demande de numéro d'assurance sociale. Voici mes pièces d'identité principale et secondaire."
+      },
+      "source_url": "https://www.canada.ca/en/employment-social-development/services/sin/required-documents.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [],
+      "why_relevant": {
+        "en": "You need a SIN before your first paycheque. It is also required to open a bank account and access government benefits.",
+        "fr": "Vous avez besoin d'un NAS avant votre premier chèque de paie. Il est aussi requis pour ouvrir un compte bancaire."
+      }
+    },
+    {
+      "key": "bc_hydro_utilities",
+      "module": "first_30_days",
+      "title": {
+        "en": "Set up BC Hydro and other utilities",
+        "fr": "Ouvrez un compte BC Hydro et configurez vos services publics"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "deadline_type": "whenever",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "*"
+        ]
+      },
+      "steps": [
+        {
+          "en": "If your rental does not include electricity, call BC Hydro at 1-800-224-9376 or create an account online to start service. You will need your address, move-in date, and a piece of ID.",
+          "fr": "Si votre logement n'inclut pas l'électricité, appelez BC Hydro au 1-800-224-9376 ou créez un compte en ligne pour démarrer le service."
+        },
+        {
+          "en": "Ask your landlord whether gas (FortisBC), internet, and water are included in rent. If not, set up each separately. FortisBC can be reached at 1-888-224-2710.",
+          "fr": "Demandez à votre propriétaire si le gaz (FortisBC), Internet et l'eau sont inclus dans le loyer. Sinon, configurez chaque service séparément."
+        },
+        {
+          "en": "Register for the BC Hydro Equal Payment Plan to spread costs evenly across the year and avoid large winter bills.",
+          "fr": "Inscrivez-vous au régime de paiements égaux de BC Hydro pour répartir les coûts uniformément sur l'année."
+        }
+      ],
+      "documents": [
+        "proof_of_address_or_identity_confirmation"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "No setup fee; usage billed monthly."
+      },
+      "where": {
+        "type": "online_or_phone",
+        "official_url": "https://app.bchydro.com/accounts-billing/start-stop-move/start-service.html"
+      },
+      "what_to_say": {
+        "en": "I recently moved to this address and need to start electricity service in my name.",
+        "fr": "Je viens d'emménager à cette adresse et j'ai besoin de démarrer le service d'électricité à mon nom."
+      },
+      "source_url": "https://app.bchydro.com/accounts-billing/start-stop-move/start-service.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "bank_account"
+      ],
+      "why_relevant": {
+        "en": "Electricity and gas must be set up in your name before your first billing cycle or you risk service interruption.",
+        "fr": "L'électricité et le gaz doivent être configurés à votre nom avant votre premier cycle de facturation."
+      }
+    },
+    {
+      "key": "newcomer_settlement_services",
+      "module": "first_30_days",
+      "title": {
+        "en": "Register with a free newcomer settlement agency",
+        "fr": "Inscrivez-vous auprès d'un organisme d'établissement gratuit"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "deadline_type": "whenever",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "*"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Find a settlement agency near you at welcomebc.ca/find-newcomer-services. Agencies offer free help with job searching, language classes, government forms, housing, and community connections.",
+          "fr": "Trouvez un organisme d'établissement près de chez vous sur welcomebc.ca. Les organismes offrent une aide gratuite pour la recherche d'emploi, les cours de langue, les formulaires gouvernementaux et le logement."
+        },
+        {
+          "en": "Permanent residents and protected persons are eligible for federally funded IRCC settlement programs. Temporary foreign workers, international students, and new citizens access the BC Newcomer Services Program (BC NSP).",
+          "fr": "Les résidents permanents et personnes protégées ont accès aux programmes fédéraux d'IRCC. Les travailleurs étrangers temporaires et étudiants étrangers accèdent au BC NSP."
+        }
+      ],
+      "documents": [
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.welcomebc.ca/start-your-life-in-b-c/find-newcomer-services"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in BC and would like to register for free newcomer settlement support.",
+        "fr": "Je suis récemment arrivé en C.-B. et j'aimerais m'inscrire aux services gratuits d'aide à l'établissement."
+      },
+      "source_url": "https://www.welcomebc.ca/start-your-life-in-b-c/find-newcomer-services",
+      "verified_on": "2025-01-15",
+      "prerequisites": [],
+      "why_relevant": {
+        "en": "Settlement agencies provide free help with housing, employment, language, and government forms — use them early.",
+        "fr": "Les organismes d'établissement offrent une aide gratuite pour le logement, l'emploi, la langue et les formulaires gouvernementaux."
+      }
+    },
+    {
+      "key": "find_family_doctor",
+      "module": "first_30_days",
+      "title": {
+        "en": "Find a family doctor or walk-in clinic",
+        "fr": "Trouvez un médecin de famille ou une clinique sans rendez-vous"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 21,
+      "deadline_type": "whenever",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "study_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Use the Health Match BC 'Find a Doctor' tool or the College of Physicians and Surgeons of BC 'Find a Physician' directory to search for family doctors accepting new patients in your area.",
+          "fr": "Utilisez l'outil 'Trouver un médecin' de Health Match BC ou le répertoire du Collège des médecins et chirurgiens de la C.-B. pour trouver un médecin de famille acceptant de nouveaux patients."
+        },
+        {
+          "en": "While waiting for a family doctor, register with a walk-in clinic or an Urgent and Primary Care Centre (UPCC). UPCCs in BC offer same-day appointments and do not require a referral.",
+          "fr": "En attendant un médecin de famille, inscrivez-vous dans une clinique sans rendez-vous ou un Centre de soins urgents et primaires (CSUP). Les CSUP offrent des rendez-vous le jour même."
+        },
+        {
+          "en": "Call 8-1-1 (HealthLink BC) at any time for free health advice from a registered nurse, available 24/7 in over 130 languages.",
+          "fr": "Appelez le 8-1-1 (HealthLink BC) à tout moment pour des conseils de santé gratuits d'une infirmière autorisée, disponible 24h/24 en plus de 130 langues."
+        }
+      ],
+      "documents": [
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "Covered by MSP once active; use private insurance during the wait period."
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.healthlinkbc.ca/find-services/find-a-doctor"
+      },
+      "what_to_say": {
+        "en": "I am a new BC resident and am looking for a family doctor who is accepting new patients. I have MSP coverage.",
+        "fr": "Je suis un nouveau résident de la C.-B. et je cherche un médecin de famille qui accepte de nouveaux patients. J'ai une couverture MSP."
+      },
+      "source_url": "https://www.healthlinkbc.ca/find-services/find-a-doctor",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "health_coverage_msp"
+      ],
+      "why_relevant": {
+        "en": "Family doctors have long wait lists in BC. Registering early ensures you have primary care when your MSP activates.",
+        "fr": "Les médecins de famille ont de longues listes d'attente en C.-B. S'inscrire tôt garantit des soins primaires quand votre MSP s'active."
+      }
+    },
+    {
+      "key": "bc_pharmacare_enrol",
+      "module": "first_30_days",
+      "title": {
+        "en": "Enrol in BC PharmaCare (Fair PharmaCare)",
+        "fr": "Inscrivez-vous au régime BC PharmaCare (PharmaCare équitable)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "deadline_type": "recommended",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "study_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Once your MSP is active, enrol in Fair PharmaCare online using your BC Services Card number and your Notice of Assessment (NOA) from the Canada Revenue Agency. If you have no Canadian NOA yet, you can still enrol and your deductible will be set at the maximum until your first tax return is filed.",
+          "fr": "Une fois votre MSP actif, inscrivez-vous au PharmaCare équitable en ligne avec votre numéro de carte Services C.-B. et votre avis de cotisation de l'ARC."
+        },
+        {
+          "en": "Fair PharmaCare covers a portion of eligible prescription drug costs after you meet your annual deductible. The deductible is based on your net family income from the previous tax year.",
+          "fr": "Le PharmaCare équitable couvre une partie des médicaments sur ordonnance admissibles après que vous ayez atteint votre franchise annuelle."
+        }
+      ],
+      "documents": [
+        "bc_services_card",
+        "notice_of_assessment_or_sin"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "Annual deductible varies by income; coverage kicks in after deductible is met."
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/fair-pharmacare-plan"
+      },
+      "what_to_say": {
+        "en": "I am a new BC resident with MSP coverage and would like to enrol in Fair PharmaCare.",
+        "fr": "Je suis un nouveau résident de la C.-B. avec une couverture MSP et je souhaite m'inscrire au PharmaCare équitable."
+      },
+      "source_url": "https://www2.gov.bc.ca/gov/content/health/health-drug-coverage/pharmacare-for-bc-residents/fair-pharmacare-plan",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "health_coverage_msp",
+        "local_id_bc_services_card"
+      ],
+      "why_relevant": {
+        "en": "PharmaCare reduces your prescription drug costs after your annual deductible. You can only enrol once MSP is active.",
+        "fr": "PharmaCare réduit vos coûts de médicaments sur ordonnance. Vous ne pouvez vous inscrire qu'une fois le MSP actif."
+      }
+    },
+    {
+      "key": "drivers_licence_conversion",
+      "module": "first_90_days",
+      "title": {
+        "en": "Convert your foreign driver's licence to a BC licence",
+        "fr": "Convertissez votre permis de conduire étranger en permis de la C.-B."
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 90,
+      "deadline_type": "hard",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "You may drive in BC on a valid foreign licence for up to 90 days after becoming a BC resident. After 90 days you must hold a BC licence. Book an appointment at an ICBC driver licensing office.",
+          "fr": "Vous pouvez conduire en C.-B. avec un permis étranger valide pendant 90 jours après être devenu résident de la C.-B. Après 90 jours, vous devez détenir un permis de la C.-B."
+        },
+        {
+          "en": "Bring your valid foreign licence, your BC Services Card or two pieces of accepted ID, and proof of your driving experience. Licences from certain countries (USA, UK, Australia, Germany, South Korea, Japan, and others) qualify for direct exchange without a road test — check the ICBC website for the full list.",
+          "fr": "Apportez votre permis étranger valide, votre carte Services C.-B. ou deux pièces d'identité acceptées, et une preuve de votre expérience de conduite."
+        },
+        {
+          "en": "If your country is not on the exchange list, you will need to pass a knowledge test and a road test. Study the ICBC 'Learn to Drive Smart' guide available free online.",
+          "fr": "Si votre pays ne figure pas sur la liste d'échange, vous devrez réussir un examen théorique et un examen de conduite."
+        }
+      ],
+      "documents": [
+        "foreign_drivers_licence",
+        "primary_id_pr_card_or_permit",
+        "secondary_id_passport"
+      ],
+      "cost": {
+        "amount": 31,
+        "currency": "CAD",
+        "note": "Class 5 licence exchange fee ~$31 CAD; road test fee ~$50 CAD if required."
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.icbc.com/driver-licensing/moving-bc/Pages/Moving-to-BC.aspx"
+      },
+      "what_to_say": {
+        "en": "I recently became a BC resident and would like to exchange my foreign driver's licence for a BC licence.",
+        "fr": "Je suis récemment devenu résident de la C.-B. et je souhaite échanger mon permis de conduire étranger contre un permis de la C.-B."
+      },
+      "source_url": "https://www.icbc.com/driver-licensing/moving-bc/Pages/Moving-to-BC.aspx",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "local_id_bc_services_card"
+      ],
+      "why_relevant": {
+        "en": "You may only drive on a foreign licence for 90 days after becoming a BC resident. After that you need a BC licence.",
+        "fr": "Vous ne pouvez conduire avec un permis étranger que 90 jours après être devenu résident de la C.-B."
+      }
+    },
+    {
+      "key": "cra_my_account",
+      "module": "first_30_days",
+      "title": {
+        "en": "Register for CRA My Account",
+        "fr": "Inscrivez-vous à Mon dossier de l'ARC"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 21,
+      "deadline_type": "recommended",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "study_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Go to canada.ca/my-cra-account and register using your SIN, date of birth, current postal code, and your most recent tax return (or a CRA letter if you have not yet filed). You will need your Canadian phone number for two-factor authentication.",
+          "fr": "Rendez-vous sur canada.ca/mon-dossier-arc et inscrivez-vous avec votre NAS, date de naissance, code postal actuel et votre déclaration de revenus la plus récente."
+        },
+        {
+          "en": "CRA My Account lets you apply for benefits (GST/HST credit, Canada Child Benefit), view your Notice of Assessment, set up direct deposit for refunds, and track your RRSP and TFSA contribution room.",
+          "fr": "Mon dossier de l'ARC vous permet de demander des prestations, de consulter votre avis de cotisation, de configurer le dépôt direct et de suivre vos droits de cotisation REER et CELI."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/account-individuals.html"
+      },
+      "what_to_say": {
+        "en": "I need to register for CRA My Account to access my tax information and apply for benefits.",
+        "fr": "Je dois m'inscrire à Mon dossier de l'ARC pour accéder à mes informations fiscales et demander des prestations."
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/e-services/digital-services-individuals/account-individuals.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "national_tax_id",
+        "bank_account"
+      ],
+      "why_relevant": {
+        "en": "CRA My Account is required to apply for benefits, set up direct deposit, and file your tax return online.",
+        "fr": "Mon dossier de l'ARC est requis pour demander des prestations, configurer le dépôt direct et produire votre déclaration en ligne."
+      }
+    },
+    {
+      "key": "gst_hst_credit",
+      "module": "first_60_days",
+      "title": {
+        "en": "Apply for the GST/HST credit",
+        "fr": "Demandez le crédit pour la TPS/TVH"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "deadline_type": "recommended",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "The GST/HST credit is a tax-free quarterly payment for low- and modest-income individuals. You are automatically considered when you file your first tax return, but you can apply sooner by completing RC151 (GST/HST Credit Application for Individuals Who Become Residents of Canada) and mailing it to your tax centre.",
+          "fr": "Le crédit pour la TPS/TVH est un paiement trimestriel non imposable. Vous êtes automatiquement considéré lors de votre première déclaration de revenus, mais vous pouvez faire une demande plus tôt en remplissant le formulaire RC151."
+        },
+        {
+          "en": "Set up direct deposit in CRA My Account so payments go directly to your Canadian bank account. Payments are issued in January, April, July, and October.",
+          "fr": "Configurez le dépôt direct dans Mon dossier de l'ARC pour que les paiements soient versés directement dans votre compte bancaire canadien."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_mail",
+        "official_url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/goods-services-tax-harmonized-sales-tax-gst-hst-credit.html"
+      },
+      "what_to_say": {
+        "en": "I recently became a Canadian resident and would like to apply for the GST/HST credit using form RC151.",
+        "fr": "Je suis récemment devenu résident canadien et je souhaite demander le crédit pour la TPS/TVH en utilisant le formulaire RC151."
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/goods-services-tax-harmonized-sales-tax-gst-hst-credit.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "cra_my_account"
+      ],
+      "why_relevant": {
+        "en": "The GST/HST credit is a quarterly tax-free payment. Applying early means you receive it sooner.",
+        "fr": "Le crédit TPS/TVH est un paiement trimestriel non imposable. Faire la demande tôt signifie le recevoir plus tôt."
+      }
+    },
+    {
+      "key": "language_assessment",
+      "module": "first_60_days",
+      "title": {
+        "en": "Book a language assessment or English class",
+        "fr": "Réservez une évaluation linguistique ou un cours d'anglais"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "deadline_type": "whenever",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "LINC (Language Instruction for Newcomers to Canada) offers free federally funded English classes for permanent residents and protected persons. Find classes through your local settlement agency or at settlement.org.",
+          "fr": "Le CLIC (Cours de langue pour les immigrants au Canada) offre des cours d'anglais gratuits financés par le gouvernement fédéral pour les résidents permanents et personnes protégées."
+        },
+        {
+          "en": "If you need a formal language credential for work or professional licensing, book an IELTS or CELPIP test. CELPIP is accepted by IRCC and many BC employers. Test centres are available across Metro Vancouver and Victoria.",
+          "fr": "Si vous avez besoin d'une attestation linguistique formelle pour le travail ou l'agrément professionnel, réservez un test IELTS ou CELPIP."
+        }
+      ],
+      "documents": [
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "LINC classes are free; IELTS/CELPIP tests cost ~$300–$350 CAD."
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/language-skills/classes.html"
+      },
+      "what_to_say": {
+        "en": "I am a permanent resident and would like to register for free LINC English classes.",
+        "fr": "Je suis résident permanent et je souhaite m'inscrire aux cours d'anglais CLIC gratuits."
+      },
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/settle-canada/language-skills/classes.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "newcomer_settlement_services"
+      ],
+      "why_relevant": {
+        "en": "Free LINC classes improve your English and are required for many professional licensing processes.",
+        "fr": "Les cours CLIC gratuits améliorent votre anglais et sont requis pour de nombreux processus d'agrément professionnel."
+      }
+    },
+    {
+      "key": "credential_recognition",
+      "module": "first_60_days",
+      "title": {
+        "en": "Start foreign credential recognition for your profession",
+        "fr": "Commencez la reconnaissance de vos titres de compétences étrangers"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 45,
+      "deadline_type": "whenever",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Use the Government of Canada 'Find a regulatory body' tool at canada.ca/credential-recognition to identify the BC regulatory body for your profession (e.g. CRNBC for nurses, APEGBC for engineers, CPSBC for physicians).",
+          "fr": "Utilisez l'outil 'Trouver un organisme de réglementation' du gouvernement du Canada pour identifier l'organisme de réglementation de la C.-B. pour votre profession."
+        },
+        {
+          "en": "Contact the regulatory body early — the process can take 6–18 months and may require document translation, credential evaluation (through WES or ICES), language testing, and bridging programs.",
+          "fr": "Contactez l'organisme de réglementation tôt — le processus peut prendre 6 à 18 mois et peut nécessiter une traduction de documents, une évaluation des titres de compétences et des tests linguistiques."
+        },
+        {
+          "en": "ITA BC (Industry Training Authority) handles trades credentials. Contact them at itabc.ca if you work in a Red Seal trade such as electrician, plumber, or carpenter.",
+          "fr": "L'ITA BC gère les titres de compétences dans les métiers. Contactez-les sur itabc.ca si vous exercez un métier Sceau rouge."
+        }
+      ],
+      "documents": [
+        "foreign_credential_documents",
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "Application fees vary by regulatory body; WES evaluation ~$250 CAD."
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/prepare-life-canada/prepare-work/credential-recognition.html"
+      },
+      "what_to_say": {
+        "en": "I am a newcomer with foreign credentials and would like to start the recognition process for my profession in BC.",
+        "fr": "Je suis un nouvel arrivant avec des titres de compétences étrangers et je souhaite commencer le processus de reconnaissance pour ma profession en C.-B."
+      },
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/prepare-life-canada/prepare-work/credential-recognition.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "national_tax_id"
+      ],
+      "why_relevant": {
+        "en": "Credential recognition can take 6–18 months. Starting early prevents delays in working in your licensed profession.",
+        "fr": "La reconnaissance des titres peut prendre 6 à 18 mois. Commencer tôt évite des retards pour exercer votre profession."
+      }
+    },
+    {
+      "key": "employment_insurance_register",
+      "module": "first_30_days",
+      "title": {
+        "en": "Understand Employment Insurance (EI) eligibility",
+        "fr": "Comprenez votre admissibilité à l'assurance-emploi (AE)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "deadline_type": "whenever",
+      "priority": "low",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "EI is a federal program that provides temporary income support if you lose your job through no fault of your own. You must have worked a minimum number of insurable hours (420–700 depending on your region's unemployment rate) in the past 52 weeks.",
+          "fr": "L'AE est un programme fédéral qui fournit un soutien temporaire du revenu si vous perdez votre emploi sans en être responsable."
+        },
+        {
+          "en": "If you are laid off, apply for EI within 4 weeks of your last day of work — late applications can result in lost benefits. Apply online at canada.ca/ei using your SIN and your Record of Employment (ROE) from your employer.",
+          "fr": "Si vous êtes mis à pied, faites une demande d'AE dans les 4 semaines suivant votre dernier jour de travail. Faites votre demande en ligne sur canada.ca/ae."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter",
+        "record_of_employment"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit.html"
+      },
+      "what_to_say": {
+        "en": "I was recently laid off and would like to apply for Employment Insurance benefits.",
+        "fr": "J'ai récemment été mis à pied et je souhaite faire une demande de prestations d'assurance-emploi."
+      },
+      "source_url": "https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "national_tax_id",
+        "bank_account"
+      ],
+      "why_relevant": {
+        "en": "Understanding EI eligibility before you need it means you can apply within the 4-week window if you lose your job.",
+        "fr": "Comprendre l'admissibilité à l'AE avant d'en avoir besoin vous permet de faire une demande dans la fenêtre de 4 semaines."
+      }
+    },
+    {
+      "key": "first_tax_return",
+      "module": "first_90_days",
+      "title": {
+        "en": "Prepare to file your first Canadian tax return",
+        "fr": "Préparez-vous à produire votre première déclaration de revenus canadienne"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 60,
+      "deadline_type": "recommended",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "You must file a T1 General tax return for any year in which you were a Canadian resident, even if you had no income. The deadline is April 30 of the following year (June 15 if self-employed).",
+          "fr": "Vous devez produire une déclaration T1 Général pour toute année où vous étiez résident canadien, même sans revenu. La date limite est le 30 avril de l'année suivante."
+        },
+        {
+          "en": "Gather your T4 slips (from employers), T4A slips (other income), and receipts for deductions. Free tax clinics (CVITP) are available across BC for newcomers with modest incomes — find one at canada.ca/free-tax-clinic.",
+          "fr": "Rassemblez vos feuillets T4, T4A et reçus. Des cliniques d'impôts gratuites (PCBMI) sont disponibles partout en C.-B."
+        },
+        {
+          "en": "Filing your first return unlocks the GST/HST credit, Canada Carbon Rebate, and establishes your RRSP and TFSA contribution room for future years.",
+          "fr": "Produire votre première déclaration débloque le crédit TPS/TVH, la Remise canadienne sur le carbone et établit vos droits de cotisation REER et CELI."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter",
+        "t4_slips"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "Free tax clinics available; commercial software from ~$20 CAD."
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return.html"
+      },
+      "what_to_say": {
+        "en": "I am a newcomer to Canada and would like help filing my first T1 tax return at a free tax clinic.",
+        "fr": "Je suis un nouvel arrivant au Canada et j'aimerais de l'aide pour produire ma première déclaration T1 dans une clinique d'impôts gratuite."
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "national_tax_id",
+        "cra_my_account"
+      ],
+      "why_relevant": {
+        "en": "Filing your first return unlocks the GST/HST credit, Canada Carbon Rebate, and establishes your RRSP/TFSA room.",
+        "fr": "Produire votre première déclaration débloque le crédit TPS/TVH, la Remise canadienne sur le carbone et vos droits REER/CELI."
+      }
+    },
+    {
+      "key": "pr_card_address_confirm",
+      "module": "first_30_days",
+      "title": {
+        "en": "Confirm your address for PR card delivery",
+        "fr": "Confirmez votre adresse pour la livraison de votre carte de résident permanent"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "deadline_type": "hard",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Your PR card is mailed to the address on file with IRCC. Log in to your IRCC secure account and confirm the address is correct. If you have moved since landing, update it immediately.",
+          "fr": "Votre carte de RP est envoyée à l'adresse enregistrée auprès d'IRCC. Connectez-vous à votre compte sécurisé IRCC et confirmez que l'adresse est correcte."
+        },
+        {
+          "en": "PR cards are typically mailed within 40 business days of landing. If you have not received it after 60 days, contact IRCC. You need your PR card to re-enter Canada after international travel.",
+          "fr": "Les cartes de RP sont généralement envoyées dans les 40 jours ouvrables suivant l'atterrissage. Vous avez besoin de votre carte de RP pour rentrer au Canada après un voyage international."
+        }
+      ],
+      "documents": [
+        "copr_confirmation_of_permanent_residence"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card/understand-pr-card.html"
+      },
+      "what_to_say": {
+        "en": "I recently landed as a permanent resident and want to confirm my address for PR card delivery.",
+        "fr": "Je viens d'atterrir en tant que résident permanent et je veux confirmer mon adresse pour la livraison de ma carte de RP."
+      },
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card/understand-pr-card.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "ircc_portal_account"
+      ],
+      "why_relevant": {
+        "en": "Your PR card is mailed to the address on file. You need it to re-enter Canada after any international travel.",
+        "fr": "Votre carte de RP est envoyée à l'adresse enregistrée. Vous en avez besoin pour rentrer au Canada après un voyage international."
+      }
+    },
+    {
+      "key": "work_permit_renewal",
+      "module": "first_90_days",
+      "title": {
+        "en": "Apply to renew your work permit before it expires",
+        "fr": "Faites une demande de renouvellement de votre permis de travail avant son expiration"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 60,
+      "deadline_type": "hard",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Apply to renew your work permit at least 30 days before it expires — ideally 90 days before. If you apply before expiry, you are covered by 'implied status' and may continue working while your renewal is processed.",
+          "fr": "Faites une demande de renouvellement au moins 30 jours avant l'expiration de votre permis — idéalement 90 jours avant. Le statut implicite vous permet de continuer à travailler."
+        },
+        {
+          "en": "Apply online through your IRCC secure account. You will need your current permit, passport, employer letter (for employer-specific permits), and the renewal fee ($255 CAD as of 2024).",
+          "fr": "Faites votre demande en ligne via votre compte sécurisé IRCC. Vous aurez besoin de votre permis actuel, passeport, lettre de l'employeur et des frais de renouvellement (255 $ CAD)."
+        }
+      ],
+      "documents": [
+        "work_permit",
+        "passport",
+        "employer_support_letter"
+      ],
+      "cost": {
+        "amount": 255,
+        "currency": "CAD",
+        "note": "Work permit renewal fee $255 CAD (2024)."
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit/temporary/renew.html"
+      },
+      "what_to_say": {
+        "en": "I would like to renew my work permit before it expires. Here are my current permit and supporting documents.",
+        "fr": "Je souhaite renouveler mon permis de travail avant son expiration. Voici mon permis actuel et les documents justificatifs."
+      },
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit/temporary/renew.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "ircc_portal_account"
+      ],
+      "why_relevant": {
+        "en": "Applying 90 days before expiry gives you implied status to keep working while IRCC processes your renewal.",
+        "fr": "Faire la demande 90 jours avant l'expiration vous donne le statut implicite pour continuer à travailler."
+      }
+    },
+    {
+      "key": "study_permit_renewal",
+      "module": "first_90_days",
+      "title": {
+        "en": "Apply to renew your study permit before it expires",
+        "fr": "Faites une demande de renouvellement de votre permis d'études avant son expiration"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 60,
+      "deadline_type": "hard",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "study_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Apply to renew your study permit at least 30 days before it expires. Apply online through your IRCC secure account. Implied status allows you to continue studying while the renewal is processed if you apply before expiry.",
+          "fr": "Faites une demande de renouvellement au moins 30 jours avant l'expiration. Le statut implicite vous permet de continuer à étudier si vous faites la demande avant l'expiration."
+        },
+        {
+          "en": "You will need your current study permit, passport, proof of enrolment (letter from your institution), proof of financial support, and the renewal fee ($150 CAD as of 2024).",
+          "fr": "Vous aurez besoin de votre permis d'études actuel, passeport, preuve d'inscription, preuve de soutien financier et des frais de renouvellement (150 $ CAD)."
+        }
+      ],
+      "documents": [
+        "study_permit",
+        "passport",
+        "proof_of_enrolment",
+        "proof_of_financial_support"
+      ],
+      "cost": {
+        "amount": 150,
+        "currency": "CAD",
+        "note": "Study permit renewal fee $150 CAD (2024)."
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/extend-study-permit.html"
+      },
+      "what_to_say": {
+        "en": "I would like to renew my study permit. Here are my current permit, proof of enrolment, and financial documents.",
+        "fr": "Je souhaite renouveler mon permis d'études. Voici mon permis actuel, ma preuve d'inscription et mes documents financiers."
+      },
+      "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/extend-study-permit.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "ircc_portal_account"
+      ],
+      "why_relevant": {
+        "en": "Applying before expiry gives you implied status to keep studying while IRCC processes your renewal.",
+        "fr": "Faire la demande avant l'expiration vous donne le statut implicite pour continuer à étudier."
+      }
+    },
+    {
+      "key": "tenancy_rights",
+      "module": "first_30_days",
+      "title": {
+        "en": "Know your rights as a BC tenant",
+        "fr": "Connaissez vos droits en tant que locataire en C.-B."
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "deadline_type": "whenever",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "*"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Read the BC Residential Tenancy Act summary at gov.bc.ca/tenants. Key rights: your landlord must give 24 hours written notice before entering, cannot raise rent more than the annual allowable increase, and must return your security deposit within 15 days of move-out.",
+          "fr": "Lisez le résumé de la Loi sur la location à usage d'habitation de la C.-B. sur gov.bc.ca/locataires."
+        },
+        {
+          "en": "If you have a dispute with your landlord, contact the Residential Tenancy Branch (RTB) at 1-800-665-8779 or file a dispute online. The RTB is free to use and does not require a lawyer.",
+          "fr": "En cas de litige avec votre propriétaire, contactez la Direction de la location à usage d'habitation (RTB) au 1-800-665-8779 ou déposez une plainte en ligne."
+        }
+      ],
+      "documents": [],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www2.gov.bc.ca/gov/content/housing-tenancy/residential-tenancies/during-a-tenancy/landlord-tenant-rights"
+      },
+      "what_to_say": {
+        "en": "I am a new tenant in BC and have a question about my rights under the Residential Tenancy Act.",
+        "fr": "Je suis un nouveau locataire en C.-B. et j'ai une question sur mes droits en vertu de la Loi sur la location à usage d'habitation."
+      },
+      "source_url": "https://www2.gov.bc.ca/gov/content/housing-tenancy/residential-tenancies/during-a-tenancy/landlord-tenant-rights",
+      "verified_on": "2025-01-15",
+      "prerequisites": [],
+      "why_relevant": {
+        "en": "Knowing your rights as a tenant protects you from illegal rent increases, unlawful entry, and wrongful eviction.",
+        "fr": "Connaître vos droits en tant que locataire vous protège des augmentations de loyer illégales et des expulsions abusives."
+      }
+    },
+    {
+      "key": "canada_child_benefit",
+      "module": "first_30_days",
+      "title": {
+        "en": "Apply for the Canada Child Benefit (CCB)",
+        "fr": "Demandez l'Allocation canadienne pour enfants (ACE)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 21,
+      "deadline_type": "recommended",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Apply for the CCB through CRA My Account, by mailing form RC66 (Canada Child Benefits Application), or by registering the birth of a newborn. You must be the primary caregiver of a child under 18 and a Canadian resident for tax purposes.",
+          "fr": "Faites une demande d'ACE via Mon dossier de l'ARC, en envoyant le formulaire RC66 par la poste, ou en enregistrant la naissance d'un nouveau-né."
+        },
+        {
+          "en": "The CCB is a tax-free monthly payment. The amount depends on your family net income and the number and ages of your children. Payments are issued on the 20th of each month.",
+          "fr": "L'ACE est un paiement mensuel non imposable. Le montant dépend du revenu net familial et du nombre et de l'âge de vos enfants."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter",
+        "childs_birth_certificate_or_immigration_document"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_mail",
+        "official_url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html"
+      },
+      "what_to_say": {
+        "en": "I am a new Canadian resident with children and would like to apply for the Canada Child Benefit.",
+        "fr": "Je suis un nouveau résident canadien avec des enfants et je souhaite demander l'Allocation canadienne pour enfants."
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "national_tax_id",
+        "cra_my_account"
+      ],
+      "why_relevant": {
+        "en": "The CCB is a tax-free monthly payment for families with children. Apply as soon as you arrive to avoid missing payments.",
+        "fr": "L'ACE est un paiement mensuel non imposable pour les familles avec enfants. Faites la demande dès votre arrivée."
+      }
+    },
+    {
+      "key": "school_enrolment",
+      "module": "first_30_days",
+      "title": {
+        "en": "Enrol your child in a BC public school",
+        "fr": "Inscrivez votre enfant dans une école publique de la C.-B."
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "deadline_type": "hard",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "*"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Contact your local school district to enrol your child. BC public school is free for children of permanent residents and most temporary residents. Find your school district at bced.gov.bc.ca/schools/bcmap.htm.",
+          "fr": "Contactez votre district scolaire local pour inscrire votre enfant. L'école publique de la C.-B. est gratuite pour les enfants des résidents permanents et la plupart des résidents temporaires."
+        },
+        {
+          "en": "Bring proof of your child's age (birth certificate or passport), proof of your BC address, and your immigration documents. The school will assess your child's English level and may place them in an ELL (English Language Learner) program.",
+          "fr": "Apportez une preuve de l'âge de votre enfant, une preuve de votre adresse en C.-B. et vos documents d'immigration."
+        },
+        {
+          "en": "Children aged 5–16 are required by law to attend school in BC. Enrol as soon as possible to avoid gaps in education and to access ELL support services.",
+          "fr": "Les enfants de 5 à 16 ans sont tenus par la loi de fréquenter l'école en C.-B. Inscrivez-les dès que possible."
+        }
+      ],
+      "documents": [
+        "childs_birth_certificate_or_immigration_document",
+        "proof_of_address_or_identity_confirmation",
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "Free for eligible residents; international student fees apply for some visa categories."
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www2.gov.bc.ca/gov/content/education-training/k-12/administration/legislation-policy/public-schools/enrolment/school-enrolment"
+      },
+      "what_to_say": {
+        "en": "I recently arrived in BC and would like to enrol my child in the local public school.",
+        "fr": "Je suis récemment arrivé en C.-B. et je souhaite inscrire mon enfant dans l'école publique locale."
+      },
+      "source_url": "https://www2.gov.bc.ca/gov/content/education-training/k-12/administration/legislation-policy/public-schools/enrolment/school-enrolment",
+      "verified_on": "2025-01-15",
+      "prerequisites": [],
+      "why_relevant": {
+        "en": "Children aged 5–16 are legally required to attend school in BC. Enrol immediately to avoid gaps and access ELL support.",
+        "fr": "Les enfants de 5 à 16 ans sont légalement tenus de fréquenter l'école en C.-B. Inscrivez-les immédiatement."
+      }
+    },
+    {
+      "key": "bc_carbon_rebate",
+      "module": "first_60_days",
+      "title": {
+        "en": "Set up direct deposit for the Canada Carbon Rebate",
+        "fr": "Configurez le dépôt direct pour la Remise canadienne sur le carbone"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 45,
+      "deadline_type": "whenever",
+      "priority": "low",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "The Canada Carbon Rebate is a quarterly tax-free payment to help offset the federal carbon price. You receive it automatically after filing your tax return, but you must set up direct deposit in CRA My Account to receive it promptly.",
+          "fr": "La Remise canadienne sur le carbone est un paiement trimestriel non imposable. Vous la recevez automatiquement après avoir produit votre déclaration de revenus."
+        },
+        {
+          "en": "Log in to CRA My Account, go to 'Direct deposit', and add your Canadian bank account details. Payments are issued in April, July, October, and January.",
+          "fr": "Connectez-vous à Mon dossier de l'ARC, allez dans 'Dépôt direct' et ajoutez les coordonnées de votre compte bancaire canadien."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-carbon-rebate.html"
+      },
+      "what_to_say": {
+        "en": "I would like to set up direct deposit in CRA My Account to receive the Canada Carbon Rebate.",
+        "fr": "Je souhaite configurer le dépôt direct dans Mon dossier de l'ARC pour recevoir la Remise canadienne sur le carbone."
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-carbon-rebate.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "cra_my_account",
+        "first_tax_return"
+      ],
+      "why_relevant": {
+        "en": "The Canada Carbon Rebate is paid automatically after filing your tax return, but direct deposit must be set up first.",
+        "fr": "La Remise canadienne sur le carbone est versée automatiquement après votre déclaration, mais le dépôt direct doit être configuré."
+      }
+    },
+    {
+      "key": "emergency_preparedness",
+      "module": "first_90_days",
+      "title": {
+        "en": "Register for BC emergency alerts and know your evacuation zone",
+        "fr": "Inscrivez-vous aux alertes d'urgence de la C.-B. et connaissez votre zone d'évacuation"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "deadline_type": "whenever",
+      "priority": "low",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "*"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Register for BC Emergency Alerts at emergencyinfobc.gov.bc.ca to receive wildfire, flood, and earthquake warnings by text or email. BC is in an active seismic zone and has annual wildfire seasons.",
+          "fr": "Inscrivez-vous aux alertes d'urgence de la C.-B. sur emergencyinfobc.gov.bc.ca pour recevoir des avertissements d'incendie de forêt, d'inondation et de tremblement de terre."
+        },
+        {
+          "en": "Find your home's evacuation zone using your municipality's online map. Prepare a 72-hour emergency kit with water, food, medications, copies of your immigration documents, and cash.",
+          "fr": "Trouvez la zone d'évacuation de votre domicile sur la carte en ligne de votre municipalité. Préparez une trousse d'urgence de 72 heures."
+        }
+      ],
+      "documents": [],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.emergencyinfobc.gov.bc.ca"
+      },
+      "what_to_say": {
+        "en": "I am a new BC resident and would like to register for emergency alerts and learn about my evacuation zone.",
+        "fr": "Je suis un nouveau résident de la C.-B. et je souhaite m'inscrire aux alertes d'urgence et connaître ma zone d'évacuation."
+      },
+      "source_url": "https://www.emergencyinfobc.gov.bc.ca",
+      "verified_on": "2025-01-15",
+      "prerequisites": [],
+      "why_relevant": {
+        "en": "BC has active wildfire and earthquake risks. Registering for alerts and knowing your evacuation zone can save your life.",
+        "fr": "La C.-B. a des risques actifs d'incendie de forêt et de tremblement de terre. Les alertes et votre zone d'évacuation peuvent sauver votre vie."
+      }
+    },
+    {
+      "key": "cra_direct_deposit",
+      "module": "first_30_days",
+      "title": {
+        "en": "Set up CRA direct deposit for tax refunds and benefits",
+        "fr": "Configurez le dépôt direct de l'ARC pour les remboursements d'impôt et les prestations"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 21,
+      "deadline_type": "whenever",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Log in to CRA My Account and go to 'Direct deposit'. Enter your Canadian bank account's transit number, institution number, and account number (found on a void cheque or in your online banking).",
+          "fr": "Connectez-vous à Mon dossier de l'ARC et allez dans 'Dépôt direct'. Entrez le numéro de transit, le numéro d'institution et le numéro de compte de votre banque canadienne."
+        },
+        {
+          "en": "Direct deposit ensures you receive your tax refund, GST/HST credit, Canada Child Benefit, and Canada Carbon Rebate payments directly and quickly. Without it, CRA mails a cheque which can take weeks.",
+          "fr": "Le dépôt direct garantit que vous recevez votre remboursement d'impôt, votre crédit TPS/TVH, l'ACE et la Remise canadienne sur le carbone directement et rapidement."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/direct-deposit.html"
+      },
+      "what_to_say": {
+        "en": "I would like to set up direct deposit with the CRA so my tax refunds and benefit payments go directly to my bank account.",
+        "fr": "Je souhaite configurer le dépôt direct avec l'ARC pour que mes remboursements d'impôt et paiements de prestations soient versés directement dans mon compte bancaire."
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/about-canada-revenue-agency-cra/direct-deposit.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "cra_my_account",
+        "bank_account"
+      ],
+      "why_relevant": {
+        "en": "Without direct deposit, CRA mails cheques which take weeks. Direct deposit ensures you receive benefits promptly.",
+        "fr": "Sans dépôt direct, l'ARC envoie des chèques par la poste. Le dépôt direct garantit que vous recevez vos prestations rapidement."
+      }
+    },
+    {
+      "key": "bc_transit_compass_card",
+      "module": "first_30_days",
+      "title": {
+        "en": "Get a Compass Card for Metro Vancouver transit",
+        "fr": "Obtenez une carte Compass pour le transport en commun du Grand Vancouver"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 7,
+      "deadline_type": "whenever",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "*"
+        ]
+      },
+      "steps": [
+        {
+          "en": "If you live in Metro Vancouver, get a reloadable Compass Card at any SkyTrain station, London Drugs, or online at compasscard.ca. The card costs $6 CAD and replaces single-use tickets. Tap in and tap out on every trip.",
+          "fr": "Si vous habitez dans le Grand Vancouver, obtenez une carte Compass rechargeable dans n'importe quelle station de SkyTrain, chez London Drugs ou en ligne sur compasscard.ca. La carte coûte 6 $ CAD."
+        },
+        {
+          "en": "Register your card online at compasscard.ca so it can be replaced if lost or stolen. Set up auto-load to avoid running out of funds. Monthly passes are available and save money for frequent riders.",
+          "fr": "Enregistrez votre carte en ligne sur compasscard.ca pour qu'elle puisse être remplacée en cas de perte ou de vol. Configurez le rechargement automatique."
+        },
+        {
+          "en": "If you live in Victoria, use the BC Transit Umo app or buy a stored-value card at London Drugs or Shoppers Drug Mart. Outside Metro Vancouver and Victoria, most communities have cash-fare buses only.",
+          "fr": "Si vous habitez à Victoria, utilisez l'application BC Transit Umo ou achetez une carte à valeur stockée chez London Drugs ou Shoppers Drug Mart."
+        }
+      ],
+      "documents": [],
+      "cost": {
+        "amount": 6,
+        "currency": "CAD",
+        "note": "Card costs $6 CAD; load funds as needed. Monthly pass ~$109 CAD in Metro Vancouver (Zone 1, 2024)."
+      },
+      "where": {
+        "type": "retail_or_online",
+        "official_url": "https://www.compasscard.ca"
+      },
+      "what_to_say": {
+        "en": "I would like to purchase a Compass Card and register it online.",
+        "fr": "Je souhaite acheter une carte Compass et l'enregistrer en ligne."
+      },
+      "source_url": "https://www.compasscard.ca",
+      "verified_on": "2025-01-15",
+      "prerequisites": [],
+      "why_relevant": {
+        "en": "A Compass Card is cheaper than single-use tickets and required for monthly passes on Metro Vancouver transit.",
+        "fr": "Une carte Compass est moins chère que les billets à usage unique et requise pour les passes mensuelles dans le Grand Vancouver."
+      }
+    },
+    {
+      "key": "auto_insurance_icbc",
+      "module": "first_90_days",
+      "title": {
+        "en": "Get ICBC auto insurance if you own or drive a vehicle",
+        "fr": "Souscrivez une assurance automobile ICBC si vous possédez ou conduisez un véhicule"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "deadline_type": "hard",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "In BC, basic auto insurance (Autoplan) is mandatory and provided exclusively through ICBC. You cannot legally drive a vehicle registered in BC without it. Visit any Autoplan broker (not ICBC directly) to purchase or transfer insurance.",
+          "fr": "En C.-B., l'assurance automobile de base (Autoplan) est obligatoire et fournie exclusivement par l'ICBC. Rendez-vous chez un courtier Autoplan pour souscrire ou transférer une assurance."
+        },
+        {
+          "en": "Bring your BC driver's licence (or foreign licence if within the 90-day window), vehicle registration, and the vehicle's VIN. If you are buying a used vehicle, the seller must transfer the registration and insurance at an Autoplan broker.",
+          "fr": "Apportez votre permis de conduire de la C.-B. (ou permis étranger si dans la fenêtre de 90 jours), l'immatriculation du véhicule et le NIV du véhicule."
+        },
+        {
+          "en": "Basic Autoplan covers third-party liability, accident benefits, and hit-and-run. Add optional coverage (collision, comprehensive) for full protection. Your driving history from your home country may reduce your premium — ask your broker about a driving record translation.",
+          "fr": "L'Autoplan de base couvre la responsabilité civile, les indemnités d'accident et les accidents avec délit de fuite. Ajoutez une couverture optionnelle pour une protection complète."
+        }
+      ],
+      "documents": [
+        "foreign_drivers_licence",
+        "vehicle_registration"
+      ],
+      "cost": {
+        "amount": 1000,
+        "currency": "CAD",
+        "note": "Basic Autoplan starts at ~$1,000/year; varies by vehicle, driving history, and coverage level."
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.icbc.com/autoplan/Pages/default.aspx"
+      },
+      "what_to_say": {
+        "en": "I recently moved to BC and need to get Autoplan insurance for my vehicle. I have a foreign driver's licence and would like to know if my driving history qualifies for a discount.",
+        "fr": "Je viens d'emménager en C.-B. et j'ai besoin d'une assurance Autoplan pour mon véhicule. J'ai un permis de conduire étranger et je voudrais savoir si mon historique de conduite me donne droit à un rabais."
+      },
+      "source_url": "https://www.icbc.com/autoplan/Pages/default.aspx",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "drivers_licence_conversion"
+      ],
+      "why_relevant": {
+        "en": "Driving without Autoplan insurance in BC is illegal and can result in fines, vehicle impoundment, and liability.",
+        "fr": "Conduire sans assurance Autoplan en C.-B. est illégal et peut entraîner des amendes, la saisie du véhicule et une responsabilité civile."
+      }
+    },
+    {
+      "key": "open_tfsa",
+      "module": "first_60_days",
+      "title": {
+        "en": "Open a Tax-Free Savings Account (TFSA)",
+        "fr": "Ouvrez un compte d'épargne libre d'impôt (CELI)"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 45,
+      "deadline_type": "whenever",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Ask your bank to open a TFSA once you have your SIN. You must be 18+ and a Canadian resident for tax purposes. Contribution room accumulates at $7,000/year (2024) from the year you turn 18 or become a resident.",
+          "fr": "Demandez à votre banque d'ouvrir un CELI une fois que vous avez votre NAS. Vous devez avoir 18 ans et être résident canadien aux fins de l'impôt."
+        },
+        {
+          "en": "A TFSA lets your investments grow tax-free. Use it for an emergency fund first, then for medium-term savings goals.",
+          "fr": "Un CELI permet à vos investissements de croître à l'abri de l'impôt. Utilisez-le d'abord pour un fonds d'urgence."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "office_or_online",
+        "official_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account.html"
+      },
+      "what_to_say": {
+        "en": "I am a new Canadian resident and would like to open a TFSA. Here is my SIN.",
+        "fr": "Je suis un nouveau résident canadien et je souhaite ouvrir un CELI. Voici mon NAS."
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "national_tax_id",
+        "bank_account"
+      ],
+      "why_relevant": {
+        "en": "A TFSA is the most tax-efficient savings vehicle for newcomers. Opening it early maximizes your contribution room.",
+        "fr": "Un CELI est le véhicule d'épargne le plus fiscalement avantageux pour les nouveaux arrivants."
+      }
+    },
+    {
+      "key": "credit_score_build",
+      "module": "first_30_days",
+      "title": {
+        "en": "Start building your Canadian credit history",
+        "fr": "Commencez à bâtir votre historique de crédit canadien"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "deadline_type": "whenever",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Apply for a secured credit card at your bank — you deposit $500–$2,000 as collateral and get a card with that limit. Use it for small purchases and pay the full balance every month.",
+          "fr": "Demandez une carte de crédit garantie à votre banque. Vous déposez 500 à 2 000 $ en garantie et obtenez une carte avec cette limite."
+        },
+        {
+          "en": "After 6–12 months of on-time payments, ask your bank to upgrade to an unsecured card and return your deposit. Check your credit score for free at Borrowell or Credit Karma.",
+          "fr": "Après 6 à 12 mois de paiements ponctuels, demandez à votre banque de passer à une carte non garantie. Vérifiez votre cote de crédit gratuitement sur Borrowell ou Credit Karma."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD",
+        "note": "Secured card deposit $500–$2,000 CAD (returned after upgrade)."
+      },
+      "where": {
+        "type": "office",
+        "official_url": "https://www.canada.ca/en/financial-consumer-agency/services/credit-reports-score/improve-credit-score.html"
+      },
+      "what_to_say": {
+        "en": "I am a newcomer with no Canadian credit history and would like to apply for a secured credit card.",
+        "fr": "Je suis un nouvel arrivant sans historique de crédit canadien et je souhaite demander une carte de crédit garantie."
+      },
+      "source_url": "https://www.canada.ca/en/financial-consumer-agency/services/credit-reports-score/improve-credit-score.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "bank_account"
+      ],
+      "why_relevant": {
+        "en": "Canadian credit history is required for renting an apartment, getting a phone plan, and eventually a mortgage.",
+        "fr": "L'historique de crédit canadien est requis pour louer un appartement, obtenir un forfait téléphonique et éventuellement un prêt hypothécaire."
+      }
+    },
+    {
+      "key": "bc_works_income_assistance",
+      "module": "first_30_days",
+      "title": {
+        "en": "Check eligibility for BC income assistance if needed",
+        "fr": "Vérifiez votre admissibilité à l'aide au revenu de la C.-B. si nécessaire"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 14,
+      "deadline_type": "whenever",
+      "priority": "low",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident"
+        ]
+      },
+      "steps": [
+        {
+          "en": "BC Works provides temporary income assistance to permanent residents who have no income and meet asset limits. Apply online at gov.bc.ca/income-assistance or visit a BC Employment and Assistance office.",
+          "fr": "BC Works fournit une aide au revenu temporaire aux résidents permanents sans revenu qui respectent les limites d'actifs."
+        },
+        {
+          "en": "You must be a BC resident, have a SIN, and meet financial eligibility criteria. Assistance includes a monthly shelter allowance and support rate.",
+          "fr": "Vous devez être résident de la C.-B., avoir un NAS et répondre aux critères d'admissibilité financière."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter",
+        "immigration_document_or_permit",
+        "proof_of_address_or_identity_confirmation"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance"
+      },
+      "what_to_say": {
+        "en": "I am a permanent resident with no current income and would like to apply for BC income assistance.",
+        "fr": "Je suis résident permanent sans revenu actuel et je souhaite faire une demande d'aide au revenu de la C.-B."
+      },
+      "source_url": "https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "national_tax_id"
+      ],
+      "why_relevant": {
+        "en": "If you have no income in your first weeks, BC Works can provide temporary financial support while you find employment.",
+        "fr": "Si vous n'avez pas de revenu dans vos premières semaines, BC Works peut fournir un soutien financier temporaire."
+      }
+    },
+    {
+      "key": "job_search_bc",
+      "module": "first_60_days",
+      "title": {
+        "en": "Register with WorkBC and start your job search",
+        "fr": "Inscrivez-vous à WorkBC et commencez votre recherche d'emploi"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "deadline_type": "whenever",
+      "priority": "high",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Register at workbc.ca to access free employment services: resume help, job matching, interview coaching, and sector-specific job boards. WorkBC centres are funded by the BC government and are free to use.",
+          "fr": "Inscrivez-vous sur workbc.ca pour accéder aux services d'emploi gratuits : aide au CV, jumelage d'emploi, coaching d'entretien et tableaux d'affichage sectoriels."
+        },
+        {
+          "en": "Update your LinkedIn profile with a Canadian phone number and BC address. Many BC employers use LinkedIn for hiring. Ask your settlement agency about newcomer job fairs in your sector.",
+          "fr": "Mettez à jour votre profil LinkedIn avec un numéro de téléphone canadien et une adresse en C.-B. De nombreux employeurs de la C.-B. utilisent LinkedIn pour le recrutement."
+        }
+      ],
+      "documents": [
+        "immigration_document_or_permit"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.workbc.ca"
+      },
+      "what_to_say": {
+        "en": "I am a newcomer to BC and would like to register for WorkBC employment services.",
+        "fr": "Je suis un nouvel arrivant en C.-B. et je souhaite m'inscrire aux services d'emploi WorkBC."
+      },
+      "source_url": "https://www.workbc.ca",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "national_tax_id",
+        "phone_sim_setup"
+      ],
+      "why_relevant": {
+        "en": "WorkBC provides free, government-funded employment support tailored to newcomers, including sector-specific job matching.",
+        "fr": "WorkBC fournit un soutien à l'emploi gratuit financé par le gouvernement, adapté aux nouveaux arrivants."
+      }
+    },
+    {
+      "key": "bc_id_or_drivers_abstract",
+      "module": "first_60_days",
+      "title": {
+        "en": "Obtain a driving record abstract from your home country",
+        "fr": "Obtenez un relevé de conduite de votre pays d'origine"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 30,
+      "deadline_type": "recommended",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "Contact your home country's motor vehicle authority to request an official driving record (abstract). Have it translated into English by a certified translator if it is not already in English or French.",
+          "fr": "Contactez l'autorité des véhicules automobiles de votre pays d'origine pour demander un relevé de conduite officiel. Faites-le traduire en anglais par un traducteur certifié si nécessaire."
+        },
+        {
+          "en": "Present the translated abstract to your ICBC Autoplan broker when getting insurance. A clean foreign driving record can significantly reduce your insurance premium.",
+          "fr": "Présentez le relevé traduit à votre courtier Autoplan ICBC lors de la souscription d'une assurance. Un bon dossier de conduite étranger peut réduire considérablement votre prime."
+        }
+      ],
+      "documents": [
+        "foreign_drivers_licence"
+      ],
+      "cost": {
+        "amount": 50,
+        "currency": "CAD",
+        "note": "Translation cost ~$50–$150 CAD depending on language and length."
+      },
+      "where": {
+        "type": "online",
+        "official_url": "https://www.icbc.com/autoplan/Pages/default.aspx"
+      },
+      "what_to_say": {
+        "en": "I have a foreign driving record and would like to know how to apply it to reduce my ICBC insurance premium.",
+        "fr": "J'ai un dossier de conduite étranger et je voudrais savoir comment l'appliquer pour réduire ma prime d'assurance ICBC."
+      },
+      "source_url": "https://www.icbc.com/autoplan/Pages/default.aspx",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "drivers_licence_conversion"
+      ],
+      "why_relevant": {
+        "en": "A translated driving abstract can save hundreds of dollars per year on ICBC insurance by recognizing your foreign driving experience.",
+        "fr": "Un relevé de conduite traduit peut économiser des centaines de dollars par an sur l'assurance ICBC."
+      }
+    },
+    {
+      "key": "rrsp_contribution",
+      "module": "first_90_days",
+      "title": {
+        "en": "Understand your RRSP and start contributing",
+        "fr": "Comprenez votre REER et commencez à cotiser"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 75,
+      "deadline_type": "whenever",
+      "priority": "low",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "An RRSP (Registered Retirement Savings Plan) lets you deduct contributions from your taxable income. Contribution room is 18% of your previous year's earned income, up to $31,560 (2024). Room accumulates from the year you file your first return.",
+          "fr": "Un REER vous permet de déduire les cotisations de votre revenu imposable. La limite de cotisation est de 18 % du revenu gagné de l'année précédente, jusqu'à 31 560 $ (2024)."
+        },
+        {
+          "en": "Open an RRSP at your bank or a discount brokerage (Questrade, Wealthsimple). Contribute before the March 1 deadline each year to deduct from the previous tax year.",
+          "fr": "Ouvrez un REER à votre banque ou chez un courtier à escompte. Cotisez avant le 1er mars chaque année pour déduire de l'année fiscale précédente."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter"
+      ],
+      "cost": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "where": {
+        "type": "office_or_online",
+        "official_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/registered-retirement-savings-plan-rrsp.html"
+      },
+      "what_to_say": {
+        "en": "I am a new Canadian resident and would like to open an RRSP account.",
+        "fr": "Je suis un nouveau résident canadien et je souhaite ouvrir un compte REER."
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/registered-retirement-savings-plan-rrsp.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "first_tax_return",
+        "bank_account"
+      ],
+      "why_relevant": {
+        "en": "RRSP contributions reduce your taxable income. Starting early maximizes compound growth and tax savings over time.",
+        "fr": "Les cotisations REER réduisent votre revenu imposable. Commencer tôt maximise la croissance composée et les économies d'impôt."
+      }
+    },
+    {
+      "key": "dental_vision_insurance",
+      "module": "first_60_days",
+      "title": {
+        "en": "Get dental and vision insurance coverage",
+        "fr": "Souscrivez une assurance dentaire et visuelle"
+      },
+      "anchor": "arrival_date",
+      "due_offset_days": 45,
+      "deadline_type": "whenever",
+      "priority": "medium",
+      "eligibility": {
+        "statuses": [
+          "just_arrived",
+          "settled"
+        ],
+        "permit_types": [
+          "permanent_resident",
+          "work_permit",
+          "open_work_permit",
+          "study_permit"
+        ]
+      },
+      "steps": [
+        {
+          "en": "MSP does not cover dental or vision care. If your employer offers a group benefits plan, enrol within 31 days of your start date to avoid a medical questionnaire. Check your offer letter for details.",
+          "fr": "Le MSP ne couvre pas les soins dentaires ou visuels. Si votre employeur offre un régime d'avantages sociaux collectifs, inscrivez-vous dans les 31 jours suivant votre date d'entrée en poste."
+        },
+        {
+          "en": "If you have no employer coverage, compare individual plans from Sun Life, Manulife, or Blue Cross. The Canadian Dental Care Plan (CDCP) provides free or reduced-cost dental care for eligible residents with a family income under $90,000.",
+          "fr": "Si vous n'avez pas de couverture d'employeur, comparez les régimes individuels de Sun Life, Manulife ou Blue Cross. Le Régime canadien de soins dentaires (RCSD) offre des soins dentaires gratuits ou à coût réduit pour les résidents admissibles."
+        }
+      ],
+      "documents": [
+        "sin_card_or_letter"
+      ],
+      "cost": {
+        "amount": 80,
+        "currency": "CAD",
+        "note": "Individual dental/vision plans from ~$80/month CAD; employer plans vary."
+      },
+      "where": {
+        "type": "online_or_office",
+        "official_url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html"
+      },
+      "what_to_say": {
+        "en": "I am a new employee and would like to enrol in the company dental and vision benefits plan.",
+        "fr": "Je suis un nouvel employé et je souhaite m'inscrire au régime d'avantages sociaux dentaires et visuels de l'entreprise."
+      },
+      "source_url": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan.html",
+      "verified_on": "2025-01-15",
+      "prerequisites": [
+        "health_coverage_msp"
+      ],
+      "why_relevant": {
+        "en": "Dental and vision costs in Canada are high without insurance. A single dental procedure can cost $500–$2,000 CAD out of pocket.",
+        "fr": "Les coûts dentaires et visuels au Canada sont élevés sans assurance. Une seule procédure dentaire peut coûter 500 à 2 000 $ CAD."
+      }
+    }
+  ]
+}
