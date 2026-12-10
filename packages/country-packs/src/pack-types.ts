@@ -28,6 +28,8 @@ export interface PackItem {
   what_to_say: { en: string; fr?: string };
   source_url: string;
   verified_on: string;
+  prerequisites?: string[];
+  why_relevant?: { en: string; fr?: string };
 }
 
 export interface Pack {

@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import { useOnboarding } from '@/features/onboarding/useOnboarding';
 import WelcomeScreen from '@/features/onboarding/WelcomeScreen';
+import SettlementPlan from '@/features/onboarding/SettlementPlan';
 import { CountryStep, RegionStep, BcRegionStep, StatusStep, ArrivalStep, PermitStep, ChildStep, JobStartStep } from '@/features/onboarding/steps';
 import { t } from '@/i18n';
 
@@ -24,6 +25,7 @@ const STEP_ICONS: Record<string, string> = {
   permit:     '📄',
   child:      '👶',
   job_start:  '💼',
+  plan:       '📋',
 };
 
 // ─── Animated progress bar ────────────────────────────────────────────────────
@@ -133,6 +135,7 @@ export default function OnboardingScreen() {
         {step === 'permit'    && <PermitStep    {...stepProps.permit}    />}
         {step === 'child'     && <ChildStep     {...stepProps.child}     />}
         {step === 'job_start' && <JobStartStep  {...stepProps.job_start} />}
+        {step === 'plan'      && <SettlementPlan onContinue={next} />}
       </Animated.View>
 
       {/* ── Footer actions ── */}

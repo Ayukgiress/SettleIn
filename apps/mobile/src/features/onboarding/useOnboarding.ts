@@ -32,7 +32,8 @@ type OnboardingStep =
   | "arrival"
   | "permit"
   | "child"
-  | "job_start";
+  | "job_start"
+  | "plan";
 
 const QUESTION_STEPS: OnboardingStep[] = [
   "country",
@@ -43,6 +44,7 @@ const QUESTION_STEPS: OnboardingStep[] = [
   "permit",
   "child",
   "job_start",
+  "plan",
 ];
 const STEPS: OnboardingStep[] = ["welcome", ...QUESTION_STEPS];
 
@@ -129,6 +131,8 @@ export function useOnboarding() {
         return true; // yes/no — always valid
       case "job_start":
         return true; // optional — skip is valid
+      case "plan":
+        return true; // preview — always valid
     }
   })();
 

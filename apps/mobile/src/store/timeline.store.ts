@@ -15,6 +15,8 @@ export interface TimelineEntry {
   dueDate: string;
   dayOffset: number;
   deadlineType: 'hard' | 'recommended' | 'whenever';
+  prerequisites?: string[];
+  whyRelevant?: string;
 }
 
 type TimelineStatus = 'idle' | 'loading' | 'success' | 'error';

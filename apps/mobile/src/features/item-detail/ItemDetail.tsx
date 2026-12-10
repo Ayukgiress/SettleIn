@@ -105,6 +105,7 @@ export default function ItemDetail() {
   const fetchPack       = usePackStore((s) => s.fetchPack);
   const timelineStatus  = useTimelineStore((s) => s.status);
   const items           = useTimelineStore((s) => s.items);
+  const allPackItems    = caBcPack.items;
   const documentStatuses = useTimelineStore((s) => s.documentStatuses);
   const updateItemStatus = useTimelineStore((s) => s.updateItemStatus);
   const setDocumentStatus = useTimelineStore((s) => s.setDocumentStatus);
@@ -145,6 +146,18 @@ export default function ItemDetail() {
   const entry = items.find((i) => i.key === key);
   const currentStatus = entry?.status ?? 'pending';
 
+  // Dependency helpers
+  const localPackItem = allPackItems.find((p) => p.key === key);
+  const prerequisites = localPackItem?.prerequisites ?? [];
+  const dependents = allPackItems.filter((p) => p.prerequisites?.includes(key ?? ''));
+  const prereqEntries = prerequisites.map((pKey) => ({
+    key: pKey,
+    title: allPackItems.find((p) => p.key === pKey)?.title.en ?? pKey,
+    status: items.find((i) => i.key === pKey)?.status ?? 'pending',
+  }));
+  const blockedPrereqs = prereqEntries.filter((p) => p.status !== 'completed');
+  const outOfSequence = blockedPrereqs.length > 0 && currentStatus !== 'completed';
+
   const [copied, setCopied] = useState(false);
   const [calAdded, setCalAdded] = useState(false);
 
@@ -161,7 +174,7 @@ export default function ItemDetail() {
     start.setHours(9, 0, 0, 0);
     const end = new Date(start.getTime() + 60 * 60 * 1000);
     await Calendar.createEventAsync(defaultCal.id, {
-      title,
+      title: title.text,
       startDate: start,
       endDate: end,
       notes: `SettleIn checklist item: ${title.text}`,
@@ -348,6 +361,30 @@ export default function ItemDetail() {
           </View>
         )}
 
+        {/* ── Out-of-sequence warning ── */}
+        {outOfSequence && (
+          <View style={s.seqWarning}>
+            <Text style={s.seqWarningTitle}>⚠️  Complete these first</Text>
+            {blockedPrereqs.map((p) => (
+              <TouchableOpacity key={p.key} onPress={() => router.push(`/item/${p.key}`)} activeOpacity={0.7}>
+                <Text style={s.seqWarningItem}>→ {p.title}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+
+        {/* ── Why this is relevant ── */}
+        {localPackItem?.why_relevant && (
+          <>
+            <SectionHead label="Why this matters now" />
+            <View style={[s.card, s.whyCard]}>
+              <Text style={s.whyText}>
+                {packText(localPackItem.why_relevant, language).text}
+              </Text>
+            </View>
+          </>
+        )}
+
         {/* ── What to say ── */}
         <SectionHead label="What to say at the counter" />
         <View style={[s.card, s.phraseCard]}>
@@ -456,6 +493,49 @@ export default function ItemDetail() {
             {calAdded ? '✓ Added to Calendar' : '📅 Add Appointment to Calendar'}
           </Text>
         </TouchableOpacity>
+
+        {/* ── Before / After this ── */}
+        {prereqEntries.length > 0 && (
+          <>
+            <SectionHead label="Before this" count={prereqEntries.length} />
+            <View style={s.card}>
+              {prereqEntries.map((p, i) => (
+                <TouchableOpacity
+                  key={p.key}
+                  style={[s.depRow, i < prereqEntries.length - 1 && s.depRowBorder]}
+                  onPress={() => router.push(`/item/${p.key}`)}
+                  activeOpacity={0.75}
+                >
+                  <View style={[s.depDot, { backgroundColor: p.status === 'completed' ? colors.success : colors.border }]} />
+                  <Text style={[s.depLabel, p.status === 'completed' && s.depLabelDone]}>{p.title}</Text>
+                  <Text style={s.depChevron}>›</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </>
+        )}
+        {dependents.length > 0 && (
+          <>
+            <SectionHead label="After this" count={dependents.length} />
+            <View style={s.card}>
+              {dependents.map((d, i) => {
+                const depEntry = items.find((it) => it.key === d.key);
+                return (
+                  <TouchableOpacity
+                    key={d.key}
+                    style={[s.depRow, i < dependents.length - 1 && s.depRowBorder]}
+                    onPress={() => router.push(`/item/${d.key}`)}
+                    activeOpacity={0.75}
+                  >
+                    <View style={[s.depDot, { backgroundColor: depEntry?.status === 'completed' ? colors.success : colors.primaryLight }]} />
+                    <Text style={s.depLabel}>{d.title.en}</Text>
+                    <Text style={s.depChevron}>›</Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          </>
+        )}
 
         {/* ── Source / verified ── */}
         <View style={s.sourceCard}>
@@ -699,6 +779,31 @@ const s = StyleSheet.create({
   },
   sourceText: { ...typography.caption, color: colors.success, fontWeight: '600' },
   sourceLink: { ...typography.caption, color: colors.primary, fontWeight: '600' },
+
+  // Sequence warning
+  seqWarning: {
+    backgroundColor: colors.warningLight,
+    borderRadius: 12, padding: spacing.md,
+    marginBottom: spacing.md,
+    borderWidth: 1, borderColor: colors.warning,
+  },
+  seqWarningTitle: { ...typography.label, color: colors.warning, marginBottom: spacing.xs },
+  seqWarningItem: { ...typography.bodySmall, color: colors.text, marginTop: 4, fontWeight: '500' },
+
+  // Why relevant
+  whyCard: { backgroundColor: colors.primaryFaint ?? colors.primaryLight, borderColor: colors.primary + '30' },
+  whyText: { ...typography.body, color: colors.text, lineHeight: 22, padding: spacing.md },
+
+  // Dependencies
+  depRow: {
+    flexDirection: 'row', alignItems: 'center',
+    paddingHorizontal: spacing.md, paddingVertical: 14, gap: spacing.sm,
+  },
+  depRowBorder: { borderBottomWidth: 1, borderBottomColor: colors.border },
+  depDot: { width: 10, height: 10, borderRadius: 5, flexShrink: 0 },
+  depLabel: { ...typography.body, color: colors.text, flex: 1 },
+  depLabelDone: { color: colors.textMuted, textDecorationLine: 'line-through' },
+  depChevron: { fontSize: 20, color: colors.border, fontWeight: '300' },
 
   // States
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
