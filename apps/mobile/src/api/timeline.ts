@@ -10,6 +10,7 @@ export interface TimelineItemResponse {
   priority: number;
   status: 'not_started' | 'in_progress' | 'done';
   isOverdue: boolean;
+  deadlineType: 'hard' | 'recommended' | 'whenever';
   clientUpdatedAt: string;
 }
 

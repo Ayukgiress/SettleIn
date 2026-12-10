@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'expo-router';
 import { useOnboarding } from '@/features/onboarding/useOnboarding';
 import WelcomeScreen from '@/features/onboarding/WelcomeScreen';
-import { CountryStep, RegionStep, StatusStep, ArrivalStep, PermitStep } from '@/features/onboarding/steps';
+import { CountryStep, RegionStep, BcRegionStep, StatusStep, ArrivalStep, PermitStep, ChildStep, JobStartStep } from '@/features/onboarding/steps';
 import { t } from '@/i18n';
 
 const NAVY  = '#1E3A8A';
@@ -16,11 +16,14 @@ const BLUE  = '#2563EB';
 const WHITE = '#FFFFFF';
 
 const STEP_ICONS: Record<string, string> = {
-  country: '🌍',
-  region:  '📍',
-  status:  '🛬',
-  arrival: '📅',
-  permit:  '📄',
+  country:    '🌍',
+  region:     '📍',
+  bc_region:  '🗺️',
+  status:     '🛬',
+  arrival:    '📅',
+  permit:     '📄',
+  child:      '👶',
+  job_start:  '💼',
 };
 
 // ─── Animated progress bar ────────────────────────────────────────────────────
@@ -54,9 +57,12 @@ export default function OnboardingScreen() {
     loading, error, back, next, canNext,
     country, setCountry, currentRegions,
     region, setRegion,
+    bcSubRegion, setBcSubRegion, BC_SUB_REGIONS,
     status, setStatus,
     arrivalDate, setArrivalDate,
     permitType, setPermitType,
+    hasChild, setHasChild,
+    jobStartDate, setJobStartDate,
   } = useOnboarding();
 
   const router = useRouter();
@@ -77,15 +83,18 @@ export default function OnboardingScreen() {
   }
 
   const stepProps: Record<string, any> = {
-    country: { selected: country,    onSelect: setCountry },
-    region:  { selected: region,     onSelect: setRegion, options: currentRegions },
-    status:  { selected: status,     onSelect: setStatus },
+    country:   { selected: country,      onSelect: setCountry },
+    region:    { selected: region,       onSelect: setRegion, options: currentRegions },
+    bc_region: { selected: bcSubRegion,  onSelect: setBcSubRegion },
+    status:    { selected: status,       onSelect: setStatus },
     arrival: {
       value: arrivalDate, onValue: setArrivalDate,
       label:  status === 'abroad' ? t('onboarding.steps.arrival.planned') : t('onboarding.steps.arrival.date'),
       helper: t('onboarding.steps.arrival.helper'),
     },
-    permit:  { selected: permitType, onSelect: setPermitType },
+    permit:    { selected: permitType,   onSelect: setPermitType },
+    child:     { value: hasChild,        onChange: setHasChild },
+    job_start: { value: jobStartDate,    onValue: setJobStartDate },
   };
 
   const isLast = questionIndex === totalSteps;
@@ -116,11 +125,14 @@ export default function OnboardingScreen() {
           </View>
         ) : null}
 
-        {step === 'country' && <CountryStep {...stepProps.country} />}
-        {step === 'region'  && <RegionStep  {...stepProps.region}  />}
-        {step === 'status'  && <StatusStep  {...stepProps.status}  />}
-        {step === 'arrival' && <ArrivalStep {...stepProps.arrival} />}
-        {step === 'permit'  && <PermitStep  {...stepProps.permit}  />}
+        {step === 'country'   && <CountryStep   {...stepProps.country}   />}
+        {step === 'region'    && <RegionStep    {...stepProps.region}    />}
+        {step === 'bc_region' && <BcRegionStep  {...stepProps.bc_region} />}
+        {step === 'status'    && <StatusStep    {...stepProps.status}    />}
+        {step === 'arrival'   && <ArrivalStep   {...stepProps.arrival}   />}
+        {step === 'permit'    && <PermitStep    {...stepProps.permit}    />}
+        {step === 'child'     && <ChildStep     {...stepProps.child}     />}
+        {step === 'job_start' && <JobStartStep  {...stepProps.job_start} />}
       </Animated.View>
 
       {/* ── Footer actions ── */}

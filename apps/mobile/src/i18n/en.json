@@ -11,8 +11,8 @@
         "timelineBody": "Steps, deadlines, and official sources based on your region, arrival date, and permit type.",
         "verified": "General information only, not legal advice",
         "verifiedBody": "Every answer and checklist item cites an official government source with a verified date.",
-        "private": "Your data stays on your device",
-        "privateBody": "Progress is stored locally and synced only when you sign in."
+        "private": "Your data stays private",
+        "privateBody": "Your checklist and profile sync to our servers when you sign in. Chat history is stored and reloaded across sessions. You can delete everything from Settings."
       }
     },
     "tagline": "Your first 90 days in a new country — clear, timely, and verified.",
@@ -77,6 +77,15 @@
           "visitor": "Visitor",
           "other": "Other"
         }
+      },
+      "bc_region": {
+        "title": "Which part of BC are you in?"
+      },
+      "child": {
+        "title": "Do you have a school-age child?"
+      },
+      "job_start": {
+        "title": "Do you have a job start date?"
       },
       "language": {
         "title": "Choose your language",
@@ -220,7 +229,7 @@
     "point1Heading": "Your profile and checklist",
     "point1Body": "Stored locally on your device and synced to our servers only when you are signed in. Used solely to generate and track your 90-day timeline.",
     "point2Heading": "Chat questions",
-    "point2Body": "Sent to our servers to generate answers from verified sources. We never store the content of your messages beyond the current session.",
+    "point2Body": "Sent to our servers to generate answers from verified sources. Messages are stored so you can reload your conversation history. Account deletion removes all chat logs.",
     "point3Heading": "Analytics",
     "point3Body": "We count anonymous events (e.g. \"onboarding completed\") to improve the app. No personal data or message content is ever included.",
     "point4Heading": "No selling, no ads",

@@ -11,7 +11,7 @@ export function useTimeline() {
   const today = startOfDay(new Date());
 
   const overdue = items.filter(
-    (item) => item.status !== 'completed' && new Date(item.dueDate) < today,
+    (item) => item.status !== 'completed' && item.deadlineType === 'hard' && new Date(item.dueDate) < today,
   );
   const dueSoon = items.filter(
     (item) =>
@@ -20,7 +20,10 @@ export function useTimeline() {
       daysBetween(today, new Date(item.dueDate)) <= 7,
   );
   const upcoming = items.filter(
-    (item) => item.status !== 'completed' && daysBetween(today, new Date(item.dueDate)) > 7,
+    (item) =>
+      item.status !== 'completed' &&
+      (item.deadlineType !== 'hard' || new Date(item.dueDate) >= today) &&
+      daysBetween(today, new Date(item.dueDate)) > 7,
   );
   const done = items.filter((item) => item.status === 'completed');
 

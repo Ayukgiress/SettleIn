@@ -18,6 +18,7 @@ export interface PackItem {
   title: { en: string; fr?: string };
   anchor: string;
   due_offset_days: number;
+  deadline_type: 'hard' | 'recommended' | 'whenever';
   priority: 'high' | 'medium' | 'low';
   eligibility: { statuses: string[]; permit_types: string[] };
   steps: { en: string; fr?: string }[];

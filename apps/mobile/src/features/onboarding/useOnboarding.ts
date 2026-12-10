@@ -19,9 +19,9 @@ function detectPhoneLanguage(): 'en' | 'fr' {
   return locale.startsWith('fr') ? 'fr' : 'en';
 }
 
-type OnboardingStep = 'welcome' | 'country' | 'region' | 'status' | 'arrival' | 'permit';
+type OnboardingStep = 'welcome' | 'country' | 'region' | 'bc_region' | 'status' | 'arrival' | 'permit' | 'child' | 'job_start';
 
-const QUESTION_STEPS: OnboardingStep[] = ['country', 'region', 'status', 'arrival', 'permit'];
+const QUESTION_STEPS: OnboardingStep[] = ['country', 'region', 'bc_region', 'status', 'arrival', 'permit', 'child', 'job_start'];
 const STEPS: OnboardingStep[] = ['welcome', ...QUESTION_STEPS];
 
 const COUNTRIES = [
@@ -31,15 +31,20 @@ const COUNTRIES = [
 type CountryId = typeof COUNTRIES[number]['id'];
 
 const REGIONS_BY_COUNTRY: Record<CountryId, { id: string; label: string }[]> = {
+  // ON and AB hidden until their packs are trusted
   CA: [
     { id: 'BC', label: 'British Columbia' },
-    { id: 'ON', label: 'Ontario' },
-    { id: 'AB', label: 'Alberta' },
   ],
 };
 
-// Keep REGIONS for backward compat with existing BC sub-region display
 const REGIONS = REGIONS_BY_COUNTRY.CA;
+
+const BC_SUB_REGIONS: { id: string; label: string }[] = [
+  { id: 'lower-mainland', label: 'Vancouver & Lower Mainland' },
+  { id: 'vancouver-island', label: 'Vancouver Island' },
+  { id: 'interior', label: 'Interior BC' },
+  { id: 'northern', label: 'Northern BC' },
+];
 
 const STATUSES: { id: ArrivalStatus; label: string }[] = [
   { id: 'abroad', label: "I'm still abroad" },
@@ -63,9 +68,12 @@ export function useOnboarding() {
   const [stepIndex, setStepIndex] = useState(() => consentGiven ? 1 : 0);
   const [country, setCountry] = useState<CountryId>('CA');
   const [region, setRegion] = useState('');
+  const [bcSubRegion, setBcSubRegion] = useState('');
   const [status, setStatus] = useState<ArrivalStatus>('abroad');
   const [arrivalDate, setArrivalDate] = useState('');
   const [permitType, setPermitType] = useState<PermitType>('work_permit');
+  const [hasChild, setHasChild] = useState(false);
+  const [jobStartDate, setJobStartDate] = useState('');
   const [language, setLanguage] = useState<'en' | 'fr'>(detectPhoneLanguage);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -79,18 +87,15 @@ export function useOnboarding() {
 
   const canNext = (() => {
     switch (step) {
-      case 'welcome':
-        return true;
-      case 'country':
-        return COUNTRIES.some((c) => c.id === country);
-      case 'region':
-        return currentRegions.some((r) => r.id === region);
-      case 'status':
-        return STATUSES.some((s) => s.id === status);
-      case 'arrival':
-        return DATE_REGEX.test(arrivalDate) && !isNaN(new Date(arrivalDate).getTime());
-      case 'permit':
-        return PERMITS.some((p) => p.id === permitType);
+      case 'welcome':    return true;
+      case 'country':    return COUNTRIES.some((c) => c.id === country);
+      case 'region':     return currentRegions.some((r) => r.id === region);
+      case 'bc_region':  return region !== 'BC' || BC_SUB_REGIONS.some((r) => r.id === bcSubRegion);
+      case 'status':     return STATUSES.some((s) => s.id === status);
+      case 'arrival':    return DATE_REGEX.test(arrivalDate) && !isNaN(new Date(arrivalDate).getTime());
+      case 'permit':     return PERMITS.some((p) => p.id === permitType);
+      case 'child':      return true; // yes/no — always valid
+      case 'job_start':  return true; // optional — skip is valid
     }
   })();
 
@@ -117,10 +122,11 @@ export function useOnboarding() {
       if (!user) throw new Error('Not signed in');
 
       await updateProfile({
-        destinationRegion: region,
-        status: status === 'just_arrived' ? 'worker' : status === 'settled' ? 'resident' : 'visitor',
+        destinationRegion: region === 'BC' && bcSubRegion ? `BC-${bcSubRegion}` : region,
+        status,
         arrivalDate,
-        permitType: permitType === 'pr' ? 'pr_card' : permitType === 'open_work_permit' ? 'work_permit' : permitType as string,
+        permitType,
+        jobStartDate: jobStartDate || undefined,
       });
 
       const profile: UserProfile = {
@@ -128,7 +134,7 @@ export function useOnboarding() {
         email: user.email,
         name: user.name ?? '',
         country,
-        region,
+        region: region === 'BC' && bcSubRegion ? `BC-${bcSubRegion}` : region,
         arrivalDate: arrivalDate || null,
         status,
         permitType,
@@ -163,12 +169,19 @@ export function useOnboarding() {
     currentRegions,
     region,
     setRegion,
+    bcSubRegion,
+    setBcSubRegion,
+    BC_SUB_REGIONS,
     status,
     setStatus,
     arrivalDate,
     setArrivalDate,
     permitType,
     setPermitType,
+    hasChild,
+    setHasChild,
+    jobStartDate,
+    setJobStartDate,
     COUNTRIES,
     REGIONS,
     STATUSES,

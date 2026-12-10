@@ -204,6 +204,86 @@ export function PermitStep({ selected, onSelect }: { selected: PermitType; onSel
   );
 }
 
+export function BcRegionStep({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
+  const options: Option[] = [
+    { id: 'lower-mainland',   key: 'onboarding.steps.region.options.lower-mainland' },
+    { id: 'vancouver-island', key: 'onboarding.steps.region.options.vancouver-island' },
+    { id: 'interior',         key: 'onboarding.steps.region.options.interior' },
+    { id: 'northern',         key: 'onboarding.steps.region.options.northern' },
+  ];
+  return (
+    <ScrollView contentContainerStyle={ss.list} showsVerticalScrollIndicator={false}>
+      {options.map((o) => (
+        <OptionCard key={o.id} option={o} selected={selected === o.id} onPress={() => onSelect(o.id)} />
+      ))}
+    </ScrollView>
+  );
+}
+
+export function ChildStep({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <ScrollView contentContainerStyle={ss.list} showsVerticalScrollIndicator={false}>
+      {[
+        { id: 'yes', label: 'Yes — I have a child aged 5–16' },
+        { id: 'no',  label: 'No' },
+      ].map((o) => {
+        const sel = o.id === 'yes' ? value : !value;
+        return (
+          <TouchableOpacity
+            key={o.id}
+            style={[cs.card, sel && cs.cardSelected]}
+            onPress={() => onChange(o.id === 'yes')}
+            activeOpacity={0.7}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: sel }}
+            accessibilityLabel={o.label}
+          >
+            <View style={cs.cardInner}>
+              <View style={[cs.radio, sel && cs.radioSelected]}>
+                {sel && <View style={cs.radioDot} />}
+              </View>
+              <Text style={[cs.label, sel && cs.labelSelected]}>{o.label}</Text>
+            </View>
+          </TouchableOpacity>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
+export function JobStartStep({ value, onValue }: { value: string; onValue: (v: string) => void }) {
+  const [showPicker, setShowPicker] = useState(false);
+  const date = value && !isNaN(new Date(value).getTime()) ? new Date(value) : new Date();
+
+  const handleChange = (_: unknown, selected?: Date) => {
+    if (Platform.OS === 'android') setShowPicker(false);
+    if (selected) onValue(selected.toISOString().slice(0, 10));
+  };
+
+  return (
+    <ScrollView contentContainerStyle={ss.list} showsVerticalScrollIndicator={false}>
+      <Text style={ss.fieldLabel}>Job start date (optional)</Text>
+      <Text style={ss.helper}>If you have a job offer, enter your start date. This helps us schedule work-related tasks at the right time. Skip if not applicable.</Text>
+      <TouchableOpacity style={ss.dateBtn} onPress={() => setShowPicker(true)} activeOpacity={0.75}>
+        <Text style={[ss.dateBtnText, !value && ss.dateBtnPlaceholder]}>
+          {value || 'Skip — no job offer yet'}
+        </Text>
+        <Text style={ss.dateIcon}>📅</Text>
+      </TouchableOpacity>
+      {(showPicker || Platform.OS === 'ios') && (
+        <DateTimePicker
+          value={date}
+          mode="date"
+          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+          onChange={handleChange}
+          minimumDate={new Date()}
+          maximumDate={new Date(Date.now() + 365 * 86400000)}
+        />
+      )}
+    </ScrollView>
+  );
+}
+
 const ss = StyleSheet.create({
   list:        { padding: 16, paddingTop: 12 },
   countryFlag: { fontSize: 22, marginRight: 4 },

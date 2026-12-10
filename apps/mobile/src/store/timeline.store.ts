@@ -14,6 +14,7 @@ export interface TimelineEntry {
   status: ItemStatus;
   dueDate: string;
   dayOffset: number;
+  deadlineType: 'hard' | 'recommended' | 'whenever';
 }
 
 type TimelineStatus = 'idle' | 'loading' | 'success' | 'error';
@@ -110,6 +111,9 @@ export const useTimelineStore = create<TimelineState>()(
               status: item.status === 'done' ? 'completed' as const : item.status === 'in_progress' ? 'in_progress' as const : 'pending' as const,
               dueDate: item.dueDate,
               dayOffset: 0,
+              deadlineType: (['hard', 'recommended', 'whenever'].includes(item.deadlineType as string)
+                ? item.deadlineType as 'hard' | 'recommended' | 'whenever'
+                : 'recommended'),
             })),
             lastSyncedAt: response.serverTime,
             status: 'success',
