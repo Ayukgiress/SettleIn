@@ -78,6 +78,15 @@
           "other": "Autre"
         }
       },
+      "bc_region": {
+        "title": "Quelle partie de la C.-B. habitez-vous?"
+      },
+      "child": {
+        "title": "Avez-vous un enfant d'âge scolaire?"
+      },
+      "job_start": {
+        "title": "Avez-vous une date de début d'emploi?"
+      },
       "language": {
         "title": "Choisissez votre langue",
         "options": {

@@ -1,4 +1,6 @@
 import { useTimelineScreen } from "@/hooks/useTimeline";
+import { useCelebrations, type CelebrationEvent } from "@/hooks/useCelebrations";
+import { CelebrationToast } from "@/components/CelebrationToast";
 import { t } from "@/i18n";
 import { formatDateISO } from "@/lib/dates";
 import { useAuthStore } from "@/store/auth.store";
@@ -498,6 +500,9 @@ export default function TimelineScreen() {
   const profile = useProfileStore((s) => s.profile);
   const authUser = useAuthStore((s) => s.user);
   const [filter, setFilter] = useState<Filter>("all");
+  const [celebration, setCelebration] = useState<CelebrationEvent | null>(null);
+
+  useCelebrations((event) => setCelebration(event));
 
   const {
     groups,
@@ -612,6 +617,7 @@ export default function TimelineScreen() {
 
   return (
     <View style={s.screen}>
+      <CelebrationToast event={celebration} onDismiss={() => setCelebration(null)} />
       {/* ── Navy header band ── */}
       <SafeAreaView edges={["top"]} style={s.headerBand}>
         <Animated.View style={headerStyle}>

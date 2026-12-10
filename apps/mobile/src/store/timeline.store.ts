@@ -1,8 +1,8 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-export type ItemStatus = 'pending' | 'in_progress' | 'completed';
+export type ItemStatus = "pending" | "in_progress" | "completed";
 
 export interface TimelineEntry {
   key: string;
@@ -10,16 +10,16 @@ export interface TimelineEntry {
   titleFr?: string;
   description: string;
   category: string;
-  priority: 'high' | 'medium' | 'low';
+  priority: "high" | "medium" | "low";
   status: ItemStatus;
   dueDate: string;
   dayOffset: number;
-  deadlineType: 'hard' | 'recommended' | 'whenever';
+  deadlineType?: "hard" | "recommended" | "whenever";
   prerequisites?: string[];
   whyRelevant?: string;
 }
 
-type TimelineStatus = 'idle' | 'loading' | 'success' | 'error';
+type TimelineStatus = "idle" | "loading" | "success" | "error";
 
 export interface DocumentUploadOutboxItem {
   id: string;
@@ -63,7 +63,7 @@ export const useTimelineStore = create<TimelineState>()(
       documentStatuses: {},
       documentAttachments: {},
       documentUploadOutbox: [],
-      status: 'idle',
+      status: "idle",
       error: null,
       setItems: (items) => set({ items }),
       updateItemStatus: (key, status) =>
@@ -81,7 +81,10 @@ export const useTimelineStore = create<TimelineState>()(
         })),
       setDocumentAttachment: (itemKey, docKey, uri) =>
         set((state) => ({
-          documentAttachments: { ...state.documentAttachments, [`${itemKey}:${docKey}`]: uri },
+          documentAttachments: {
+            ...state.documentAttachments,
+            [`${itemKey}:${docKey}`]: uri,
+          },
         })),
       removeDocumentAttachment: (itemKey, docKey) =>
         set((state) => {
@@ -90,47 +93,68 @@ export const useTimelineStore = create<TimelineState>()(
           return { documentAttachments: next };
         }),
       enqueueDocumentUpload: (item) =>
-        set((state) => ({ documentUploadOutbox: [...state.documentUploadOutbox, item] })),
+        set((state) => ({
+          documentUploadOutbox: [...state.documentUploadOutbox, item],
+        })),
       dequeueDocumentUpload: (id) =>
-        set((state) => ({ documentUploadOutbox: state.documentUploadOutbox.filter((i) => i.id !== id) })),
+        set((state) => ({
+          documentUploadOutbox: state.documentUploadOutbox.filter(
+            (i) => i.id !== id,
+          ),
+        })),
       setLastSyncedAt: (iso: string | null) => set({ lastSyncedAt: iso }),
       setStatus: (status, error) => set({ status, error }),
       setHasHydrated: (hydrated) => set({ _hasHydrated: hydrated }),
       fetchTimeline: async () => {
-        set({ status: 'loading', error: null });
+        set({ status: "loading", error: null });
         try {
-          const { getTimeline } = await import('../api/timeline');
+          const { getTimeline } = await import("../api/timeline");
           const response = await getTimeline();
           const formatTitle = (raw: string) =>
-            raw.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+            raw.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
           set({
             items: response.items.map((item) => ({
               key: item.itemKey,
-              title: item.title?.includes('_') ? formatTitle(item.title) : item.title,
+              title: item.title?.includes("_")
+                ? formatTitle(item.title)
+                : item.title,
               description: item.summary,
-              category: '',
-              priority: item.priority >= 3 ? 'high' as const : item.priority === 2 ? 'medium' as const : 'low' as const,
-              status: item.status === 'done' ? 'completed' as const : item.status === 'in_progress' ? 'in_progress' as const : 'pending' as const,
+              category: "",
+              priority:
+                item.priority >= 3
+                  ? ("high" as const)
+                  : item.priority === 2
+                    ? ("medium" as const)
+                    : ("low" as const),
+              status:
+                item.status === "done"
+                  ? ("completed" as const)
+                  : item.status === "in_progress"
+                    ? ("in_progress" as const)
+                    : ("pending" as const),
               dueDate: item.dueDate,
               dayOffset: 0,
-              deadlineType: (['hard', 'recommended', 'whenever'].includes(item.deadlineType as string)
-                ? item.deadlineType as 'hard' | 'recommended' | 'whenever'
-                : 'recommended'),
+              deadlineType: ["hard", "recommended", "whenever"].includes(
+                item.deadlineType as string,
+              )
+                ? (item.deadlineType as "hard" | "recommended" | "whenever")
+                : "recommended",
             })),
             lastSyncedAt: response.serverTime,
-            status: 'success',
+            status: "success",
             error: null,
           });
         } catch (err) {
           set({
-            status: 'error',
-            error: err instanceof Error ? err.message : 'Unable to load timeline',
+            status: "error",
+            error:
+              err instanceof Error ? err.message : "Unable to load timeline",
           });
         }
       },
     }),
     {
-      name: 'timeline-storage',
+      name: "timeline-storage",
       storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({
         items: state.items,
